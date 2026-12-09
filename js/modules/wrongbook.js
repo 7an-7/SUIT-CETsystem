@@ -80,6 +80,7 @@ const STYLE_TEXT = `
     font-size: 13px; line-height: 1.75; color: var(--color-muted);
   }
   .wrong-detail__row { margin: 0; }
+  .wrong-source-link { text-decoration: underline; text-underline-offset: 3px; }
   .wrong-detail__options { margin: 6px 0; padding-left: 20px; }
   .wrong-detail__analysis { margin: 6px 0 0; }
   .wrong-retry__hint { margin: 8px 0 0; font-size: 12px; color: var(--color-danger); }
@@ -184,6 +185,7 @@ function withLegacySource(item) {
     options: Array.isArray(item.options) && item.options.length ? item.options : match.options,
     analysis: item.analysis || match.explain,
     sourceTitle: item.sourceTitle || source.title,
+    sourceId: item.sourceId || source.id,
   };
 }
 
@@ -216,6 +218,11 @@ function renderFilter(container) {
 /** 单张错题卡片的内部 HTML；mode: 'view' 正常展示 | 'redo' 重新作答 */
 function itemInner(item, mode, detailOpen) {
   const typeLabel = TYPE_LABELS[item.type] || '其他';
+  const source = escapeHtml(item.sourceTitle);
+  const sourceLink = source && item.type === 'reading' && item.sourceId
+    ? `<a class="wrong-source-link" href="#/reading?set=${encodeURIComponent(item.sourceId)}">${source}</a>`
+    : source;
+  const sourceRow = sourceLink ? `<p class="wrong-detail__row"><b>来源：</b>${sourceLink}</p>` : '';
 
   if (mode === 'redo') {
     return `
@@ -224,6 +231,7 @@ function itemInner(item, mode, detailOpen) {
         <span class="wrong-item__mode">重新作答中</span>
       </div>
       <p class="wrong-item__q">${escapeHtml(item.question)}</p>
+      ${sourceRow}
       <div data-role="retry-card"></div>
       <p class="wrong-retry__hint" data-role="retry-hint" hidden>请先选择一个答案</p>
       <div class="wrong-actions">
@@ -239,11 +247,11 @@ function itemInner(item, mode, detailOpen) {
     : item.createdAt;
   const detail = detailOpen ? `
     <div class="wrong-detail">
-      ${item.sourceTitle ? `<p class="wrong-detail__row"><b>来源：</b>${escapeHtml(item.sourceTitle)}</p>` : ''}
+      ${sourceRow}
       <p class="wrong-detail__row"><b>正确答案：</b>${escapeHtml(item.answer || '—')}</p>
       <p class="wrong-detail__row"><b>我的答案：</b>${escapeHtml(item.userAnswer || '未作答')}</p>
       ${hasOptions ? `
-        <ol class="wrong-detail__options">
+        <ol class="wrong-detail__options" type="A">
           ${item.options.map((option) => `<li>${escapeHtml(option)}</li>`).join('')}
         </ol>
       ` : ''}
@@ -340,6 +348,7 @@ function enterRedo(itemEl, item) {
   const card = createAnswerCard({
     name: `wrong-retry-${item.type}-${item.id}`,
     options: item.options,
+    presentation: item.presentation,
   });
   itemEl.querySelector('[data-role="retry-card"]').append(card);
 }
@@ -427,7 +436,8 @@ function bindEvents(container) {
 export async function render(container) {
   const token = ++renderToken;
   const missingTypes = Object.keys(LEGACY_SOURCES).filter((type) => getAllQuestions().some((item) =>
-    item.type === type && (!item.options?.length || !item.analysis || !item.sourceTitle)));
+    item.type === type && (!item.options?.length || !item.analysis || !item.sourceTitle ||
+      (type === 'reading' && !item.sourceId))));
   const sources = await Promise.all(missingTypes.map(loadLegacySource));
   if (token !== renderToken) return;
 

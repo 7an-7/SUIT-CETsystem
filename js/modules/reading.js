@@ -1,9 +1,23 @@
-import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
+import { ALPHABETICAL_ANSWER_LABELS, createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { getState, setState, update } from '../store.js';
 
 export const meta = { title: '阅读', path: '/reading' };
+
+const BANK_URLS = [
+  './data/mock_reading.json',
+  './data/mock_reading_cet4.json',
+  './data/mock_reading_cet6.json',
+];
+
+const FORMATS = {
+  bank: { name: '选词填空', instruction: '从词库中为每个空选择一个词，每个词限用一次。' },
+  match: { name: '段落匹配', instruction: '为每条陈述找出含有对应信息的段落，段落可以重复选择。' },
+  close: { name: '仔细阅读', instruction: '' },
+};
+
+const LEVEL_NAMES = { 'CET-4': '四级', 'CET-6': '六级' };
 
 /** 上次渲染的代号，用于丢弃切页后才回来的异步结果 */
 let renderToken = 0;
@@ -37,6 +51,32 @@ const STYLES = `
 .read-hint {
   margin: 0;
   color: var(--color-muted);
+}
+
+.read-picker {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.read-picker select {
+  min-width: 0;
+}
+
+.read-word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.read-word-title {
+  margin: 0 0 8px;
+  font-size: 15px;
 }
 
 .read-passage {
@@ -257,6 +297,57 @@ function startAttempt(materialId, number = 1) {
   return attempt;
 }
 
+async function fetchReadingData(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status} · ${url}`);
+  return response.json();
+}
+
+function prepareExercise(data) {
+  const id = data?.id || 'reading';
+  const format = data?.format || 'close';
+  const level = data?.level || 'CET-4';
+  const passage = data?.passage;
+  const paragraphs = typeof passage === 'string' ? passage.split(/\n+/) : passage;
+  if (!Object.hasOwn(FORMATS, format) || !Object.hasOwn(LEVEL_NAMES, level) ||
+      !Array.isArray(paragraphs) || paragraphs.some((text) => typeof text !== 'string') ||
+      !paragraphs.some((text) => text.trim()) ||
+      !Array.isArray(data?.questions) || data.questions.length === 0) return null;
+
+  let choices;
+  if (format === 'bank') choices = data.choices;
+  if (format === 'match') choices = paragraphs.map((_, index) => `第 ${index + 1} 段`);
+  if (format !== 'close' && (!Array.isArray(choices) || choices.length === 0)) return null;
+
+  const questions = data.questions.map((question) => ({ ...question, options: choices || question?.options }));
+  if (questions.some((question) => !Array.isArray(question.options) || question.options.length === 0)) return null;
+
+  return { ...data, id, level, format, paragraphs, choices, questions };
+}
+
+function exerciseOptionLabel(exercise, attempt) {
+  let label = `${FORMATS[exercise.format].name} · ${exercise.title}`;
+  if (attempt?.result) label += ` · 已交卷 ${attempt.result.correct}/${attempt.result.total}`;
+  else if (Object.values(attempt?.answers || {}).some(Boolean)) label += ' · 作答中';
+  return label;
+}
+
+function fillExercisePicker(picker, exercises, selectedId) {
+  const { reading } = getState();
+  for (const [level, name] of Object.entries(LEVEL_NAMES)) {
+    const group = document.createElement('optgroup');
+    group.label = name;
+    exercises.filter((exercise) => exercise.level === level).forEach((exercise) => {
+      group.append(new Option(exerciseOptionLabel(exercise, reading?.[exercise.id]), exercise.id));
+    });
+    picker.append(group);
+  }
+  picker.value = selectedId;
+  picker.addEventListener('change', () => {
+    window.location.hash = `${meta.path}?set=${encodeURIComponent(picker.value)}`;
+  });
+}
+
 export function destroy() {
   renderToken += 1;
 }
@@ -271,11 +362,10 @@ export async function render(container) {
     </section>
   `);
 
-  let data;
+  let exercises;
   try {
-    const response = await fetch('./data/mock_reading.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    data = await response.json();
+    const [sample, cet4, cet6] = await Promise.all(BANK_URLS.map(fetchReadingData));
+    exercises = [sample, ...cet4, ...cet6].map(prepareExercise);
   } catch (error) {
     if (token !== renderToken) return;
     console.warn('[reading] 阅读数据加载失败', error);
@@ -286,30 +376,44 @@ export async function render(container) {
   // 切页后回来的结果直接丢弃，避免写进别的页面
   if (token !== renderToken) return;
 
-  const questions = Array.isArray(data?.questions)
-    ? data.questions.filter((item) => item && Array.isArray(item.options) && item.options.length > 0)
-    : [];
-
-  if (!data || typeof data.passage !== 'string' || !data.passage.trim() || questions.length === 0) {
+  if (exercises.some((exercise) => !exercise)) {
     showError(container, '阅读数据格式不正确：缺少文章正文或题目。');
     return;
   }
 
-  renderQuiz(container, data, questions);
+  const params = new URLSearchParams(window.location.hash.split('?')[1]);
+  const { readingSelectedId } = getState();
+  const selectedId = params.get('set') || readingSelectedId;
+  const exercise = exercises.find((item) => item.id === selectedId) || exercises[0];
+  if (exercise.id !== readingSelectedId) setState({ readingSelectedId: exercise.id });
+  renderQuiz(container, exercises, exercise);
 }
 
-function renderQuiz(container, data, questions) {
+function renderQuiz(container, exercises, data) {
   const title = typeof data.title === 'string' && data.title.trim() ? data.title : '阅读理解';
-  const materialId = data.id || 'reading';
+  const { id: materialId, questions, format } = data;
+  const { name: formatName, instruction } = FORMATS[format];
+  const presentation = format === 'close' ? 'radio' : 'select';
   const attempt = getState().reading?.[materialId] || startAttempt(materialId);
 
   mount(container, `
     <section class="view read-page">
+      <label class="read-picker">
+        选择阅读练习
+        <select class="glass-input"></select>
+      </label>
       <header class="read-head">
         <h2 class="read-title"></h2>
-        <p class="read-meta">共 ${questions.length} 道题 · 单项选择</p>
+        <p class="read-meta">${data.level} · ${formatName} · ${questions.length} 题 · 模拟材料</p>
       </header>
-      <article class="read-passage"></article>
+      ${instruction ? `<p class="read-hint">${instruction}</p>` : ''}
+      <article class="read-passage" lang="en"></article>
+      ${format === 'bank' ? `
+        <section class="read-passage">
+          <h3 class="read-word-title">词库</h3>
+          <ul class="read-word-list" lang="en"></ul>
+        </section>
+      ` : ''}
       <div class="read-questions"></div>
       <div class="read-actions">
         <button type="button" class="read-submit">提交答案</button>
@@ -321,11 +425,12 @@ function renderQuiz(container, data, questions) {
 
   const page = container.querySelector('.read-page');
   page.querySelector('.read-title').textContent = title;
+  const picker = page.querySelector('.read-picker select');
+  fillExercisePicker(picker, exercises, materialId);
 
   // 文章按空行分段，统一用 textContent 写入，避免 HTML 注入
   const passageEl = page.querySelector('.read-passage');
-  String(data.passage)
-    .split(/\n+/)
+  data.paragraphs
     .map((text) => text.trim())
     .filter(Boolean)
     .forEach((text) => {
@@ -334,6 +439,15 @@ function renderQuiz(container, data, questions) {
       paragraph.textContent = text;
       passageEl.append(paragraph);
     });
+
+  const wordList = page.querySelector('.read-word-list');
+  if (wordList) {
+    data.choices.forEach((word, index) => {
+      const item = document.createElement('li');
+      item.textContent = `${ALPHABETICAL_ANSWER_LABELS[index]}. ${word}`;
+      wordList.append(item);
+    });
+  }
 
   const listEl = page.querySelector('.read-questions');
   const items = questions.map((question, index) => {
@@ -351,6 +465,7 @@ function renderQuiz(container, data, questions) {
 
     const stem = document.createElement('span');
     stem.textContent = question.q || `第 ${index + 1} 题`;
+    stem.lang = 'en';
 
     qTitle.append(badge, stem);
 
@@ -364,19 +479,28 @@ function renderQuiz(container, data, questions) {
     root.append(qTitle, slot, explain);
     listEl.append(root);
 
-    // 复用标准答题卡，题干选项直接作为 A/B/C/D 文本渲染
+    // 选项多的题型用下拉答题卡，仔细阅读保留四选一。
     const card = createAnswerCard({
       name: id,
       options: question.options,
       value: attempt.answers[id],
+      presentation,
+      label: `第 ${index + 1} 题选项`,
       onChange: (value) => {
         const current = getState().reading?.[materialId];
         if (current?.id !== attempt.id || current.result) {
-          renderQuiz(container, data, questions);
+          renderQuiz(container, exercises, data);
+          return;
+        }
+        if (format === 'bank' && value && Object.entries(current.answers).some(([otherId, answer]) =>
+          otherId !== id && answer === value)) {
+          renderQuiz(container, exercises, data);
           return;
         }
         const draft = { ...current, answers: { ...current.answers, [id]: value } };
         update('reading', (drafts) => ({ ...drafts, [materialId]: draft }));
+        picker.selectedOptions[0].textContent = exerciseOptionLabel(data, draft);
+        updateUsedWords();
       },
     });
     slot.append(card);
@@ -388,23 +512,38 @@ function renderQuiz(container, data, questions) {
   const scoreEl = page.querySelector('.read-score');
   const restartBtn = page.querySelector('.read-restart');
 
+  const bankSelects = wordList ? [...listEl.querySelectorAll('select')] : [];
+  function updateUsedWords() {
+    const used = new Set(bankSelects.map((select) => select.value));
+    for (const select of bankSelects) {
+      for (const option of select.options) {
+        option.disabled = Boolean(option.value && option.value !== select.value && used.has(option.value));
+      }
+    }
+  }
+  updateUsedWords();
+
   function showResults({ answers, result }) {
-    items.forEach(({ id, root, question, explain }) => {
+    items.forEach(({ id, root, card, question, explain }) => {
       const answer = normalizeAnswer(question.answer);
       const picked = normalizeAnswer(answers[id]);
+      card.disabled = true;
 
       root.querySelectorAll('.answer-option').forEach((option) => {
         const input = option.querySelector('input[type="radio"]');
         const value = normalizeAnswer(input.value);
         input.checked = value === picked;
-        input.disabled = true;
         option.classList.toggle('read-correct', value === answer);
         option.classList.toggle('read-wrong', value === picked && picked !== answer);
       });
+      const select = card.querySelector('select');
+      if (select) select.value = picked;
 
       const prefix = picked ? '' : '未作答。';
+      const word = wordList && data.choices[ALPHABETICAL_ANSWER_LABELS.indexOf(answer)];
+      const answerText = word ? `${answer}（${word}）` : answer;
       explain.hidden = false;
-      explain.textContent = `${prefix}正确答案：${answer || '—'}。${question.explain || '暂无解析。'}`;
+      explain.textContent = `${prefix}正确答案：${answerText || '—'}。${question.explain || '暂无解析。'}`;
     });
 
     submitBtn.disabled = true;
@@ -420,7 +559,7 @@ function renderQuiz(container, data, questions) {
     const state = getState();
     const current = state.reading?.[materialId];
     if (current?.id !== attempt.id || current.result) {
-      renderQuiz(container, data, questions);
+      renderQuiz(container, exercises, data);
       return;
     }
 
@@ -448,6 +587,8 @@ function renderQuiz(container, data, questions) {
           userAnswer: picked,
           analysis: question.explain,
           sourceTitle: title,
+          sourceId: materialId,
+          presentation,
           wrongCount: 1,
           createdAt: now,
         });
@@ -471,6 +612,7 @@ function renderQuiz(container, data, questions) {
       wrongQuestions: mergeWrongQuestions(state.wrongQuestions, wrongItems),
       answerRecords: [...records, result],
     });
+    picker.selectedOptions[0].textContent = exerciseOptionLabel(data, completed);
     showResults(completed);
   });
 
@@ -479,7 +621,7 @@ function renderQuiz(container, data, questions) {
     if (current?.id === attempt.id && current.result) {
       startAttempt(materialId, current.number + 1);
     }
-    renderQuiz(container, data, questions);
+    renderQuiz(container, exercises, data);
   });
 
   if (attempt.result) showResults(attempt);

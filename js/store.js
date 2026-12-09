@@ -28,6 +28,7 @@ function createInitialState() {
     wrongQuestions: [],
     // 按材料 id 保存最近一轮阅读作答和交卷结果。
     reading: {},
+    readingSelectedId: null,
     // 答题记录，单项统一结构：{ id, type, total, correct, duration, createdAt }
     // type 取值：'reading' | 'listening' | 'writing' | 'mock'（小写）
     answerRecords: [],

@@ -4,7 +4,7 @@ export const meta = { title: '首页', path: '/home' };
 
 const quickLinks = [
   { name: '背诵练习', desc: '词汇释义 · 学习进度', href: '#/vocab' },
-  { name: '阅读练习', desc: '仔细阅读 · 逐题解析', href: '#/reading' },
+  { name: '阅读练习', desc: '四级 / 六级 · 三类专项', href: '#/reading' },
   { name: '听力练习', desc: '模拟对话 · 原文对照', href: '#/listening' },
   { name: '写作与翻译', desc: '参考范文 · 译文对照', href: '#/writing' },
   { name: '错题回顾', desc: '按题型复习错题', href: '#/wrongbook' },
