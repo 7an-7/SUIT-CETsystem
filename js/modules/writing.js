@@ -8,7 +8,9 @@
  * 3. 私有样式注入到容器内，类名统一使用 writing- 前缀。
  */
 
-import { getState, update } from '../store.js';
+import { getState, subscribe, update } from '../store.js';
+import { CountdownTimer } from '../utils/timer.js';
+import { countEssayWords, ESSAY_DURATION_MS, finishEssay, getEssayRequirements, hasEssayOpening, startEssay } from '../utils/essay.js';
 
 export const meta = { title: '写作', path: '/writing' };
 
@@ -276,7 +278,8 @@ const STYLES = `
   color: var(--color-muted);
 }
 
-.writing-translation-input {
+.writing-translation-input,
+.writing-essay-input {
   width: 100%;
   max-width: 100%;
   font-size: 14px;
@@ -288,6 +291,36 @@ const STYLES = `
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.writing-essay-practice [hidden] {
+  display: none;
+}
+
+.writing-essay-checklist {
+  min-width: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.writing-essay-checklist legend {
+  margin-bottom: 6px;
+}
+
+.writing-essay-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.writing-essay-checklist input {
+  flex: none;
+  width: auto;
+  margin: 3px 0 0;
+  accent-color: var(--color-primary);
 }
 
 .writing-submit-btn {
@@ -617,7 +650,8 @@ const STYLES = `
     justify-content: center;
   }
 
-  .writing-translation-input {
+  .writing-translation-input,
+  .writing-essay-input {
     max-height: 150px;
   }
 
@@ -682,12 +716,195 @@ const MAX_DIFF_CHARS = 1200;
 
 /** 渲染代号：切页后回来的异步结果直接丢弃 */
 let renderToken = 0;
+const essayCleanups = new Set();
+const EMPTY_ESSAY = Object.freeze({});
+const ESSAY_CHECKS = [
+  '内容切题，回应了题目的要求',
+  '段落有清楚的主旨，例子支持观点',
+  '已检查语法、拼写和标点',
+];
 
 function makeEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
   if (text !== undefined && text !== null) el.textContent = text;
   return el;
+}
+
+function buildEssayPractice(item, { answerId, setReferenceVisible, updateProgress }) {
+  const { minimum, maximum, opening } = getEssayRequirements(item);
+  const range = `题目要求 ${minimum}–${maximum} 词`;
+  const panel = makeEl('div', 'writing-practice writing-essay-practice');
+  const words = makeEl('p', 'writing-score-note');
+  words.id = `essay-words-${item.id}`;
+  const label = makeEl('label', 'writing-practice-label', '我的作文');
+  const input = makeEl('textarea', 'glass-input writing-essay-input');
+  input.id = `essay-${item.id}`;
+  input.rows = 7;
+  input.lang = 'en';
+  input.setAttribute('aria-describedby', words.id);
+  label.htmlFor = input.id;
+
+  const actions = makeEl('div', 'writing-practice-actions');
+  const startButton = makeEl('button', 'btn btn-primary writing-submit-btn', '开始限时写作');
+  const submitButton = makeEl('button', 'btn btn-primary writing-submit-btn', '提交作文');
+  const referenceButton = makeEl('button', 'btn btn-ghost writing-submit-btn', '查看范文');
+  for (const button of [startButton, submitButton, referenceButton]) button.type = 'button';
+  referenceButton.setAttribute('aria-controls', answerId);
+  referenceButton.setAttribute('aria-expanded', 'false');
+  const clock = makeEl('span', 'writing-score-pill');
+  clock.setAttribute('role', 'timer');
+  clock.setAttribute('aria-live', 'off');
+  const status = makeEl('p', 'writing-score-note');
+  status.setAttribute('role', 'status');
+  const metrics = makeEl('div', 'writing-answer-head');
+  metrics.append(words, clock);
+  actions.append(startButton, submitButton, referenceButton);
+
+  const review = makeEl('div', 'writing-essay-review');
+  const openingNote = makeEl('p', 'writing-score-note');
+  const checklist = makeEl('fieldset', 'writing-essay-checklist');
+  checklist.append(makeEl('legend', 'writing-practice-label', '自查清单'));
+  const checks = ESSAY_CHECKS.map((text) => {
+    const toggle = makeEl('input');
+    toggle.type = 'checkbox';
+    const line = makeEl('label');
+    line.append(toggle, makeEl('span', '', text));
+    checklist.append(line);
+    return toggle;
+  });
+  review.append(openingNote, checklist);
+  panel.append(metrics, label, input, actions, status, review);
+
+  let shown;
+  let timer;
+  let timerDraft;
+  let referenceOpen = false;
+
+  function readEssay() {
+    return getState().writing?.essays?.[item.id] || EMPTY_ESSAY;
+  }
+
+  function changeEssay(transform) {
+    update('writing', (state) => {
+      const essays = state?.essays || {};
+      const current = essays[item.id] || EMPTY_ESSAY;
+      const next = transform(current);
+      if (next === current) return state;
+      return { ...state, essays: { ...essays, [item.id]: next } };
+    });
+  }
+
+  function showReference(open) {
+    if (referenceOpen === open) return;
+    referenceOpen = open;
+    referenceButton.setAttribute('aria-expanded', String(open));
+    referenceButton.textContent = open ? '收起范文' : '查看范文';
+    setReferenceVisible(open);
+  }
+
+  function toggleReference() {
+    if (!readEssay().draft) showReference(!referenceOpen);
+  }
+
+  function syncTimer(record) {
+    const key = record.draft ? `${record.attempt}/${record.draft.deadline}` : '';
+    if (key === timerDraft) return;
+    timer?.destroy();
+    timer = null;
+    timerDraft = key;
+    if (!record.draft) return;
+    timer = new CountdownTimer({
+      duration: Math.max(1, record.draft.deadline - Date.now()),
+      onTick: ({ formatted }) => { clock.textContent = `剩余 ${formatted}`; },
+      onEnd: () => changeEssay((current) => current.attempt === record.attempt
+        ? finishEssay(current)
+        : current),
+    });
+    timer.start();
+  }
+
+  function refresh() {
+    const record = readEssay();
+    if (record === shown) return;
+    const { draft, latest, emptyExpired } = record;
+    if (draft && draft.deadline <= Date.now()) {
+      changeEssay((current) => finishEssay(current));
+      return;
+    }
+    const completionChanged = Boolean(shown?.latest) !== Boolean(latest);
+    shown = record;
+    const text = draft?.text ?? latest?.text ?? '';
+    const count = countEssayWords(text);
+    const lengthNote = count < minimum ? '词数不足' : count > maximum ? '超过词数上限' : '词数达标';
+    words.textContent = draft || latest
+      ? `已写 ${count} 词 · ${range}${count ? ` · ${lengthNote}` : ''}`
+      : `${ESSAY_DURATION_MS / 60_000} 分钟限时练习 · ${range}`;
+    if (input.value !== text) input.value = text;
+    input.readOnly = !draft;
+    input.hidden = !draft && !latest;
+    label.hidden = input.hidden;
+    startButton.hidden = Boolean(draft);
+    startButton.textContent = latest || emptyExpired ? '再练一次' : '开始限时写作';
+    submitButton.hidden = !draft;
+    submitButton.disabled = count === 0;
+    referenceButton.hidden = Boolean(draft);
+    clock.hidden = !draft;
+    review.hidden = Boolean(draft || !latest);
+    status.hidden = Boolean(draft || (!latest && !emptyExpired));
+    if (draft) showReference(false);
+    if (latest) {
+      const time = CountdownTimer.format(latest.duration);
+      status.textContent = latest.timedOut ? `到时自动交卷 · 用时 ${time}` : `已交卷 · 用时 ${time}`;
+      openingNote.hidden = !opening;
+      openingNote.textContent = hasEssayOpening(text, opening)
+        ? '指定首句已按题目写入。'
+        : '请对照题目核对作文开头的指定句。';
+      checks.forEach((toggle, index) => { toggle.checked = latest.checked.includes(index); });
+    }
+    if (emptyExpired) {
+      status.textContent = latest ? '本轮到时无作答，下方自查对应上次交卷。' : '本轮到时无作答。';
+    }
+    syncTimer(record);
+    if (completionChanged) updateProgress();
+  }
+
+  startButton.addEventListener('click', () => {
+    changeEssay((current) => startEssay(current));
+    if (!input.readOnly) input.focus();
+  });
+  input.addEventListener('input', () => {
+    const attempt = shown.attempt;
+    const text = input.value;
+    changeEssay((current) => {
+      if (current.attempt !== attempt || !current.draft) return current;
+      if (Date.now() >= current.draft.deadline) return finishEssay(current);
+      return { ...current, draft: { ...current.draft, text } };
+    });
+  });
+  submitButton.addEventListener('click', () => {
+    const previous = shown;
+    changeEssay((current) => current.attempt === previous.attempt ? finishEssay(current) : current);
+    if (shown.latest && shown.latest !== previous.latest && !shown.latest.timedOut) showReference(true);
+  });
+  referenceButton.addEventListener('click', toggleReference);
+  checks.forEach((toggle, index) => {
+    toggle.addEventListener('change', () => changeEssay((current) => {
+      if (!current.latest || current.draft) return current;
+      const checked = new Set(current.latest.checked);
+      if (toggle.checked) checked.add(index);
+      else checked.delete(index);
+      return { ...current, latest: { ...current.latest, checked: [...checked] } };
+    }));
+  });
+
+  const unsubscribe = subscribe(refresh);
+  essayCleanups.add(() => {
+    unsubscribe();
+    timer?.destroy();
+  });
+  refresh();
+  return { panel, toggleReference };
 }
 
 function countWhere(predicate) {
@@ -717,7 +934,7 @@ function buildShell(container) {
   hero.append(
     makeEl('p', 'writing-eyebrow', 'CET-4 / CET-6 · 写作与翻译'),
     makeEl('h1', '', '写作 · 翻译刷题卡'),
-    makeEl('p', 'writing-subtitle', '点击卡片展开参考范文或参考译文；翻译题可提交自己的译文并查看评分与差异对比。')
+    makeEl('p', 'writing-subtitle', '作文可限时练写、交卷后自查并对照范文。翻译题支持译文对照。')
   );
 
   const progressValue = makeEl('span', 'writing-progress-value', '0%');
@@ -830,6 +1047,8 @@ export async function render(container) {
 
 export function destroy() {
   renderToken += 1;
+  essayCleanups.forEach((cleanup) => cleanup());
+  essayCleanups.clear();
 }
 
 function init(container) {
@@ -846,7 +1065,6 @@ function init(container) {
   const writingState = getState().writing || {};
   const savedState = writingState.progress ? { ...writingState.progress } : {};
   const uiState = {
-    viewed: writingState.viewed ? { ...writingState.viewed } : {},
     favorites: writingState.favorites ? { ...writingState.favorites } : {},
   };
   let currentType = 'all';
@@ -854,14 +1072,6 @@ function init(container) {
 
   function persistProgress() {
     update('writing', (state) => ({ ...state, progress: { ...savedState } }));
-  }
-
-  function persistUiState() {
-    update('writing', (state) => ({
-      ...state,
-      viewed: { ...uiState.viewed },
-      favorites: { ...uiState.favorites },
-    }));
   }
 
   /* ---------- 基础工具 ---------- */
@@ -873,15 +1083,11 @@ function init(container) {
   function toggleCard(card) {
     const isOpen = card.classList.toggle('is-open');
     card.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen && card.dataset.type === '写作') {
-      markWritingViewed(card.dataset.id);
-    }
   }
 
   function markWritingViewed(id) {
-    if (!id || uiState.viewed[id]) return;
-    uiState.viewed[id] = true;
-    persistUiState();
+    if (!id || getState().writing?.viewed?.[id]) return;
+    update('writing', (state) => ({ ...state, viewed: { ...state?.viewed, [id]: true } }));
     updateProgress();
   }
 
@@ -898,9 +1104,11 @@ function init(container) {
       const saved = savedState[item.id];
       return Boolean(saved && (saved.completed || saved.submitted));
     }).length;
-    const writingDone = DATA.filter(function (item) {
-      return item.type === '写作' && Boolean(uiState.viewed[item.id]);
-    }).length;
+    const { essays = {}, viewed = {} } = getState().writing || {};
+    const prompts = DATA.filter((item) => item.type === '写作');
+    const writingDone = prompts.filter((item) => essays[item.id]?.latest || viewed[item.id]).length;
+    const essaysSubmitted = prompts.filter((item) => essays[item.id]?.latest).length;
+    const referencesViewed = prompts.filter((item) => viewed[item.id]).length;
     const done = translationDone + writingDone;
     const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
@@ -908,7 +1116,7 @@ function init(container) {
     value.textContent = percent + '%';
     bar.setAttribute('aria-valuenow', String(percent));
     detail.textContent = '已完成 ' + done + ' / ' + total +
-      ' 题（翻译提交 ' + translationDone + ' · 写作范文查看 ' + writingDone + '）';
+      ' 题（作文提交 ' + essaysSubmitted + ' · 范文查看 ' + referencesViewed + ' · 翻译提交 ' + translationDone + '）';
   }
 
   function updateFavoriteCount() {
@@ -1076,18 +1284,20 @@ function init(container) {
   /* ---------- 卡片渲染 ---------- */
 
   function buildCard(item) {
+    const isTranslation = item.type === '翻译';
     const card = document.createElement('article');
     card.className = 'writing-card';
     card.dataset.type = item.type;
     card.dataset.level = item.level;
     card.dataset.id = item.id;
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-expanded', 'false');
-
     const answerId = 'answer-' + item.id;
-    card.setAttribute('aria-controls', answerId);
-    card.setAttribute('aria-label', item.type + '，' + item.set_number + '，点击展开或收起参考答案');
+    if (isTranslation) {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-expanded', 'false');
+      card.setAttribute('aria-controls', answerId);
+      card.setAttribute('aria-label', item.type + '，' + item.set_number + '，点击展开或收起参考答案');
+    }
 
     const top = document.createElement('div');
     top.className = 'writing-card-top';
@@ -1111,13 +1321,14 @@ function init(container) {
 
     star.addEventListener('click', function (event) {
       event.stopPropagation();
-      const active = !uiState.favorites[item.id];
-      if (active) {
-        uiState.favorites[item.id] = true;
-      } else {
-        delete uiState.favorites[item.id];
-      }
-      persistUiState();
+      const active = !getState().writing?.favorites?.[item.id];
+      const { writing } = update('writing', (state) => {
+        const favorites = { ...state?.favorites };
+        if (active) favorites[item.id] = true;
+        else delete favorites[item.id];
+        return { ...state, favorites };
+      });
+      uiState.favorites = writing.favorites;
       star.classList.toggle('is-favorite', active);
       star.setAttribute('aria-pressed', String(active));
       star.setAttribute('aria-label', active ? '取消收藏本题' : '收藏本题');
@@ -1125,19 +1336,18 @@ function init(container) {
       if (currentType === '收藏') applyFilters();
     });
 
-    const icon = document.createElement('span');
-    icon.className = 'writing-toggle-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = '+';
-
-    top.append(badge, setNumber, star, icon);
+    top.append(badge, setNumber, star);
+    if (isTranslation) {
+      const icon = makeEl('span', 'writing-toggle-icon', '+');
+      icon.setAttribute('aria-hidden', 'true');
+      top.append(icon);
+    }
 
     const question = document.createElement('p');
     question.className = 'writing-question';
     question.lang = item.type === '写作' ? 'en' : 'zh-CN';
     question.textContent = item.title;
 
-    const isTranslation = item.type === '翻译';
     const segments = isTranslation && Array.isArray(item.segments) && item.segments.length > 0
       ? item.segments
       : null;
@@ -1234,7 +1444,7 @@ function init(container) {
     const note = document.createElement('span');
     note.className = 'writing-answer-note';
     note.textContent = item.type === '写作'
-      ? 'AI 生成 · ' + wordCount(item.answer) + ' 词 · 仅供参考'
+      ? 'AI 生成 · ' + countEssayWords(item.answer) + ' 词 · 仅供参考'
       : 'AI 生成 · 仅供参考';
 
     head.append(label, note);
@@ -1288,13 +1498,24 @@ function init(container) {
     if (diffResult) inner.append(diffResult);
     wrap.append(inner);
 
+    const essay = isTranslation ? null : buildEssayPractice(item, {
+      answerId,
+      updateProgress,
+      setReferenceVisible(open) {
+        card.classList.toggle('is-open', open);
+        if (open) markWritingViewed(item.id);
+      },
+    });
+    if (essay) practice = essay.panel;
+
     card.append(top, question);
     if (practice) card.append(practice);
     card.append(wrap);
 
     card.addEventListener('click', function (event) {
       if (event.target.closest('.writing-answer-wrap, .writing-practice, .writing-star-btn')) return;
-      toggleCard(card);
+      if (essay) essay.toggleReference();
+      else toggleCard(card);
     });
 
     card.addEventListener('keydown', function (event) {

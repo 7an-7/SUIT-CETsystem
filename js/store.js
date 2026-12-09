@@ -32,8 +32,9 @@ function createInitialState() {
     // 答题记录，单项统一结构：{ id, type, total, correct, duration, createdAt }
     // type 取值：'reading' | 'listening' | 'writing' | 'mock'（小写）
     answerRecords: [],
-    // 写作与翻译：收藏、翻译进度、写作范文已读
+    // 写作与翻译：作文练习、收藏、翻译进度、写作范文已读
     writing: {
+      essays: {},
       favorites: {},
       progress: {},
       viewed: {},
