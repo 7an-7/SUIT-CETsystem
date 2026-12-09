@@ -3,13 +3,23 @@ import { getState, subscribe } from '../store.js';
 export const meta = { title: '首页', path: '/home' };
 
 const quickLinks = [
-  { name: '背诵练习', desc: '高频词库 · 每日打卡', href: '#/vocab' },
-  { name: '阅读真题', desc: '仔细阅读 · 长篇匹配', href: '#/reading' },
-  { name: '听力精听', desc: '短篇新闻 · 长对话', href: '#/listening' },
-  { name: '写作范文', desc: '模板句型 · 批改参考', href: '#/writing' },
-  { name: '错题回顾', desc: '按知识点归类复习', href: '#/wrongbook' },
-  { name: '学习统计', desc: '近 14 天学习曲线', href: '#/stats' },
+  { name: '背诵练习', desc: '词汇释义 · 学习进度', href: '#/vocab' },
+  { name: '阅读练习', desc: '仔细阅读 · 逐题解析', href: '#/reading' },
+  { name: '听力练习', desc: '模拟对话 · 原文对照', href: '#/listening' },
+  { name: '写作与翻译', desc: '参考范文 · 译文对照', href: '#/writing' },
+  { name: '错题回顾', desc: '按题型复习错题', href: '#/wrongbook' },
+  { name: '错题统计', desc: '按题型查看错题分布', href: '#/stats' },
 ];
+
+// 只配置已经公布的考试日期，按北京时间切换日期。
+const EXAM_DAY = Date.UTC(2026, 11, 12);
+const DAY_MS = 24 * 60 * 60 * 1000;
+const CHINA_OFFSET_MS = 8 * 60 * 60 * 1000;
+const EXAM_MONTH = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+}).format(EXAM_DAY);
 
 let unsubscribe = null;
 let midnightTimer = null;
@@ -17,9 +27,7 @@ let midnightTimer = null;
 /** 页面长时间停留时，跨过零点自动重算倒计时 */
 function scheduleMidnightRefresh(paint) {
   clearTimeout(midnightTimer);
-  const now = new Date();
-  const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const delay = Math.max(nextDay.getTime() - now.getTime(), 1000);
+  const delay = DAY_MS - ((Date.now() + CHINA_OFFSET_MS) % DAY_MS);
   midnightTimer = setTimeout(() => {
     paint();
     scheduleMidnightRefresh(paint);
@@ -58,36 +66,25 @@ function getMetrics() {
   };
 }
 
-/** 2026 年下半年四级考试日期（本地时间） */
-const EXAM_DATE = new Date(2026, 11, 19);
-
-/** 距离考试还有的整天数，考试当天及之后返回 0 或负数 */
 function getDaysLeft() {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((EXAM_DATE.getTime() - today.getTime()) / 86400000);
+  return EXAM_DAY / DAY_MS - Math.floor((Date.now() + CHINA_OFFSET_MS) / DAY_MS);
 }
 
-function buildCountdown() {
-  const daysLeft = getDaysLeft();
+function buildCountdown(daysLeft) {
   if (daysLeft > 0) {
-    return `距离 2026 年 12 月四级考试，还有<span class="hero-days">${daysLeft}</span>天`;
+    return `距离 ${EXAM_MONTH}四级笔试，还有<span class="hero-days">${daysLeft}</span>天`;
   }
-  return '祝考试顺利，逢考必过！';
-}
-
-function buildEyebrow() {
-  const suffix = getDaysLeft() > 0 ? '' : ' · 已考完';
-  return `2026 年 12 月 · 大学英语四级（CET-4）${suffix}`;
+  return daysLeft === 0 ? '今天是四级笔试日' : '下一场四级笔试日期待公布';
 }
 
 function buildMarkup(m) {
+  const daysLeft = getDaysLeft();
   return `
     <section class="home">
       <article class="hero glass-card">
-        <p class="hero-eyebrow">${buildEyebrow()}</p>
-        <h2 class="hero-title">${buildCountdown()}</h2>
-        <p class="hero-sub">最后冲刺阶段，先把真题和错题吃透</p>
+        <p class="hero-eyebrow">大学英语四级（CET-4） · 笔试</p>
+        <h2 class="hero-title">${buildCountdown(daysLeft)}</h2>
+        <p class="hero-sub">完成一组阅读练习，再回顾错题</p>
         <div class="hero-meta">
           <div class="hero-meta-item">
             <span class="hero-meta-value">${m.learned}</span>
@@ -111,7 +108,7 @@ function buildMarkup(m) {
           </div>
         </div>
         <div class="hero-actions">
-          <a class="btn-primary" href="#/reading">开始一套真题模考</a>
+          <a class="btn-primary" href="#/reading">开始阅读练习</a>
         </div>
       </article>
 
