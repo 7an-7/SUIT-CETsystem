@@ -1,0 +1,858 @@
+[
+  {
+    "id": "cet4-access",
+    "level": "CET-4",
+    "word": "access",
+    "pos": "n./v.",
+    "meaning": "使用权；访问",
+    "example": "Students have access to the library until ten."
+  },
+  {
+    "id": "cet4-adapt",
+    "level": "CET-4",
+    "word": "adapt",
+    "pos": "v.",
+    "meaning": "适应；改编",
+    "example": "New students often need time to adapt to campus life."
+  },
+  {
+    "id": "cet4-afford",
+    "level": "CET-4",
+    "word": "afford",
+    "pos": "v.",
+    "meaning": "负担得起",
+    "example": "Many families cannot afford a second car."
+  },
+  {
+    "id": "cet4-announce",
+    "level": "CET-4",
+    "word": "announce",
+    "pos": "v.",
+    "meaning": "宣布；公布",
+    "example": "The office will announce the results on Friday."
+  },
+  {
+    "id": "cet4-approach",
+    "level": "CET-4",
+    "word": "approach",
+    "pos": "n./v.",
+    "meaning": "方法；接近",
+    "example": "Our team tried a different approach to the problem."
+  },
+  {
+    "id": "cet4-arrange",
+    "level": "CET-4",
+    "word": "arrange",
+    "pos": "v.",
+    "meaning": "安排；整理",
+    "example": "Could you arrange a meeting for Thursday?"
+  },
+  {
+    "id": "cet4-attend",
+    "level": "CET-4",
+    "word": "attend",
+    "pos": "v.",
+    "meaning": "参加；出席",
+    "example": "More than fifty students attended the workshop."
+  },
+  {
+    "id": "cet4-available",
+    "level": "CET-4",
+    "word": "available",
+    "pos": "adj.",
+    "meaning": "可获得的；有空的",
+    "example": "Free seats are available in the front row."
+  },
+  {
+    "id": "cet4-avoid",
+    "level": "CET-4",
+    "word": "avoid",
+    "pos": "v.",
+    "meaning": "避免",
+    "example": "We left early to avoid the evening traffic."
+  },
+  {
+    "id": "cet4-benefit",
+    "level": "CET-4",
+    "word": "benefit",
+    "pos": "n./v.",
+    "meaning": "益处；受益",
+    "example": "New readers benefit from a quiet place to study."
+  },
+  {
+    "id": "cet4-borrow",
+    "level": "CET-4",
+    "word": "borrow",
+    "pos": "v.",
+    "meaning": "借入",
+    "example": "You can borrow tools from the community centre."
+  },
+  {
+    "id": "cet4-budget",
+    "level": "CET-4",
+    "word": "budget",
+    "pos": "n.",
+    "meaning": "预算",
+    "example": "They kept the project within its budget."
+  },
+  {
+    "id": "cet4-challenge",
+    "level": "CET-4",
+    "word": "challenge",
+    "pos": "n./v.",
+    "meaning": "挑战；质疑",
+    "example": "Managing time is a challenge for many students."
+  },
+  {
+    "id": "cet4-compare",
+    "level": "CET-4",
+    "word": "compare",
+    "pos": "v.",
+    "meaning": "比较",
+    "example": "Compare the two routes before choosing one."
+  },
+  {
+    "id": "cet4-convenient",
+    "level": "CET-4",
+    "word": "convenient",
+    "pos": "adj.",
+    "meaning": "方便的",
+    "example": "The later bus is more convenient for people who work late."
+  },
+  {
+    "id": "cet4-cover",
+    "level": "CET-4",
+    "word": "cover",
+    "pos": "v.",
+    "meaning": "覆盖；涵盖；支付",
+    "example": "The fee covers the cost of the materials."
+  },
+  {
+    "id": "cet4-decrease",
+    "level": "CET-4",
+    "word": "decrease",
+    "pos": "v./n.",
+    "meaning": "减少；下降",
+    "example": "The amount of waste decreased after the change."
+  },
+  {
+    "id": "cet4-deliver",
+    "level": "CET-4",
+    "word": "deliver",
+    "pos": "v.",
+    "meaning": "递送；发表（演讲）",
+    "example": "Volunteers deliver books to readers who cannot travel."
+  },
+  {
+    "id": "cet4-depend",
+    "level": "CET-4",
+    "word": "depend",
+    "pos": "v.",
+    "meaning": "依赖；取决于",
+    "example": "The opening hours depend on the weather."
+  },
+  {
+    "id": "cet4-describe",
+    "level": "CET-4",
+    "word": "describe",
+    "pos": "v.",
+    "meaning": "描述",
+    "example": "Please describe what happened in your own words."
+  },
+  {
+    "id": "cet4-develop",
+    "level": "CET-4",
+    "word": "develop",
+    "pos": "v.",
+    "meaning": "发展；养成",
+    "example": "Students can develop good habits by practising daily."
+  },
+  {
+    "id": "cet4-display",
+    "level": "CET-4",
+    "word": "display",
+    "pos": "v./n.",
+    "meaning": "展示；陈列",
+    "example": "The museum displays photographs of the old town."
+  },
+  {
+    "id": "cet4-effort",
+    "level": "CET-4",
+    "word": "effort",
+    "pos": "n.",
+    "meaning": "努力",
+    "example": "It takes effort to build a lasting routine."
+  },
+  {
+    "id": "cet4-encourage",
+    "level": "CET-4",
+    "word": "encourage",
+    "pos": "v.",
+    "meaning": "鼓励；促进",
+    "example": "The signs encourage visitors to return their cups."
+  },
+  {
+    "id": "cet4-environment",
+    "level": "CET-4",
+    "word": "environment",
+    "pos": "n.",
+    "meaning": "环境",
+    "example": "The library provides a quiet learning environment."
+  },
+  {
+    "id": "cet4-example",
+    "level": "CET-4",
+    "word": "example",
+    "pos": "n.",
+    "meaning": "例子；榜样",
+    "example": "Give an example to support your main point."
+  },
+  {
+    "id": "cet4-expect",
+    "level": "CET-4",
+    "word": "expect",
+    "pos": "v.",
+    "meaning": "预期；期待",
+    "example": "We expect the repairs to finish next week."
+  },
+  {
+    "id": "cet4-familiar",
+    "level": "CET-4",
+    "word": "familiar",
+    "pos": "adj.",
+    "meaning": "熟悉的",
+    "example": "The names of both streets sounded familiar."
+  },
+  {
+    "id": "cet4-feature",
+    "level": "CET-4",
+    "word": "feature",
+    "pos": "n./v.",
+    "meaning": "特点；以……为特色",
+    "example": "A useful feature of the app is its practice history."
+  },
+  {
+    "id": "cet4-focus",
+    "level": "CET-4",
+    "word": "focus",
+    "pos": "v./n.",
+    "meaning": "集中；焦点",
+    "example": "The discussion will focus on travel costs."
+  },
+  {
+    "id": "cet4-guide",
+    "level": "CET-4",
+    "word": "guide",
+    "pos": "n./v.",
+    "meaning": "指南；引导",
+    "example": "A simple guide explains how to use the equipment."
+  },
+  {
+    "id": "cet4-improve",
+    "level": "CET-4",
+    "word": "improve",
+    "pos": "v.",
+    "meaning": "改善；提高",
+    "example": "Regular feedback can improve the quality of a report."
+  },
+  {
+    "id": "cet4-include",
+    "level": "CET-4",
+    "word": "include",
+    "pos": "v.",
+    "meaning": "包括",
+    "example": "The price includes lunch and transport."
+  },
+  {
+    "id": "cet4-introduce",
+    "level": "CET-4",
+    "word": "introduce",
+    "pos": "v.",
+    "meaning": "介绍；引入",
+    "example": "The school introduced a new recycling programme."
+  },
+  {
+    "id": "cet4-local",
+    "level": "CET-4",
+    "word": "local",
+    "pos": "adj.",
+    "meaning": "当地的",
+    "example": "The course uses examples from local businesses."
+  },
+  {
+    "id": "cet4-manage",
+    "level": "CET-4",
+    "word": "manage",
+    "pos": "v.",
+    "meaning": "管理；设法做到",
+    "example": "We managed to finish before the library closed."
+  },
+  {
+    "id": "cet4-mention",
+    "level": "CET-4",
+    "word": "mention",
+    "pos": "v./n.",
+    "meaning": "提及",
+    "example": "Please mention where you found the information."
+  },
+  {
+    "id": "cet4-notice",
+    "level": "CET-4",
+    "word": "notice",
+    "pos": "v./n.",
+    "meaning": "注意到；通知",
+    "example": "Residents noticed that the street was becoming quieter."
+  },
+  {
+    "id": "cet4-option",
+    "level": "CET-4",
+    "word": "option",
+    "pos": "n.",
+    "meaning": "选项；选择",
+    "example": "Taking the train is another option."
+  },
+  {
+    "id": "cet4-organise",
+    "level": "CET-4",
+    "word": "organise",
+    "pos": "v.",
+    "meaning": "组织；安排",
+    "example": "The students organise a study group every week."
+  },
+  {
+    "id": "cet4-participate",
+    "level": "CET-4",
+    "word": "participate",
+    "pos": "v.",
+    "meaning": "参加",
+    "example": "Anyone in the neighbourhood can participate in the survey."
+  },
+  {
+    "id": "cet4-provide",
+    "level": "CET-4",
+    "word": "provide",
+    "pos": "v.",
+    "meaning": "提供",
+    "example": "The centre provides free Wi-Fi."
+  },
+  {
+    "id": "cet4-remind",
+    "level": "CET-4",
+    "word": "remind",
+    "pos": "v.",
+    "meaning": "提醒",
+    "example": "Please remind me to return the book."
+  },
+  {
+    "id": "cet4-replace",
+    "level": "CET-4",
+    "word": "replace",
+    "pos": "v.",
+    "meaning": "替换",
+    "example": "The library will replace the broken chairs."
+  },
+  {
+    "id": "cet4-require",
+    "level": "CET-4",
+    "word": "require",
+    "pos": "v.",
+    "meaning": "需要；要求",
+    "example": "Some activities require advance booking."
+  },
+  {
+    "id": "cet4-resource",
+    "level": "CET-4",
+    "word": "resource",
+    "pos": "n.",
+    "meaning": "资源",
+    "example": "Water is a limited resource in many regions."
+  },
+  {
+    "id": "cet4-respond",
+    "level": "CET-4",
+    "word": "respond",
+    "pos": "v.",
+    "meaning": "回应",
+    "example": "The team will respond to suggestions after the trial."
+  },
+  {
+    "id": "cet4-review",
+    "level": "CET-4",
+    "word": "review",
+    "pos": "v./n.",
+    "meaning": "复习；审查",
+    "example": "She reviews the new words every few days."
+  },
+  {
+    "id": "cet4-schedule",
+    "level": "CET-4",
+    "word": "schedule",
+    "pos": "n./v.",
+    "meaning": "时间表；安排",
+    "example": "The schedule lists the start time for each event."
+  },
+  {
+    "id": "cet4-support",
+    "level": "CET-4",
+    "word": "support",
+    "pos": "n./v.",
+    "meaning": "支持；支撑",
+    "example": "The evidence supports the author's conclusion."
+  },
+  {
+    "id": "cet4-survey",
+    "level": "CET-4",
+    "word": "survey",
+    "pos": "n./v.",
+    "meaning": "调查",
+    "example": "The survey asked students how they travelled to campus."
+  },
+  {
+    "id": "cet4-volunteer",
+    "level": "CET-4",
+    "word": "volunteer",
+    "pos": "n./v.",
+    "meaning": "志愿者；自愿做",
+    "example": "A volunteer helped the visitor find the entrance."
+  },
+  {
+    "id": "cet6-acknowledge",
+    "level": "CET-6",
+    "word": "acknowledge",
+    "pos": "v.",
+    "meaning": "承认；确认收到",
+    "example": "The researchers acknowledged the limitations of their method."
+  },
+  {
+    "id": "cet6-allocate",
+    "level": "CET-6",
+    "word": "allocate",
+    "pos": "v.",
+    "meaning": "分配",
+    "example": "The committee must allocate funds across several projects."
+  },
+  {
+    "id": "cet6-alternative",
+    "level": "CET-6",
+    "word": "alternative",
+    "pos": "n./adj.",
+    "meaning": "替代方案；可替代的",
+    "example": "The proposal offers a practical alternative to driving."
+  },
+  {
+    "id": "cet6-assess",
+    "level": "CET-6",
+    "word": "assess",
+    "pos": "v.",
+    "meaning": "评估",
+    "example": "The survey helps assess demand for the service."
+  },
+  {
+    "id": "cet6-assumption",
+    "level": "CET-6",
+    "word": "assumption",
+    "pos": "n.",
+    "meaning": "假设；设想",
+    "example": "That conclusion rests on an untested assumption."
+  },
+  {
+    "id": "cet6-attribute",
+    "level": "CET-6",
+    "word": "attribute",
+    "pos": "v./n.",
+    "meaning": "把……归因于；属性",
+    "example": "It would be misleading to attribute the entire change to one policy."
+  },
+  {
+    "id": "cet6-barrier",
+    "level": "CET-6",
+    "word": "barrier",
+    "pos": "n.",
+    "meaning": "障碍；屏障",
+    "example": "The cost of equipment remains a barrier to participation."
+  },
+  {
+    "id": "cet6-bias",
+    "level": "CET-6",
+    "word": "bias",
+    "pos": "n./v.",
+    "meaning": "偏差；使产生偏见",
+    "example": "Collecting data only at lunchtime may introduce bias."
+  },
+  {
+    "id": "cet6-capacity",
+    "level": "CET-6",
+    "word": "capacity",
+    "pos": "n.",
+    "meaning": "能力；容量",
+    "example": "The hall has a capacity of two hundred people."
+  },
+  {
+    "id": "cet6-coherent",
+    "level": "CET-6",
+    "word": "coherent",
+    "pos": "adj.",
+    "meaning": "连贯的；条理清楚的",
+    "example": "A coherent essay connects each example to its main point."
+  },
+  {
+    "id": "cet6-compile",
+    "level": "CET-6",
+    "word": "compile",
+    "pos": "v.",
+    "meaning": "汇编；编制",
+    "example": "The team compiled a list of questions from the interviews."
+  },
+  {
+    "id": "cet6-constraint",
+    "level": "CET-6",
+    "word": "constraint",
+    "pos": "n.",
+    "meaning": "限制；约束",
+    "example": "A budget constraint prevented the agency from hiring more staff."
+  },
+  {
+    "id": "cet6-contribute",
+    "level": "CET-6",
+    "word": "contribute",
+    "pos": "v.",
+    "meaning": "贡献；促成",
+    "example": "Several factors contributed to the decline."
+  },
+  {
+    "id": "cet6-conventional",
+    "level": "CET-6",
+    "word": "conventional",
+    "pos": "adj.",
+    "meaning": "常规的；传统的",
+    "example": "The team tested a method different from the conventional one."
+  },
+  {
+    "id": "cet6-credible",
+    "level": "CET-6",
+    "word": "credible",
+    "pos": "adj.",
+    "meaning": "可信的",
+    "example": "A claim is more credible when its source can be checked."
+  },
+  {
+    "id": "cet6-decline",
+    "level": "CET-6",
+    "word": "decline",
+    "pos": "n./v.",
+    "meaning": "下降；婉拒",
+    "example": "The agency reported a decline in evening visits."
+  },
+  {
+    "id": "cet6-derive",
+    "level": "CET-6",
+    "word": "derive",
+    "pos": "v.",
+    "meaning": "获得；源自",
+    "example": "The figures were derived from weekly records."
+  },
+  {
+    "id": "cet6-determine",
+    "level": "CET-6",
+    "word": "determine",
+    "pos": "v.",
+    "meaning": "确定；决定",
+    "example": "Further monitoring will determine whether the change is lasting."
+  },
+  {
+    "id": "cet6-distinguish",
+    "level": "CET-6",
+    "word": "distinguish",
+    "pos": "v.",
+    "meaning": "区分；辨别",
+    "example": "The study distinguishes missing data from recorded absences."
+  },
+  {
+    "id": "cet6-diverse",
+    "level": "CET-6",
+    "word": "diverse",
+    "pos": "adj.",
+    "meaning": "多样的",
+    "example": "The interviews reflected the needs of a diverse community."
+  },
+  {
+    "id": "cet6-dominant",
+    "level": "CET-6",
+    "word": "dominant",
+    "pos": "adj.",
+    "meaning": "占主导地位的",
+    "example": "Traffic was the dominant source of noise during the day."
+  },
+  {
+    "id": "cet6-emerge",
+    "level": "CET-6",
+    "word": "emerge",
+    "pos": "v.",
+    "meaning": "出现；显现",
+    "example": "A pattern began to emerge after several weeks."
+  },
+  {
+    "id": "cet6-estimate",
+    "level": "CET-6",
+    "word": "estimate",
+    "pos": "n./v.",
+    "meaning": "估计；估算",
+    "example": "The estimate may change when more data become available."
+  },
+  {
+    "id": "cet6-evaluate",
+    "level": "CET-6",
+    "word": "evaluate",
+    "pos": "v.",
+    "meaning": "评价；评估",
+    "example": "The group will evaluate the new approach at the end of the term."
+  },
+  {
+    "id": "cet6-evidence",
+    "level": "CET-6",
+    "word": "evidence",
+    "pos": "n.",
+    "meaning": "证据；依据",
+    "example": "There is insufficient evidence to support the broader claim."
+  },
+  {
+    "id": "cet6-exposure",
+    "level": "CET-6",
+    "word": "exposure",
+    "pos": "n.",
+    "meaning": "接触；暴露",
+    "example": "Shaded routes can reduce pedestrians' exposure to heat."
+  },
+  {
+    "id": "cet6-facilitate",
+    "level": "CET-6",
+    "word": "facilitate",
+    "pos": "v.",
+    "meaning": "促进；使便利",
+    "example": "Clear signs facilitate transfers between bus routes."
+  },
+  {
+    "id": "cet6-feasible",
+    "level": "CET-6",
+    "word": "feasible",
+    "pos": "adj.",
+    "meaning": "可行的",
+    "example": "Collecting data every day was not feasible for the small team."
+  },
+  {
+    "id": "cet6-flexible",
+    "level": "CET-6",
+    "word": "flexible",
+    "pos": "adj.",
+    "meaning": "灵活的",
+    "example": "A flexible schedule can accommodate people who work late."
+  },
+  {
+    "id": "cet6-identify",
+    "level": "CET-6",
+    "word": "identify",
+    "pos": "v.",
+    "meaning": "识别；找出",
+    "example": "The new form makes it easier to identify repeated requests."
+  },
+  {
+    "id": "cet6-implement",
+    "level": "CET-6",
+    "word": "implement",
+    "pos": "v.",
+    "meaning": "实施；执行",
+    "example": "The department plans to implement the policy in stages."
+  },
+  {
+    "id": "cet6-implication",
+    "level": "CET-6",
+    "word": "implication",
+    "pos": "n.",
+    "meaning": "含义；可能的影响",
+    "example": "The report discusses the implications for public transport."
+  },
+  {
+    "id": "cet6-incentive",
+    "level": "CET-6",
+    "word": "incentive",
+    "pos": "n.",
+    "meaning": "激励；奖励",
+    "example": "The scheme offers an incentive to use less energy."
+  },
+  {
+    "id": "cet6-indicator",
+    "level": "CET-6",
+    "word": "indicator",
+    "pos": "n.",
+    "meaning": "指标；信号",
+    "example": "A high average is only one indicator of performance."
+  },
+  {
+    "id": "cet6-indispensable",
+    "level": "CET-6",
+    "word": "indispensable",
+    "pos": "adj.",
+    "meaning": "不可缺少的",
+    "example": "Clear documentation is indispensable when others need to reproduce a result."
+  },
+  {
+    "id": "cet6-integrate",
+    "level": "CET-6",
+    "word": "integrate",
+    "pos": "v.",
+    "meaning": "整合；融入",
+    "example": "The team integrated local observations with existing statistics."
+  },
+  {
+    "id": "cet6-interpret",
+    "level": "CET-6",
+    "word": "interpret",
+    "pos": "v.",
+    "meaning": "解释；理解",
+    "example": "Readers need context to interpret the results correctly."
+  },
+  {
+    "id": "cet6-intervention",
+    "level": "CET-6",
+    "word": "intervention",
+    "pos": "n.",
+    "meaning": "干预；介入",
+    "example": "The city monitored temperatures before and after the intervention."
+  },
+  {
+    "id": "cet6-justify",
+    "level": "CET-6",
+    "word": "justify",
+    "pos": "v.",
+    "meaning": "证明……合理",
+    "example": "One successful trial does not justify a national rollout."
+  },
+  {
+    "id": "cet6-limitation",
+    "level": "CET-6",
+    "word": "limitation",
+    "pos": "n.",
+    "meaning": "局限；限制",
+    "example": "The main limitation is the short period covered by the data."
+  },
+  {
+    "id": "cet6-modify",
+    "level": "CET-6",
+    "word": "modify",
+    "pos": "v.",
+    "meaning": "修改；调整",
+    "example": "The researchers modified the form after the pilot."
+  },
+  {
+    "id": "cet6-monitor",
+    "level": "CET-6",
+    "word": "monitor",
+    "pos": "v./n.",
+    "meaning": "监测；监视器",
+    "example": "The team will monitor water levels throughout the summer."
+  },
+  {
+    "id": "cet6-notify",
+    "level": "CET-6",
+    "word": "notify",
+    "pos": "v.",
+    "meaning": "通知",
+    "example": "The system should notify staff whenever their shifts change."
+  },
+  {
+    "id": "cet6-objective",
+    "level": "CET-6",
+    "word": "objective",
+    "pos": "n./adj.",
+    "meaning": "目标；客观的",
+    "example": "The objective was to reduce waiting time at busy crossings."
+  },
+  {
+    "id": "cet6-outcome",
+    "level": "CET-6",
+    "word": "outcome",
+    "pos": "n.",
+    "meaning": "结果；成效",
+    "example": "A quick response does not always lead to a better outcome."
+  },
+  {
+    "id": "cet6-persist",
+    "level": "CET-6",
+    "word": "persist",
+    "pos": "v.",
+    "meaning": "持续；坚持",
+    "example": "Some faults persist even after a repair visit."
+  },
+  {
+    "id": "cet6-preliminary",
+    "level": "CET-6",
+    "word": "preliminary",
+    "pos": "adj.",
+    "meaning": "初步的",
+    "example": "The preliminary findings should be interpreted with care."
+  },
+  {
+    "id": "cet6-reliable",
+    "level": "CET-6",
+    "word": "reliable",
+    "pos": "adj.",
+    "meaning": "可靠的",
+    "example": "A reliable figure can be checked against its source."
+  },
+  {
+    "id": "cet6-reproduce",
+    "level": "CET-6",
+    "word": "reproduce",
+    "pos": "v.",
+    "meaning": "复现；复制",
+    "example": "Other readers should be able to reproduce the calculation."
+  },
+  {
+    "id": "cet6-representative",
+    "level": "CET-6",
+    "word": "representative",
+    "pos": "adj./n.",
+    "meaning": "有代表性的；代表",
+    "example": "Daily measurements should include a representative sample of locations."
+  },
+  {
+    "id": "cet6-sustainable",
+    "level": "CET-6",
+    "word": "sustainable",
+    "pos": "adj.",
+    "meaning": "可持续的",
+    "example": "The team chose a schedule that was sustainable over several years."
+  },
+  {
+    "id": "cet6-transparent",
+    "level": "CET-6",
+    "word": "transparent",
+    "pos": "adj.",
+    "meaning": "透明的；公开清楚的",
+    "example": "Publishing the assumptions makes the decision more transparent."
+  },
+  {
+    "id": "cet6-underestimate",
+    "level": "CET-6",
+    "word": "underestimate",
+    "pos": "v.",
+    "meaning": "低估",
+    "example": "A survey carried out after the lecture may underestimate dissatisfaction."
+  },
+  {
+    "id": "cet6-verify",
+    "level": "CET-6",
+    "word": "verify",
+    "pos": "v.",
+    "meaning": "核实；验证",
+    "example": "The agency checked the address to verify the report."
+  },
+  {
+    "id": "cet6-vulnerability",
+    "level": "CET-6",
+    "word": "vulnerability",
+    "pos": "n.",
+    "meaning": "脆弱性；易受影响程度",
+    "example": "Heat maps alone cannot show the vulnerability of every household."
+  }
+]
