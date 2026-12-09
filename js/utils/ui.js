@@ -6,19 +6,43 @@
  */
 
 export const ANSWER_LABELS = ['A', 'B', 'C', 'D'];
+export const ALPHABETICAL_ANSWER_LABELS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 
 let uid = 0;
 
 /**
- * 生成一组 A/B/C/D 单选答题卡。
- * @param {{ name?: string, options?: string[], value?: string, onChange?: (value: string) => void }} config
+ * 生成单选答题卡。多项词库与段落匹配可用下拉框。
+ * @param {{ name?: string, options?: string[], value?: string, onChange?: (value: string) => void, presentation?: 'radio' | 'select', label?: string }} config
  * @returns {HTMLFieldSetElement} 根元素（class: answer-card）
  */
-export function createAnswerCard({ name, options = ANSWER_LABELS, value = '', onChange = null } = {}) {
+export function createAnswerCard({
+  name, options = ANSWER_LABELS, value = '', onChange = null,
+  presentation = 'radio', label = '作答选项',
+} = {}) {
   const groupName = name || `answer-card-${++uid}`;
   const fieldset = document.createElement('fieldset');
   fieldset.className = 'answer-card';
   fieldset.dataset.answerCard = groupName;
+
+  if (presentation === 'select') {
+    const select = document.createElement('select');
+    select.name = groupName;
+    select.className = 'glass-input';
+    select.setAttribute('aria-label', label);
+    select.add(new Option('请选择', ''));
+    options.forEach((option, index) => {
+      const key = ALPHABETICAL_ANSWER_LABELS[index] ?? String(index + 1);
+      const text = typeof option === 'string' ? option : option?.text ?? '';
+      select.add(new Option(text ? `${key} · ${text}` : key, key));
+    });
+    select.value = value;
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+    if (typeof onChange === 'function') {
+      select.addEventListener('change', () => onChange(select.value));
+    }
+    fieldset.append(select);
+    return fieldset;
+  }
 
   options.forEach((option, index) => {
     const label = ANSWER_LABELS[index] ?? String(index + 1);
@@ -66,8 +90,7 @@ export function createAnswerCard({ name, options = ANSWER_LABELS, value = '', on
  */
 export function readAnswerCard(cardRoot) {
   if (!cardRoot) return '';
-  const checked = cardRoot.querySelector('input[type="radio"]:checked');
-  return checked ? checked.value : '';
+  return cardRoot.querySelector('input[type="radio"]:checked, select')?.value ?? '';
 }
 
 /*
