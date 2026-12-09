@@ -495,6 +495,7 @@ function renderListening(container, data, questions) {
 
   submitBtn.addEventListener('click', () => {
     let correctCount = 0;
+    let unanswered = 0;
     const wrongItems = [];
 
     items.forEach((item, index) => {
@@ -504,6 +505,7 @@ function renderListening(container, data, questions) {
       const isCorrect = picked !== '' && picked === answer;
 
       if (isCorrect) correctCount += 1;
+      if (!picked) unanswered += 1;
 
       // 标准答案标绿，选错的项标红；未作答时只显示正解
       root.querySelectorAll('.answer-option').forEach((option) => {
@@ -555,6 +557,7 @@ function renderListening(container, data, questions) {
         type: 'listening',
         total: items.length,
         correct: correctCount,
+        unanswered,
         duration: 0,
         createdAt: Date.now(),
       });
