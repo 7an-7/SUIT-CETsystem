@@ -219,5 +219,75 @@
         "explain": "全文从补充版本记录、改善说明到持续对话，强调开放数据需要持续维护，才能让不同使用者真正用起来。"
       }
     ]
+  },
+  {
+    "id": "cet6-repair-indicator",
+    "level": "CET-6",
+    "format": "close",
+    "title": "The Trouble with Counting Fast Repairs",
+    "passage": [
+      "A housing agency began publishing the proportion of repair requests closed within three working days. The figure was intended to show whether tenants could rely on a quick response. It rose steadily, and the agency initially treated this as good news. A tenants' group, however, reported that recurring faults were still common. A central heating problem could be marked as closed after a visit, then return as a fresh request a few days later. Each visit might satisfy the time target even if the original difficulty persisted.",
+      "The agency considered dropping the speed measure. Maintenance supervisors pointed out that doing so would make it harder to see when staff had failed to respond at all. A delay can be damaging even when a later repair is effective. They proposed keeping a measure of speed and adding a way to identify repeated requests about the same fault. The new indicator did not make it easier to present the results on a single slide, but it made the trade-off easier to discuss.",
+      "Identifying repeated requests turned out to require a change in the reporting form. Previously, every request was automatically given a new number. A tenant who chose a slightly different description would appear to be reporting an unrelated incident. The agency added a question asking whether the problem had been reported before and let tenants enter a previous reference number if they still had it. Staff also sampled a small number of cases and asked the people involved whether the fault had actually been resolved.",
+      "These changes exposed a difference between the work of two teams with similar response times. One team handled many inexpensive problems that could be resolved in a single visit. The other often dealt with ageing equipment for which replacement parts were hard to obtain. Repeated requests gave managers a reason to investigate, but the new figure did not by itself tell them which team was working more effectively.",
+      "The case illustrates why performance numbers are most useful when they lead to further questions. A measure can direct attention to a genuine problem and still be incomplete. Publishing two indicators is an improvement only if the people who use them understand what each one captures, how it was produced, and when they need to look more closely at individual cases."
+    ],
+    "questions": [
+      {
+        "q": "Why did the improved three-day figure fail to convince the tenants' group?",
+        "options": [
+          "It included requests from people outside the area.",
+          "A request could be marked closed before the underlying fault was resolved.",
+          "Most repairs had been reported by the maintenance staff.",
+          "The agency had stopped responding in the first three days."
+        ],
+        "answer": "B",
+        "explain": "第 1 段说某次上门后即可结单，同一故障复发又另开新单，速度指标无法体现真正修复。"
+      },
+      {
+        "q": "Why did supervisors want to retain a measure of speed?",
+        "options": [
+          "They wanted to make the results fit on a single slide.",
+          "They believed no repairs should take more than three days.",
+          "It would make replacement parts easier to obtain.",
+          "A measure of durable repairs alone might miss delays in first responding."
+        ],
+        "answer": "D",
+        "explain": "第 2 段指出最终修好也不能否定响应迟缓带来的损害。"
+      },
+      {
+        "q": "What change helped the agency link possibly related requests?",
+        "options": [
+          "Tenants could indicate that they had reported a problem before and add a reference number.",
+          "Teams had to keep all requests open for exactly three days.",
+          "The agency automatically grouped every heating request under one number.",
+          "Staff stopped asking tenants whether their faults were fixed."
+        ],
+        "answer": "A",
+        "explain": "第 3 段说明表单新增是否报告过及原记录号的字段。"
+      },
+      {
+        "q": "What lesson comes from the comparison of the two maintenance teams?",
+        "options": [
+          "The two teams took the same number of visits for identical tasks.",
+          "The team with more difficult work was necessarily performing better.",
+          "Different case mixes can complicate judgments based on repeat requests.",
+          "Results are reliable only when managers avoid sampling individual cases."
+        ],
+        "answer": "C",
+        "explain": "第 4 段表明设备老旧、备件难找会影响复发和结单情况，需结合工作类型判断团队表现。"
+      },
+      {
+        "q": "How does the author recommend using performance indicators?",
+        "options": [
+          "Use them as evidence that may warrant investigating specific cases.",
+          "Replace every partial measure with a single comprehensive number.",
+          "Publish results only when every fault has been resolved.",
+          "Apply a target only to tasks handled by the same team."
+        ],
+        "answer": "A",
+        "explain": "末段建议把指标作为继续追问、核对个案的起点。"
+      }
+    ]
   }
 ]

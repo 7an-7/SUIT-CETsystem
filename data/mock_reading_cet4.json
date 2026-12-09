@@ -217,5 +217,74 @@
         "explain": "全文从最短路线使用率低讲到结合骑行体验改线，核心是同时考虑距离和实际体验。"
       }
     ]
+  },
+  {
+    "id": "cet4-community-map",
+    "level": "CET-4",
+    "format": "close",
+    "title": "A Map Made with the Neighbourhood",
+    "passage": [
+      "When a community centre decided to make a map for new residents, its staff collected locations that appeared in existing town brochures. The draft showed the station, several large stores and the main public offices. It was accurate, but a volunteer who had moved to the area recently said that the map would not have answered many of her first questions. She had wanted to know which park gate had no steps and where she could sit while waiting for the bus.",
+      "The centre held two short walks with residents instead of asking them to approve the draft at a meeting. In the streets, people noticed details they would not have remembered indoors. They pointed out that a path shown as a shortcut became muddy after rain. Someone else explained that the wall outside a bakery offered a place to rest, even though it was not formally a bench.",
+      "Putting many details on one map introduced a new problem: what was easy to see on a large screen was hard to read on a phone or a small printed sheet. The team chose a few common needs for the main map. It placed other details in short notes organised by street. New residents could use the map to plan a simple trip and consult the notes when they needed more information.",
+      "After publication, the team let residents report changes by phone as well as online. Not all suggestions were added immediately. A volunteer checked issues such as a gate being locked at certain hours before changing the map. The centre wanted to avoid the frustration of sending people to a route that did not work. The project taught the staff that a neighbourhood map can depend as much on people who know a place as on information about where roads lead."
+    ],
+    "questions": [
+      {
+        "q": "What did the volunteer think was missing from the first draft?",
+        "options": [
+          "The names of all the large stores.",
+          "Practical details new residents might need.",
+          "The location of the main station.",
+          "References to the town brochures."
+        ],
+        "answer": "B",
+        "explain": "第 1 段举出无台阶的公园入口和候车时可休息的位置，指出初稿缺少日常出行细节。"
+      },
+      {
+        "q": "Why did the centre organise walks?",
+        "options": [
+          "Residents could notice details while actually using the streets.",
+          "The centre was unable to print the original map.",
+          "The roads in the draft had been drawn in the wrong order.",
+          "The volunteer wanted to measure the length of the main road."
+        ],
+        "answer": "A",
+        "explain": "第 2 段说明实地走访让居民想起在室内不会注意到的细节。"
+      },
+      {
+        "q": "How did the team make the main map easier to read?",
+        "options": [
+          "It published the map only for large screens.",
+          "It removed every route that could become muddy.",
+          "It limited what it showed and put extra information in separate notes.",
+          "It replaced the locations with photographs of the streets."
+        ],
+        "answer": "C",
+        "explain": "第 3 段把常见需要留在主图，其他信息按街道放入说明。"
+      },
+      {
+        "q": "Why did a volunteer check whether a gate was sometimes locked?",
+        "options": [
+          "To decide whether the gate needed to be replaced.",
+          "To prevent online users from reporting other problems.",
+          "To find out who had written the original brochure.",
+          "To confirm the route information before users relied on it."
+        ],
+        "answer": "D",
+        "explain": "最后一段说更新前核实信息，避免把使用者引到实际上不可行的路线。"
+      },
+      {
+        "q": "What is the main point of the passage?",
+        "options": [
+          "Residents' experience can make an area map more useful.",
+          "People learn new routes faster from printed maps.",
+          "A community centre should focus on roads used by visitors.",
+          "Maps can include all the information if the screen is large."
+        ],
+        "answer": "A",
+        "explain": "全文围绕如何用居民经验补足地理信息、提升地图的实用性。"
+      }
+    ]
   }
 ]

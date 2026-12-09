@@ -1,0 +1,28 @@
+{
+  "CET-4": {
+    "title": "四级原创模拟卷",
+    "readingIds": ["cet4-repair-table", "cet4-lunch-waste", "cet4-bike-route", "cet4-community-map"],
+    "listeningIds": ["cet4-news-tools", "cet4-news-ferry", "cet4-news-market", "cet4-dialogue-study", "cet4-dialogue-fair", "cet4-passage-sound", "cet4-passage-bottles", "cet4-passage-garden"],
+    "writing": {
+      "prompt": "Directions: For this part, you are allowed 30 minutes to write a short essay on how students can form a habit of helping others on campus. You should write at least 120 words but no more than 180 words.",
+      "reference": "Helping others on campus can begin with small actions. Students do not need to wait for a major volunteer event. They can share notes with a classmate who has been ill, explain a difficult exercise, or help a new student find a classroom. Such actions are easier to repeat when students make them part of their usual routine. For example, a study group can spend the last ten minutes of each meeting answering questions from anyone who needs help. The group should also ask people what they actually need. Giving quick advice may save time, but listening first can reveal a different problem. Universities can support these habits by offering visible opportunities, such as a regular book exchange. In this way, students learn that helping others is a practical skill, and ordinary acts of kindness become easier to sustain."
+    },
+    "translation": {
+      "prompt": "不少城市在旧社区里增加了小型公共阅读空间。它们有的设在社区服务中心，有的位于公园入口附近。居民可以在散步或接送孩子时顺路借还图书。为了让更多人愿意使用这些空间，管理人员根据附近居民的年龄和兴趣调整书目，并预留座位明亮的区域。这样一来，阅读空间既方便人们获取图书，也为邻里交流创造了机会。",
+      "reference": "Many cities have added small public reading spaces in older neighbourhoods. Some are located in community service centres and others near the entrances to parks. Residents can borrow and return books while out for a walk or taking their children to and from school. To encourage more people to use these spaces, staff adjust the selection of books to suit the ages and interests of local residents and provide well-lit seating areas. In this way, the reading spaces make books easier to access and give neighbours more opportunities to talk to one another."
+    }
+  },
+  "CET-6": {
+    "title": "六级原创模拟卷",
+    "readingIds": ["cet6-energy-savings", "cet6-urban-heat", "cet6-open-data", "cet6-repair-indicator"],
+    "listeningIds": ["cet6-dialogue-museum", "cet6-dialogue-remote", "cet6-passage-observers", "cet6-passage-schedule", "cet6-talk-feedback", "cet6-talk-heat", "cet6-talk-coast"],
+    "writing": {
+      "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay on the value of checking evidence before sharing information online. You can make comments, cite examples or use your personal experiences. You should write at least 150 words but no more than 200 words.",
+      "reference": "Checking evidence before sharing information online is a small action with considerable consequences. A confident headline can travel rapidly even when the original claim is uncertain. People who pass it on may sincerely believe that they are helping others, yet their recommendations can make a weak claim appear more credible. A useful first step is to locate the original source and ask whether it actually supports the headline. For example, a survey of several schools can reveal a local difficulty, but it cannot automatically show that students everywhere face the same problem. It is also worth checking when the information was published. A notice about a closed station might have been accurate on the day it appeared but misleading a month later. None of these checks requires an advanced qualification. They require a willingness to slow down and to acknowledge uncertainty. When reliable evidence is unavailable, waiting before sharing is often the simplest way to protect the quality of public discussion."
+    },
+    "translation": {
+      "prompt": "近年来，一些城市在制定公共交通规划时开始更重视居民的实际出行经历。除了统计乘客人数和车辆运行时间，规划团队还会跟随市民走完一段日常路线，了解换乘过程中遇到的困难。调查发现，表面上省时的方案有时需要乘客多次过马路，或者在缺少遮挡的站台上等候。为减少这些不便，有的城市重新安排站点位置，并改善了步行指引。实践表明，把实际观察和统计数据结合起来，有助于发现原来容易被忽略的问题，也能让公共服务更好地满足不同人群的出行需求。",
+      "reference": "In recent years, some cities have paid closer attention to residents’ actual journeys when planning public transport. In addition to collecting figures on passenger numbers and vehicle running times, planning teams accompany residents along parts of their usual routes to learn what difficulties they encounter when changing services. Investigations have found that options which appear to save time may require passengers to cross the road several times or wait at an exposed stop. To reduce these inconveniences, some cities have repositioned stops and improved signs for pedestrians. Experience suggests that combining direct observations with statistics helps reveal problems that were previously overlooked and allows public services to meet the travel needs of different groups more effectively."
+    }
+  }
+}
