@@ -1,4 +1,5 @@
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
+import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { update } from '../store.js';
 
 export const meta = { title: '听力', path: '/listening' };
@@ -524,8 +525,12 @@ function renderListening(container, data, questions) {
           id: item.question.id || `listen-q-${index}`,
           type: 'listening',
           question: item.question.q || `第 ${index + 1} 题`,
+          options: item.question.options,
           answer,
           userAnswer: picked,
+          analysis: item.question.explain,
+          sourceTitle: title,
+          wrongCount: 1,
           createdAt: Date.now(),
         });
       }
@@ -541,9 +546,7 @@ function renderListening(container, data, questions) {
     scoreEl.classList.toggle('listen-score--all', allCorrect);
 
     if (wrongItems.length > 0) {
-      update('wrongQuestions', (list) => {
-        wrongItems.forEach((entry) => list.push(entry));
-      });
+      update('wrongQuestions', (list) => mergeWrongQuestions(list, wrongItems));
     }
 
     update('answerRecords', (records) => {

@@ -2,6 +2,7 @@ export const meta = { title: '错题本', path: '/wrongbook' };
 
 import { getState, update } from '../store.js';
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
+import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 
 /* ============================ 常量 ============================ */
 
@@ -13,6 +14,7 @@ const TYPE_LABELS = {
 };
 
 const FILTERS = ['all', 'vocab', 'reading', 'listening', 'writing'];
+const LEGACY_SOURCES = { reading: './data/mock_reading.json', listening: './data/mock_listening.json' };
 
 const STYLE_TEXT = `
   .wrong-view { max-width: 820px; }
@@ -144,6 +146,8 @@ let currentFilter = 'all';
 let toastTimer = null;
 let boundRoot = null;
 let boundHandler = null;
+let renderToken = 0;
+let legacySources = new Map();
 
 /* ============================ 工具函数 ============================ */
 
@@ -161,8 +165,39 @@ function getAllQuestions() {
   return Array.isArray(list) ? list : [];
 }
 
-function findItem(id) {
-  return getAllQuestions().find((item) => item.id === id) || null;
+function isSameQuestion(item, id, type) {
+  return item.id === id && item.type === type;
+}
+
+function findItem(id, type) {
+  const item = getAllQuestions().find((entry) => isSameQuestion(entry, id, type));
+  return item ? withLegacySource(item) : null;
+}
+
+function withLegacySource(item) {
+  const source = legacySources.get(item.type);
+  const match = source?.questions?.find((question) =>
+    question.id === item.id && question.q === item.question && question.answer === item.answer);
+  if (!match) return item;
+  return {
+    ...item,
+    options: Array.isArray(item.options) && item.options.length ? item.options : match.options,
+    analysis: item.analysis || match.explain,
+    sourceTitle: item.sourceTitle || source.title,
+  };
+}
+
+async function loadLegacySource(type) {
+  try {
+    const response = await fetch(LEGACY_SOURCES[type]);
+    if (response.ok) {
+      const source = await response.json();
+      if (Array.isArray(source?.questions)) return [type, source];
+    }
+  } catch (error) {
+    console.warn('[wrongbook] 原题资料加载失败', error);
+  }
+  return [type, null];
 }
 
 /* ============================ 渲染 ============================ */
@@ -180,7 +215,6 @@ function renderFilter(container) {
 
 /** 单张错题卡片的内部 HTML；mode: 'view' 正常展示 | 'redo' 重新作答 */
 function itemInner(item, mode, detailOpen) {
-  const id = escapeHtml(item.id);
   const typeLabel = TYPE_LABELS[item.type] || '其他';
 
   if (mode === 'redo') {
@@ -199,11 +233,16 @@ function itemInner(item, mode, detailOpen) {
     `;
   }
 
+  const hasOptions = Array.isArray(item.options) && item.options.length > 0;
+  const date = typeof item.createdAt === 'number'
+    ? new Date(item.createdAt).toLocaleDateString('zh-CN')
+    : item.createdAt;
   const detail = detailOpen ? `
     <div class="wrong-detail">
+      ${item.sourceTitle ? `<p class="wrong-detail__row"><b>来源：</b>${escapeHtml(item.sourceTitle)}</p>` : ''}
       <p class="wrong-detail__row"><b>正确答案：</b>${escapeHtml(item.answer || '—')}</p>
       <p class="wrong-detail__row"><b>我的答案：</b>${escapeHtml(item.userAnswer || '未作答')}</p>
-      ${Array.isArray(item.options) && item.options.length ? `
+      ${hasOptions ? `
         <ol class="wrong-detail__options">
           ${item.options.map((option) => `<li>${escapeHtml(option)}</li>`).join('')}
         </ol>
@@ -215,17 +254,18 @@ function itemInner(item, mode, detailOpen) {
   return `
     <div class="wrong-item__top">
       <span class="wrong-badge wrong-badge--${escapeHtml(item.type)}">${typeLabel}</span>
-      <span class="wrong-item__date">${escapeHtml(item.createdAt || '')}</span>
+      <span class="wrong-item__date">${escapeHtml(date || '')}</span>
     </div>
     <p class="wrong-item__q">${escapeHtml(item.question)}</p>
     <p class="wrong-answer">
       <span>我的答案：<b class="wrong-answer__mine">${escapeHtml(item.userAnswer || '未作答')}</b></span>
       <span>正确答案：<b class="wrong-answer__key">${escapeHtml(item.answer || '—')}</b></span>
+      <span>答错 ${Number.isInteger(item.wrongCount) ? item.wrongCount : 1} 次</span>
     </p>
     ${detail}
     <div class="wrong-actions">
       <button type="button" class="wrong-btn" data-action="detail">${detailOpen ? '收起详情' : '查看详情'}</button>
-      <button type="button" class="wrong-btn wrong-btn--primary" data-action="retry">重新作答</button>
+      <button type="button" class="wrong-btn wrong-btn--primary" data-action="retry"${hasOptions ? '' : ' disabled'}>${hasOptions ? '重新作答' : '缺少选项'}</button>
       <button type="button" class="wrong-btn wrong-btn--danger" data-action="remove">移除</button>
     </div>
   `;
@@ -252,8 +292,8 @@ function renderList(container) {
   }
 
   listBox.innerHTML = shown.map((item) => `
-    <article class="wrong-item" data-id="${escapeHtml(item.id)}">
-      ${itemInner(item, 'view', false)}
+    <article class="wrong-item" data-id="${escapeHtml(item.id)}" data-type="${escapeHtml(item.type)}">
+      ${itemInner(withLegacySource(item), 'view', false)}
     </article>
   `).join('');
 }
@@ -290,26 +330,23 @@ function applyFilter(value, container) {
 
 function toggleDetail(itemEl, item) {
   const open = Boolean(itemEl.querySelector('.wrong-detail'));
-  const fresh = findItem(item.id) || item;
-  itemEl.innerHTML = itemInner(fresh, 'view', !open);
+  itemEl.innerHTML = itemInner(item, 'view', !open);
 }
 
 function enterRedo(itemEl, item) {
-  const fresh = findItem(item.id) || item;
   itemEl.classList.add('wrong-item--redo');
-  itemEl.innerHTML = itemInner(fresh, 'redo');
+  itemEl.innerHTML = itemInner(item, 'redo');
 
   const card = createAnswerCard({
-    name: `wrong-retry-${fresh.id}`,
-    options: Array.isArray(fresh.options) && fresh.options.length ? fresh.options : undefined,
+    name: `wrong-retry-${item.type}-${item.id}`,
+    options: item.options,
   });
   itemEl.querySelector('[data-role="retry-card"]').append(card);
 }
 
 function exitRedo(itemEl, item) {
-  const fresh = findItem(item.id) || item;
   itemEl.classList.remove('wrong-item--redo');
-  itemEl.innerHTML = itemInner(fresh, 'view', false);
+  itemEl.innerHTML = itemInner(item, 'view', false);
 }
 
 function submitRetry(itemEl, item, container) {
@@ -324,12 +361,12 @@ function submitRetry(itemEl, item, container) {
   hint.hidden = true;
 
   if (picked === item.answer) {
-    update('wrongQuestions', (list) => list.filter((q) => q.id !== item.id));
+    update('wrongQuestions', (list) => list.filter((question) => !isSameQuestion(question, item.id, item.type)));
     showToast(container, '回答正确，已从错题本移除', 'ok');
   } else {
-    update('wrongQuestions', (list) => list.map(
-      (q) => (q.id === item.id ? { ...q, userAnswer: picked } : q),
-    ));
+    update('wrongQuestions', (list) => mergeWrongQuestions(list, [{
+      ...item, userAnswer: picked, wrongCount: 1, createdAt: Date.now(),
+    }]));
     showToast(container, `回答错误，正确答案是 ${item.answer}，已更新记录`, 'err');
   }
   renderList(container);
@@ -337,7 +374,7 @@ function submitRetry(itemEl, item, container) {
 
 function removeItem(item, container) {
   if (!window.confirm('确定将这道错题移出错题本吗？')) return;
-  update('wrongQuestions', (list) => list.filter((q) => q.id !== item.id));
+  update('wrongQuestions', (list) => list.filter((question) => !isSameQuestion(question, item.id, item.type)));
   showToast(container, '已移除该错题', 'ok');
   renderList(container);
 }
@@ -354,7 +391,7 @@ function handleAction(event, container) {
 
   const itemEl = actionBtn.closest('.wrong-item');
   if (!itemEl) return;
-  const item = findItem(itemEl.dataset.id);
+  const item = findItem(itemEl.dataset.id, itemEl.dataset.type);
   if (!item) return;
 
   switch (actionBtn.dataset.action) {
@@ -387,7 +424,14 @@ function bindEvents(container) {
 
 /* ============================ 模块入口 ============================ */
 
-export function render(container) {
+export async function render(container) {
+  const token = ++renderToken;
+  const missingTypes = Object.keys(LEGACY_SOURCES).filter((type) => getAllQuestions().some((item) =>
+    item.type === type && (!item.options?.length || !item.analysis || !item.sourceTitle)));
+  const sources = await Promise.all(missingTypes.map(loadLegacySource));
+  if (token !== renderToken) return;
+
+  legacySources = new Map(sources);
   currentFilter = 'all';
 
   container.innerHTML = `
@@ -412,6 +456,8 @@ export function render(container) {
 }
 
 export function destroy() {
+  renderToken += 1;
+  legacySources.clear();
   if (boundRoot && boundHandler) boundRoot.removeEventListener('click', boundHandler);
   boundRoot = null;
   boundHandler = null;

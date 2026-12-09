@@ -5,6 +5,8 @@
  * 存储键：cet:state
  */
 
+import { mergeWrongQuestions } from './utils/wrong-questions.js';
+
 const STORAGE_KEY = 'cet:state';
 
 /** 首次运行或数据损坏时使用的初始结构 */
@@ -22,7 +24,7 @@ function createInitialState() {
       masteredIds: [],
     },
     // 错题数组，单项建议结构：
-    // { id, type: 'vocab' | 'reading' | 'listening' | 'writing', question, answer, userAnswer, createdAt }
+    // { id, type, question, options, answer, userAnswer, analysis, sourceTitle, wrongCount, createdAt }
     wrongQuestions: [],
     // 答题记录，单项统一结构：{ id, type, total, correct, duration, createdAt }
     // type 取值：'reading' | 'listening' | 'writing' | 'mock'（小写）
@@ -46,7 +48,13 @@ function loadState() {
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return initial;
 
     // 与默认结构浅合并，保证后续新增字段不会读到 undefined
-    return { ...initial, ...saved };
+    const wrongQuestions = Array.isArray(saved.wrongQuestions) ? saved.wrongQuestions : [];
+    // 旧版示例的题号可能与个人记录相同，先确认来源，再合并同题。
+    return {
+      ...initial,
+      ...saved,
+      wrongQuestions: saved.wrongSeeded ? wrongQuestions : mergeWrongQuestions(wrongQuestions),
+    };
   } catch (error) {
     console.warn('[store] 读取本地数据失败，已回退到初始数据', error);
     return initial;
@@ -93,7 +101,7 @@ export async function removeLegacyWrongSamples() {
     ]);
     const samples = new Set(questions.map(fingerprint));
     const wrongQuestions = state.wrongQuestions.filter((item) => !samples.has(fingerprint(item)));
-    setState({ wrongQuestions, wrongSeeded: false });
+    setState({ wrongQuestions: mergeWrongQuestions(wrongQuestions), wrongSeeded: false });
   } catch (error) {
     console.warn('[store] 示例错题清理暂未完成，下次启动时重试', error);
   }
