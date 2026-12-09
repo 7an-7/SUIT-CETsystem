@@ -1,0 +1,223 @@
+[
+  {
+    "id": "cet6-energy-savings",
+    "level": "CET-6",
+    "format": "bank",
+    "title": "Paying for Energy Savings",
+    "passage": [
+      "A municipal energy programme can look convincing on paper and still be difficult to implement. Many owners of older apartment buildings face budgetary [1] that prevent them from replacing inefficient equipment. To encourage investment, the city offers financial [2], such as low-interest loans and payments for completed work. Applications must include preliminary [3] of future savings, expressed in kilowatt-hours. These figures help the city compare projects, although they describe expected performance rather than what will necessarily happen after the equipment is installed.",
+      "The resulting decline in energy use can be [4] if attributed entirely to the equipment. A warm winter, for instance, can reduce demand for heating in renovated and unrenovated buildings alike. Analysts therefore need to [5] for weather and for changes in the number of occupied apartments. Some projects also receive meters for individual systems. The extra measurements allow inspectors to [6] whether the new equipment actually delivered the expected savings. This matters when city officials decide how to [7] limited funds among competing proposals next year.",
+      "Evaluation also involves owners who never applied. A long list of eligible buildings tells us little about actual programme [8], which is the proportion of eligible owners who participate. An owner may have declined a loan because renovation would disturb tenants, or may never have heard about the offer. Interviews provide [9] about the barriers that affected participation. Finally, publishing the assumptions and measurement methods makes the decision process more [10], since outside readers can see how the city reached its conclusions."
+    ],
+    "choices": [
+      "conventional",
+      "incentives",
+      "account",
+      "transparent",
+      "postpone",
+      "misleading",
+      "constraints",
+      "verify",
+      "inevitably",
+      "uptake",
+      "deliberately",
+      "evidence",
+      "allocate",
+      "estimates",
+      "temporary"
+    ],
+    "questions": [
+      {
+        "q": "Many owners face budgetary [1] that prevent them from replacing inefficient equipment.",
+        "answer": "G",
+        "explain": "budgetary constraints 表示预算限制，that 从句说明限制的后果。"
+      },
+      {
+        "q": "The city offers financial [2], such as low-interest loans and payments for completed work.",
+        "answer": "B",
+        "explain": "such as 列举的是促进投资的措施，financial incentives 指资金激励。"
+      },
+      {
+        "q": "Applications must include preliminary [3] of future savings, expressed in kilowatt-hours.",
+        "answer": "N",
+        "explain": "下句用 these figures 指代申请中填报的未来节能数值。尚未实施，只能提供 estimates（估算）。"
+      },
+      {
+        "q": "The resulting decline in energy use can be [4] if attributed entirely to the equipment.",
+        "answer": "F",
+        "explain": "后句说明天气也能降低供暖需求。如果只归因于设备，结论会有误导性，选 misleading。"
+      },
+      {
+        "q": "Analysts therefore need to [5] for weather and for changes in the number of occupied apartments.",
+        "answer": "C",
+        "explain": "account for 在这里表示将影响结果的因素纳入考虑。for 是搭配的一部分。"
+      },
+      {
+        "q": "The extra measurements allow inspectors to [6] whether the new equipment delivered the expected savings.",
+        "answer": "H",
+        "explain": "verify whether 表示核验是否属实。额外数据用来确认设备实际实现了预期中的多少节能效果。"
+      },
+      {
+        "q": "City officials decide how to [7] limited funds among competing proposals.",
+        "answer": "M",
+        "explain": "allocate funds among 表示在多个对象间分配资金，前文的效果核验是分配依据。"
+      },
+      {
+        "q": "A long list of eligible buildings tells us little about actual programme [8].",
+        "answer": "J",
+        "explain": "后面的定义指符合资格者中实际参加的比例，uptake 表示对某项计划的接受和参与。"
+      },
+      {
+        "q": "Interviews provide [9] about the barriers that affected participation.",
+        "answer": "L",
+        "explain": "访谈为识别参与障碍提供依据。provide evidence about 符合词性及语境。"
+      },
+      {
+        "q": "Publishing the assumptions and measurement methods makes the decision process more [10].",
+        "answer": "D",
+        "explain": "外部读者能看清结论如何形成，说明过程更 transparent（透明的）。"
+      }
+    ]
+  },
+  {
+    "id": "cet6-urban-heat",
+    "level": "CET-6",
+    "format": "match",
+    "title": "What Counts as a Hot Neighbourhood?",
+    "passage": [
+      "A) A city government must decide where to spend a limited heat adaptation budget. A satellite image can quickly identify districts that look unusually hot on a cloudless afternoon. Such maps are easy to present at a council meeting, partly because the colours seem to speak for themselves. But the temperature represented by each coloured patch depends on the instrument, the moment of observation and the surface beneath it. A useful map begins with a question about which conditions are relevant to a particular decision, rather than with a search for a single number that can settle every dispute.",
+      "B) The infrared instrument on a satellite estimates the temperature of surfaces that it can see. A black roof can therefore dominate the reading for part of a district even if pedestrians never stand on it. At street level people may spend most of their time in the shade of buildings, breathing air that has mixed with air from elsewhere. A map of hot surfaces can help engineers choose roofs for a coating trial. A project to reduce the heat felt by people walking to a bus stop needs observations closer to where those people actually walk.",
+      "C) The city could have placed a thermometer in every street, but installing and maintaining so many instruments was beyond its resources. Instead, its research team recruited volunteers to travel along fixed routes with air temperature sensors. A volunteer had to record the start time, finish time and any unexpected stop. The instruction was important: a rider delayed by a road closure would reach the final segment later than usual, when the surrounding air might already be cooling. Without that note, the difference might be assigned to the final street rather than to the delay.",
+      "D) Even a sensor designed to measure the air can accidentally register sunlight. When a device has been attached directly to a bicycle basket without a white shield, solar radiation warms the device itself. Under those circumstances it tends to report a higher temperature than the surrounding air. The team tried two placements beside an established weather station and kept the one that tracked the station more closely. Training for volunteers included a photograph of the correct arrangement, so a replacement bicycle would not quietly introduce a new measurement method.",
+      "E) Within each district the researchers chose routes that passed through several types of land use. They visited tree-lined residential streets, open squares, busy roads and blocks occupied by large buildings. This was a deliberate way of avoiding a result that applied only to the most convenient route. The average for each district was useful for a quick comparison, but it hid variations that were important to residents. A person who walked a short route across an open square could experience conditions quite unlike those of someone travelling farther under trees.",
+      "F) The project also collected evening measurements. A few paved areas that cooled slowly stayed warmer than their surroundings after the sun went down. This changed where the team expected an intervention to help: a canopy primarily provides shade while the sun is out, whereas changes to surfaces can affect how much heat a place releases later. The researchers warned that these evening observations had been made on still nights. A strong wind could carry warm air away and might alter the pattern, which was a reason for repeating the survey, not for dismissing the original results.",
+      "G) High temperatures were only one part of the policy problem. The researchers obtained broad indicators of social conditions, including whether older residents lived alone and whether households were likely to have access to cooling indoors. They avoided linking data to named individuals. Combining such indicators with observations gave the city a way to distinguish physical heat from vulnerability. A district that was slightly cooler on the map could still have more residents at risk if they could not easily reach a cool indoor space. That information changed which areas officials decided to visit first.",
+      "H) During several interviews, workers said they were usually far from home during the hottest hours. Delivery riders spent much of the day on streets that did not appear on maps of their residential districts, while some people working outdoors spent hours on the same exposed site. The researchers did not try to record complete movement histories. They asked where participants typically spent part of a working day. Those accounts helped explain why a risk assessment based only on home addresses would overlook certain people, even if its temperature readings were completely accurate.",
+      "I) Funding rules called for a short list of proposed projects and a reason for every choice. One neighbourhood put forward a shaded waiting area and drinking water near a popular bus interchange. Another proposed lighting and evening opening hours at a public building that already had a cool interior. The temperature map alone could not say which of these uses of money was better. The city needed to consider foot traffic, opening hours and likely maintenance alongside the measurements. This was the stage at which evidence became a set of choices rather than a ranking.",
+      "J) A separate question concerned how to tell whether any project had worked. Taking new readings on a cool day after installation and comparing them with old readings from a heat wave would exaggerate any improvement. The team therefore proposed monitoring a nearby site with no change during the same periods. The two sites would never be identical, but seeing how both responded to the same weather would help separate the effect of the intervention from the effect of the day on which a reading was taken.",
+      "K) Several people asked for all the underlying figures to be released. The team published the observations with the time and broad location, along with a note about routes not covered. It removed volunteered details that could identify someone. The map also marked stretches with no observations rather than filling the gaps with an apparently precise number. That choice made the display look less polished, but it reduced the likelihood that a decision maker would confuse an unknown condition with an observed one. Future surveys could target the clearly marked gaps.",
+      "L) Decisions made from a first survey remain open to revision. If a route becomes more heavily used after a bus service changes, the city might collect new observations even when the underlying buildings and streets are the same. A neighbourhood can also organise its own monitoring if it believes the original schedule missed an important condition. The most useful early surveys give later groups enough information about the method to repeat it. A map is then a record of what was observed under specified conditions, as well as a starting point for gathering better evidence."
+    ],
+    "questions": [
+      {
+        "q": "The city considered access to indoor cooling when deciding which areas deserved earlier attention.",
+        "answer": "G",
+        "explain": "G 段把室内降温条件纳入脆弱性评估，并指出这改变了优先走访区域。"
+      },
+      {
+        "q": "A measurement can be biased upward when sunlight heats the measuring equipment itself.",
+        "answer": "D",
+        "explain": "D 段说明未加白色遮罩的传感器会被太阳辐射加热，读数高于环境气温。"
+      },
+      {
+        "q": "Some areas with no readings were visibly identified as such when the results were shared.",
+        "answer": "K",
+        "explain": "K 段指出数据发布时明确标出无观测路段，避免别人把未知情况当成测量结果。"
+      },
+      {
+        "q": "Comparisons across an unchanged nearby location could help establish the effect of a project.",
+        "answer": "J",
+        "explain": "J 段建议选择附近未实施改造的地点作同期对照，以分离天气影响和项目效果。"
+      },
+      {
+        "q": "A highly visible roof can influence a reading that is poorly suited to judging conditions for people on foot.",
+        "answer": "B",
+        "explain": "B 段把可见屋顶表面温度与行人实际经历的街道气温作比较，说明两类项目需要不同测量。"
+      },
+      {
+        "q": "People's home locations may fail to indicate where they spend the hottest part of the day.",
+        "answer": "H",
+        "explain": "H 段的配送员与户外工人都是例子，单按住址评估会漏掉他们白天暴露的位置。"
+      },
+      {
+        "q": "A delay on a monitoring route might make a difference in time appear to be a difference between places.",
+        "answer": "C",
+        "explain": "C 段举例，道路封闭造成迟到，凉下来可能是时刻变化，不能归因于最后到达的街道。"
+      },
+      {
+        "q": "Even in an area that has a moderate overall reading, people can encounter quite different conditions on different walks.",
+        "answer": "E",
+        "explain": "E 段说平均值掩盖了区内差别，穿过开阔广场与树荫下步行时体感不同。"
+      },
+      {
+        "q": "A decision about spending also depended on how facilities would be used and looked after.",
+        "answer": "I",
+        "explain": "I 段末列出 foot traffic、opening hours 与 maintenance，是地图以外的资金决策依据。"
+      },
+      {
+        "q": "An area with less severe physical heat may still contain more people who are at risk.",
+        "answer": "G",
+        "explain": "G 段以较凉却更难到达凉爽室内空间的区域为例，说明热度和脆弱性不等同，同一段可匹配多题。"
+      }
+    ]
+  },
+  {
+    "id": "cet6-open-data",
+    "level": "CET-6",
+    "format": "close",
+    "title": "When Open Data Is Hard to Use",
+    "passage": [
+      "When a regional transport agency started publishing punctuality records, its directors expected researchers and community groups to build useful tools with them. The download page attracted interest, yet the most frequent enquiries were from users asking whether the files could be trusted. Some could not tell when the agency had changed the definition of a late departure. Others found gaps for particular stations and had no way of knowing whether those gaps meant the trains had not run or whether the records were missing. Downloading the files was easy; explaining what the files meant was the harder task.",
+      "The agency's first response was to replace the older files with cleaned copies. This did remove a number of obvious errors, but it produced another problem. A volunteer who wanted to update a report could no longer recreate the figures used in its first version. With no record of what had changed, a difference between reports might be due to better performance or to a different procedure for cleaning the data. The agency eventually began preserving each release and publishing a short description of changes beside it.",
+      "The team then tested a more ambitious idea. It selected three questions a member of the public might ask and gave them to people who had never worked for the agency. One participant could reproduce the published regional average but could not check whether a particular evening service was running more reliably. That difficulty pushed the team to publish a description of how station names, route names and train identifiers fit together. The addition looked less impressive than a new dashboard. It nevertheless made a kind of enquiry possible that the dashboard had never been designed to answer.",
+      "Not all barriers disappeared. Some changes to services meant that long comparisons could still be misleading, and a person looking at an unusual result might need to ask the agency for context. The directors came to see publication as the beginning of a relationship in which members of the public could ask different questions and explain where the documentation ran out. The number of downloads remained easy to count, but the team placed more weight on whether people could trace a finding back to its source and whether another reader could reach the same conclusion."
+    ],
+    "questions": [
+      {
+        "q": "Why did users initially ask the agency whether the files could be trusted?",
+        "options": [
+          "They had to acquire a licence before downloading the files.",
+          "The records were restricted to a small number of busy routes.",
+          "The download speed varied according to the time of day.",
+          "They lacked information needed to interpret changes and omissions in the records."
+        ],
+        "answer": "D",
+        "explain": "第 1 段列举迟到定义何时改变不明、部分站点记录缺失的原因不明，障碍在于如何解释文件。"
+      },
+      {
+        "q": "What unintended result did replacing older files produce?",
+        "options": [
+          "It became hard to reproduce results calculated from an earlier release.",
+          "The cleaning process introduced obvious errors into the station names.",
+          "Detailed records became available to fewer members of the public.",
+          "The agency overestimated how many people had downloaded the data."
+        ],
+        "answer": "A",
+        "explain": "第 2 段的 could no longer recreate the figures 对应早期结果无法复现，未说明清理引入了站名错误。"
+      },
+      {
+        "q": "Why does the author mention the participant's difficulty with a particular evening service?",
+        "options": [
+          "To show that personal enquiry was often too costly to support.",
+          "To show that a dataset can support a broad statistic while obstructing a more specific question.",
+          "To explain why evening timetables received fewer resources than daytime services.",
+          "To argue that routine questions should be answered by experienced agency staff."
+        ],
+        "answer": "B",
+        "explain": "第 3 段对比可复算地区平均值和无法追查某班晚车，说明仅有总体指标无法满足所有查询。"
+      },
+      {
+        "q": "According to the final paragraph, what became a more important measure of success?",
+        "options": [
+          "How few questions agency staff received after each release.",
+          "How frequently the transport dashboard was viewed.",
+          "Whether findings could be followed back to the data and confirmed by someone else.",
+          "Whether the agency could provide a single comparison covering every service change."
+        ],
+        "answer": "C",
+        "explain": "末段用下载量对比可追溯、可复现性，团队更重视后者。"
+      },
+      {
+        "q": "What does the passage suggest about publishing public data?",
+        "options": [
+          "It is best to avoid releasing figures until all possible questions have been anticipated.",
+          "Its value depends mostly on how quickly obvious errors are removed.",
+          "It requires ongoing work to make records interpretable and useful for varied questions.",
+          "Its main aim should be to supply statistics that other agencies can reproduce."
+        ],
+        "answer": "C",
+        "explain": "全文从补充版本记录、改善说明到持续对话，强调开放数据需要持续维护，才能让不同使用者真正用起来。"
+      }
+    ]
+  }
+]

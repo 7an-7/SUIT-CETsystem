@@ -1,0 +1,221 @@
+[
+  {
+    "id": "cet4-repair-table",
+    "level": "CET-4",
+    "format": "bank",
+    "title": "A Repair Table on Campus",
+    "passage": [
+      "At Northfield College, the library used to collect broken lamps and headphones on a shelf behind its front desk. Most of them were eventually thrown away. Now there is a repair table in the entrance hall where students can learn how to [1] those items instead of throwing them away. Visitors do not need to bring their own [2]: screwdrivers, pliers, and spare parts are waiting for them. A volunteer can also offer [3] on how to find the right replacement part when none is available on campus.",
+      "Safety comes first. Volunteers examine every electrical device [4] before anyone plugs it in. The service is especially useful for students who cannot [5] to buy a replacement. The volunteers guide visitors through simple jobs, such as replacing a switch on a desk lamp. After practising on a device with someone beside them, many students feel more [6] about trying similar jobs on their own.",
+      "The team keeps written [7] of each repair, listing the problem, the part used, and whether the item worked afterwards. On Fridays a volunteer goes around the residence halls to [8] donated parts and bring them back to the workshop. The project keeps usable objects out of the [9] stream and gives students a reason to learn what is inside the things they use. It grew [10]: the team ran one table for a full term before it agreed to start a second."
+    ],
+    "choices": [
+      "afford",
+      "temporary",
+      "familiar",
+      "carefully",
+      "confident",
+      "repair",
+      "collect",
+      "advice",
+      "rarely",
+      "tools",
+      "waste",
+      "gradually",
+      "records",
+      "prepared",
+      "expensive"
+    ],
+    "questions": [
+      {
+        "q": "Students can learn how to [1] those items instead of throwing them away.",
+        "answer": "F",
+        "explain": "how to 后接动词原形，丢弃物品的替代做法是 repair（修理），下文以更换台灯开关为例。"
+      },
+      {
+        "q": "Visitors do not need to bring their own [2]: screwdrivers, pliers, and spare parts are waiting for them.",
+        "answer": "J",
+        "explain": "冒号后的螺丝刀、钳子说明空格需要表示可自带的维修用具，tools 与语境吻合。"
+      },
+      {
+        "q": "A volunteer can also offer [3] on how to find the right replacement part.",
+        "answer": "H",
+        "explain": "offer advice on how to do something 表示就如何做某事提供建议，后文说明建议针对寻找替换部件。"
+      },
+      {
+        "q": "Volunteers examine every electrical device [4] before anyone plugs it in.",
+        "answer": "D",
+        "explain": "空格修饰动词 examine。前句强调安全，carefully 表示通电前仔细检查。"
+      },
+      {
+        "q": "The service is especially useful for students who cannot [5] to buy a replacement.",
+        "answer": "A",
+        "explain": "afford to do 是固定搭配，表示有经济能力做某事，cannot afford to buy 指买不起。"
+      },
+      {
+        "q": "Many students feel more [6] about trying similar jobs on their own.",
+        "answer": "E",
+        "explain": "feel confident about doing 表示有信心做某事。练习后愿意独立尝试的是信心的变化。"
+      },
+      {
+        "q": "The team keeps written [7] of each repair, listing the problem and the part used.",
+        "answer": "M",
+        "explain": "keep written records of 表示留下书面记录，后面的清单说明了记录内容。"
+      },
+      {
+        "q": "A volunteer goes around the residence halls to [8] donated parts and bring them back.",
+        "answer": "G",
+        "explain": "to 后接动词原形。前往各宿舍并带回零件说明此处是 collect（收集）。"
+      },
+      {
+        "q": "The project keeps usable objects out of the [9] stream.",
+        "answer": "K",
+        "explain": "waste stream 指不断产生并进入处置流程的废弃物。keep … out of 表示让还能使用的东西免于被丢弃。"
+      },
+      {
+        "q": "It grew [10]: the team ran one table for a full term before it agreed to start a second.",
+        "answer": "L",
+        "explain": "空格需要修饰 grew 的副词。先运行一学期才增开第二处说明增长是逐步的，选 gradually。"
+      }
+    ]
+  },
+  {
+    "id": "cet4-lunch-waste",
+    "level": "CET-4",
+    "format": "match",
+    "title": "What a School Learned from Its Lunch Trays",
+    "passage": [
+      "A) Every afternoon, employees at Oak Street School pushed a cart full of leftovers out of the dining hall. The cart looked equally full every day. Yet appearance told the staff almost nothing: a deep pile of dry bread might weigh less than a shallow pile of cooked vegetables. The school wanted a figure it could compare across weeks, so it started weighing food before putting it in the outdoor bins. Recording actual weights also meant staff could study what happened on ordinary days, rather than wait for a particularly bad photograph to convince people that there was a problem.",
+      "B) The kitchen first tried writing down everything it had cooked and subtracting what it had served. This approach measured only what remained in the kitchen, which was useful for deciding how much to prepare the next morning. It missed a different problem altogether: food that a student accepted and then returned on a tray. The staff therefore measured kitchen leftovers and tray leftovers separately. This division mattered because the causes of the two kinds of waste, and the people in a position to change them, were not always the same.",
+      "C) On the first collection day, a worker stood at the end of the tray line with three tubs. Students poured drinks into one, dropped paper into another, and placed leftover food into the last. At first, the extra tasks made the line move slowly. Student volunteers made a sign that used large drawings of a cup, a napkin, and an apple core. Children soon understood where things went without waiting for an adult to explain. The team continued to check the food tub once a week, since the weight of a few half-full cups could otherwise give a misleading result.",
+      "D) When the staff compared types of food, they found that bread rolls appeared in the tub even on days when students liked the main dish. Several students explained that a roll came automatically with each lunch, including meals that already contained rice or potatoes. The kitchen placed the rolls at the end of the serving counter and allowed students to take one if they wanted. It did not remove bread from the menu. After the change, bread waste fell while students who wanted a roll could still take one.",
+      "E) Portions of some dishes were an issue as well. Staff thought younger students would simply ask for less, but a quiet child could find it awkward to interrupt a busy server. The kitchen began displaying two sample portions at eye level and invited students to point to the size they wanted. Anyone who finished a small serving could return for more. As a result, several students tried a food they had previously avoided, because they could start with a smaller amount without committing to a full serving.",
+      "F) The team did not compare Monday with Tuesday and immediately announce that the programme worked. Enrolment was steady, but attendance was not: a school trip or a sports competition might leave many seats empty. An unusually quiet day would produce less waste even if every person behaved exactly as before. The staff counted the lunches served and calculated waste per lunch. They also compared several weeks at a time. This made a change in the results less likely to come from one unusual afternoon.",
+      "G) Timing mattered in a way the team had not expected. On warm days, many children joined the lunch line shortly before recess because they wanted to finish an activity outside first. A child who reached the table just before the bell had to choose between finishing a meal and keeping up with friends. For two classes, the school tried letting children play before lunch and then giving them a full period to sit and eat. Waste fell in those classes even though the food itself did not change.",
+      "H) Some edible food never reached students at all. Wrapped items that stayed unopened could sometimes be offered to someone else, whereas cooked food left out on serving trays required stricter handling. The school contacted a local community centre to discuss what it could take and how quickly it could collect it. The centre accepted unopened packages on days when a volunteer driver was available. Kitchen workers logged the donated items separately from discarded food so that a donation would not be mistaken for a reduction in the amount cooked.",
+      "I) The school made its results visible to students without publishing individual measurements. A noticeboard showed how much was discarded per lunch in each week and asked one question about the next change the school could try. It did not rank classrooms, since some groups ate at different times and had different menus. The display was most useful when it started a conversation, such as why many children left a particular vegetable untouched. The answer occasionally had more to do with how it was cooked than with a dislike of the vegetable itself.",
+      "J) The staff eventually reduced the number of weighing days. Daily measurement was useful at the beginning, but it took time away from serving food and cleaning the dining hall. By choosing the same two representative days each month, the school could still notice whether waste was rising again. One teacher suggested that the programme should be judged by whether it changed ordinary routines after the first burst of attention. The kitchen kept the portions and optional bread even when the children no longer saw workers standing beside a scale."
+    ],
+    "questions": [
+      {
+        "q": "The school changed when some students played so they had enough time to finish eating.",
+        "answer": "G",
+        "explain": "G 段的 play before lunch 和 a full period to sit and eat 对应调整活动时段、留出用餐时间。"
+      },
+      {
+        "q": "The school did not want comparisons between classes whose lunches were served under different conditions.",
+        "answer": "I",
+        "explain": "I 段明确说未给班级排名，因为用餐时段和菜单不同。"
+      },
+      {
+        "q": "The appearance of the leftovers was a poor guide to how much food was being wasted.",
+        "answer": "A",
+        "explain": "A 段用蓬松的干面包和较浅的一堆熟蔬菜对比，说明外观与重量不成正比。"
+      },
+      {
+        "q": "The size of some meals could be chosen without having to speak to a server.",
+        "answer": "E",
+        "explain": "E 段的指向展示份量（point to the size）对应无须口头提出要求。"
+      },
+      {
+        "q": "Counting only the food that never left the kitchen failed to reveal what came back uneaten.",
+        "answer": "B",
+        "explain": "B 段区分了厨房剩余和餐盘剩余，并指出最初的减法只能测到前一种。"
+      },
+      {
+        "q": "Students were still allowed to have bread after the kitchen stopped giving it to everyone.",
+        "answer": "D",
+        "explain": "D 段解释面包改为自取，菜单仍保留面包。"
+      },
+      {
+        "q": "The staff adjusted their figures to take absences into account.",
+        "answer": "F",
+        "explain": "F 段用 waste per lunch（每份午餐的浪费）来控制到校人数变化。"
+      },
+      {
+        "q": "Pictures helped students sort the things they left on their trays.",
+        "answer": "C",
+        "explain": "C 段的杯子、餐巾、果核图标协助学生快速分流剩余物。"
+      },
+      {
+        "q": "The amount of food given away was recorded separately from the amount thrown away.",
+        "answer": "H",
+        "explain": "H 段最后一句说明厨房分别记录捐赠物品和废弃食物。"
+      },
+      {
+        "q": "After collecting data frequently at first, the school chose a schedule it could maintain with less effort.",
+        "answer": "J",
+        "explain": "J 段从每日称重转向每月选取两个有代表性的日子，减轻了额外工作。"
+      }
+    ]
+  },
+  {
+    "id": "cet4-bike-route",
+    "level": "CET-4",
+    "format": "close",
+    "title": "A Shorter Ride Is Not Always a Better Ride",
+    "passage": [
+      "When the town of Milton built a bicycle route to its train station, its engineers chose roads that made the journey as short as possible. A year later they were surprised by how few commuters used it. On paper, the route cut 600 metres off the journey. On the road, however, it took riders through an intersection where drivers turning across the cycle lane could not easily see them.",
+      "The town asked a group of commuters to make the journey on two routes and describe what happened along the way. Some experienced riders preferred the shorter route, but most participants chose a slightly longer route that passed through a park and crossed only one busy road. Several could not recall how many minutes either journey had taken. They could, however, name the places where they had needed to stop or where they had felt unsure about what a driver would do.",
+      "The engineers used these reports to change their plans. They moved the official route through the park and gave cyclists a clear waiting space at the remaining crossing. Within six months, more cyclists were arriving at the station. The engineers could not attribute the entire increase to the new route: the town also added covered bicycle parking in the same period. So the engineers counted rides at the park entrance as well as bikes at the station. Both numbers rose, which suggested that the new route itself was being used.",
+      "The experience did not make travel time irrelevant. In a later project, the engineers still compared the distances of possible routes. What changed was the way they used those figures. A line on a map could tell them how far a rider had to travel. It could not show how many difficult decisions that rider had to make. For Milton, the aim became a trip predictable enough to repeat on a rainy morning or after a tiring day at work."
+    ],
+    "questions": [
+      {
+        "q": "What problem did the first route have?",
+        "options": [
+          "It ended too far from the train station.",
+          "It made it difficult for drivers at one intersection to see cyclists.",
+          "It could only be used during certain hours.",
+          "It covered a longer distance than the engineers had reported."
+        ],
+        "answer": "B",
+        "explain": "第 1 段最后一句说，部分转弯司机在交叉口难以看到骑车人。A、C 无依据，D 与缩短 600 米相反。"
+      },
+      {
+        "q": "What did the participants remember more clearly than the time taken?",
+        "options": [
+          "The cost of parking near the station.",
+          "The number of trains they could catch.",
+          "The names of roads they had passed.",
+          "The points where they had to stop or be especially alert."
+        ],
+        "answer": "D",
+        "explain": "第 2 段对比记不清耗时与能指出必须停车或难以判断司机动作的位置，选 D。"
+      },
+      {
+        "q": "Why did the town count riders at the park entrance?",
+        "options": [
+          "To see whether the route itself was attracting riders, beyond the effect of new parking.",
+          "To decide how much to charge for covered parking.",
+          "To find out which station passengers lived near the park.",
+          "To prove that all riders now preferred the longer route."
+        ],
+        "answer": "A",
+        "explain": "第 3 段说站点车辆增加也可能来自新建停车棚，为辨别路线是否被使用，另统计公园入口的车流。"
+      },
+      {
+        "q": "What does the final paragraph say about travel time?",
+        "options": [
+          "It matters only to experienced riders.",
+          "It stopped being measured after the first project.",
+          "It remains useful but cannot capture every difficulty on a journey.",
+          "It became less important because commuters were offered free trains."
+        ],
+        "answer": "C",
+        "explain": "第 4 段说仍然比较距离，同时指出线路长短无法反映途中需要处理的复杂情况。"
+      },
+      {
+        "q": "What is the main idea of the passage?",
+        "options": [
+          "Bicycle parking is the main reason people leave their cars at home.",
+          "A cycling route should be designed around the experience of riding it as well as its length.",
+          "Small towns cannot afford to improve every busy crossing.",
+          "Town engineers should choose routes through parks whenever possible."
+        ],
+        "answer": "B",
+        "explain": "全文从最短路线使用率低讲到结合骑行体验改线，核心是同时考虑距离和实际体验。"
+      }
+    ]
+  }
+]
