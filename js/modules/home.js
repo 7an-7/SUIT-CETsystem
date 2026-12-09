@@ -6,6 +6,7 @@ const quickLinks = [
   { name: '背诵练习', desc: '词汇释义 · 学习进度', href: '#/vocab' },
   { name: '阅读练习', desc: '四级 / 六级 · 三类专项', href: '#/reading' },
   { name: '听力练习', desc: '模拟对话 · 原文对照', href: '#/listening' },
+  { name: '整套模考', desc: '四级 / 六级 · 分阶段计时', href: '#/mock' },
   { name: '写作与翻译', desc: '限时作文 · 译文对照', href: '#/writing' },
   { name: '错题回顾', desc: '按题型复习错题', href: '#/wrongbook' },
   { name: '错题统计', desc: '按题型查看错题分布', href: '#/stats' },
@@ -88,7 +89,7 @@ function buildMarkup(m) {
       <article class="hero glass-card">
         <p class="hero-eyebrow">大学英语四级（CET-4） · 笔试</p>
         <h2 class="hero-title">${buildCountdown(daysLeft)}</h2>
-        <p class="hero-sub">完成一组阅读练习，再回顾错题</p>
+        <p class="hero-sub">按考试流程模拟，交卷后回顾错题</p>
         <div class="hero-meta">
           <div class="hero-meta-item">
             <span class="hero-meta-value">${m.learned}</span>
@@ -112,7 +113,8 @@ function buildMarkup(m) {
           </div>
         </div>
         <div class="hero-actions">
-          <a class="btn-primary" href="#/reading">开始阅读练习</a>
+          <a class="btn-primary" href="#/mock">进入整套模考</a>
+          <a class="btn-ghost" href="#/reading">阅读专项</a>
         </div>
       </article>
 

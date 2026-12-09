@@ -4,6 +4,7 @@ const routes = {
   '/vocab': () => import('./modules/vocab.js'),
   '/reading': () => import('./modules/reading.js'),
   '/listening': () => import('./modules/listening.js'),
+  '/mock': () => import('./modules/mock.js'),
   '/writing': () => import('./modules/writing.js'),
   '/wrongbook': () => import('./modules/wrongbook.js'),
   '/stats': () => import('./modules/stats.js'),

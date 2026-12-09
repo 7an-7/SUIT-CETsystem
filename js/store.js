@@ -31,6 +31,7 @@ function createInitialState() {
     readingSelectedId: null,
     listening: {},
     listeningSelectedId: null,
+    mock: {},
     // 答题记录，单项统一结构：{ id, type, total, correct, duration, createdAt }
     // type 取值：'reading' | 'listening' | 'writing' | 'mock'（小写）
     answerRecords: [],
