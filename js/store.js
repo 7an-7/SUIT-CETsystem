@@ -75,6 +75,30 @@ export function getState() {
   return { ...state };
 }
 
+/** 从旧版本状态中移除已经写入个人错题本的内置示例。 */
+export async function removeLegacyWrongSamples() {
+  if (!state.wrongSeeded) return;
+  if (!Array.isArray(state.wrongQuestions) || state.wrongQuestions.length === 0) return;
+
+  try {
+    const response = await fetch('./data/mock_wrong.json');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { questions } = await response.json();
+    if (!Array.isArray(questions) || questions.length === 0) return;
+
+    // 旧版允许改动示例题的作答，用原题内容、选项和预置日期确认来源。
+    const fingerprint = (item) => JSON.stringify([
+      item?.id, item?.type, item?.question, item?.options,
+      item?.answer, item?.analysis, item?.createdAt,
+    ]);
+    const samples = new Set(questions.map(fingerprint));
+    const wrongQuestions = state.wrongQuestions.filter((item) => !samples.has(fingerprint(item)));
+    setState({ wrongQuestions, wrongSeeded: false });
+  } catch (error) {
+    console.warn('[store] 示例错题清理暂未完成，下次启动时重试', error);
+  }
+}
+
 /**
  * 合并更新状态并写入 localStorage，随后通知所有订阅者。
  * @param {object} patch 需要覆盖的顶层字段，如 { vocab: { ... } }

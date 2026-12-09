@@ -1,6 +1,6 @@
 export const meta = { title: '统计', path: '/stats' };
 
-import { getState, setState, update } from '../store.js';
+import { getState } from '../store.js';
 
 /* ============================ 常量 ============================ */
 
@@ -94,7 +94,6 @@ const STYLE_TEXT = `
 let canvasRef = null;
 let resizeHandler = null;
 let cacheSegments = [];
-let renderToken = 0;
 
 /* ============================ 工具函数 ============================ */
 
@@ -110,28 +109,6 @@ function escapeHtml(value) {
 function getAllQuestions() {
   const list = getState().wrongQuestions;
   return Array.isArray(list) ? list : [];
-}
-
-/** 与 wrongbook.js 保持一致的播种策略：首次进入且为空时读取 mock 错题数据 */
-async function seedFromMock() {
-  const state = getState();
-  if (state.wrongSeeded) return;
-
-  if (getAllQuestions().length > 0) {
-    setState({ wrongSeeded: true });
-    return;
-  }
-
-  try {
-    const res = await fetch('./data/mock_wrong.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const questions = Array.isArray(data?.questions) ? data.questions : [];
-    update('wrongQuestions', (list) => (list.length ? list : questions));
-    setState({ wrongSeeded: true });
-  } catch (error) {
-    console.warn('[stats] 错题 mock 数据加载失败，下次进入将重试', error);
-  }
 }
 
 /** 按题型统计错题数量 */
@@ -290,7 +267,6 @@ function paint(container) {
 /* ============================ 模块入口 ============================ */
 
 export function render(container) {
-  const token = ++renderToken;
   computeSegments();
 
   container.innerHTML = `
@@ -324,20 +300,9 @@ export function render(container) {
     drawPieChart(canvasRef, cacheSegments);
   };
   window.addEventListener('resize', resizeHandler);
-
-  // store 尚未播种时先展示当前（可能为 0）的统计，读取 mock 后原地刷新，
-  // 避免 render 变成 async 与 router 的同步调用产生竞态
-  if (!getState().wrongSeeded) {
-    seedFromMock().then(() => {
-      if (token !== renderToken) return;
-      computeSegments();
-      paint(container);
-    });
-  }
 }
 
 export function destroy() {
-  renderToken += 1;
   if (resizeHandler) {
     window.removeEventListener('resize', resizeHandler);
     resizeHandler = null;

@@ -1,4 +1,5 @@
 import { createRouter } from './router.js';
+import { removeLegacyWrongSamples } from './store.js';
 import { initTheme } from './ui/theme.js';
 import { initGlass } from './ui/glass.js';
 
@@ -9,4 +10,5 @@ initGlass();
 const container = document.getElementById('app');
 const nav = document.getElementById('app-nav');
 
+await removeLegacyWrongSamples();
 createRouter({ container, nav }).start();

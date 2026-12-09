@@ -1,6 +1,6 @@
 export const meta = { title: '错题本', path: '/wrongbook' };
 
-import { getState, setState, update } from '../store.js';
+import { getState, update } from '../store.js';
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
 
 /* ============================ 常量 ============================ */
@@ -144,7 +144,6 @@ let currentFilter = 'all';
 let toastTimer = null;
 let boundRoot = null;
 let boundHandler = null;
-let renderToken = 0;
 
 /* ============================ 工具函数 ============================ */
 
@@ -164,28 +163,6 @@ function getAllQuestions() {
 
 function findItem(id) {
   return getAllQuestions().find((item) => item.id === id) || null;
-}
-
-/** 首次进入且错题本为空时，用 mock 数据播种；成功后打标记，避免"删光后刷新又复活" */
-async function seedFromMock() {
-  const state = getState();
-  if (state.wrongSeeded) return;
-
-  if (getAllQuestions().length > 0) {
-    setState({ wrongSeeded: true });
-    return;
-  }
-
-  try {
-    const res = await fetch('./data/mock_wrong.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const questions = Array.isArray(data?.questions) ? data.questions : [];
-    update('wrongQuestions', (list) => (list.length ? list : questions));
-    setState({ wrongSeeded: true });
-  } catch (error) {
-    console.warn('[wrongbook] 错题 mock 数据加载失败，下次进入将重试', error);
-  }
 }
 
 /* ============================ 渲染 ============================ */
@@ -410,12 +387,7 @@ function bindEvents(container) {
 
 /* ============================ 模块入口 ============================ */
 
-export async function render(container) {
-  const token = ++renderToken;
-
-  await seedFromMock();
-  if (token !== renderToken) return;
-
+export function render(container) {
   currentFilter = 'all';
 
   container.innerHTML = `
@@ -440,7 +412,6 @@ export async function render(container) {
 }
 
 export function destroy() {
-  renderToken += 1;
   if (boundRoot && boundHandler) boundRoot.removeEventListener('click', boundHandler);
   boundRoot = null;
   boundHandler = null;
