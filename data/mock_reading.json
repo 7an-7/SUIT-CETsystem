@@ -1,0 +1,33 @@
+{
+  "id": "reading-001",
+  "type": "reading",
+  "title": "阅读理解 · 睡眠与记忆（模拟题）",
+  "passage": "Many students believe that staying up late is the best way to prepare for exams. However, research on sleep and memory suggests the opposite. During deep sleep, the brain replays what we learned during the day and moves it into long-term storage. Students who sleep fewer than six hours before a test often remember less, even if they studied longer. A study of 300 college students found that those who kept a regular bedtime scored about 12 percent higher than those who studied late into the night. Experts therefore suggest that learners stop studying at least one hour before bed and keep a fixed sleep schedule, especially during the week before an exam. In short, a good night's sleep is not a waste of study time but part of it.",
+  "audio": null,
+  "questions": [
+    {
+      "id": "reading-001-q1",
+      "q": "What does the research on sleep and memory suggest?",
+      "options": [
+        "Staying up late improves long-term memory.",
+        "Less sleep may reduce what students remember.",
+        "Studying longer always leads to higher scores.",
+        "Sleep has nothing to do with test results."
+      ],
+      "answer": "B",
+      "explain": "第二句指出研究结论与“熬夜备考”相反，第三句说明睡眠不足的学生记住的内容更少，故选 B。"
+    },
+    {
+      "id": "reading-001-q2",
+      "q": "What do experts advise students to do before an exam?",
+      "options": [
+        "Study until midnight every night.",
+        "Sleep less but review more notes.",
+        "Keep a fixed sleep schedule.",
+        "Take a test without any sleep."
+      ],
+      "answer": "C",
+      "explain": "Experts therefore suggest ... keep a fixed sleep schedule，直接对应 C。"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "questions": [
+    {
+      "id": "w-001",
+      "type": "vocab",
+      "question": "Choose the word closest in meaning to the underlined one: He refused to abandon the project halfway.",
+      "options": ["放弃", "增强", "维持", "收集"],
+      "answer": "A",
+      "userAnswer": "B",
+      "analysis": "abandon 意为「放弃、中止」，高频搭配 abandon oneself to（沉溺于）。易混词：enhance（增强）、maintain（维持）、collect（收集）。",
+      "createdAt": "2026-11-02"
+    },
+    {
+      "id": "w-002",
+      "type": "vocab",
+      "question": "The report offers a comprehensive analysis of the causes of air pollution. The word \"comprehensive\" most likely means ____.",
+      "options": ["复杂的", "全面的", "强制的", "压缩的"],
+      "answer": "B",
+      "userAnswer": "A",
+      "analysis": "comprehensive 意为「全面的、综合的」，由 comprehend（理解）派生；注意与 compulsory（强制的）区分。",
+      "createdAt": "2026-11-05"
+    },
+    {
+      "id": "w-003",
+      "type": "reading",
+      "question": "According to Paragraph 2, the author believes that remote work mainly ____.",
+      "options": [
+        "cuts down the operating costs of companies",
+        "blurs the boundary between work and private life",
+        "reduces employees' overall productivity",
+        "weakens the loyalty of team members"
+      ],
+      "answer": "B",
+      "userAnswer": "D",
+      "analysis": "第二段指出远程办公让工作与生活的界限变得模糊（blur the line between work and life），故选 B；A、C、D 在本段均无依据。",
+      "createdAt": "2026-11-06"
+    },
+    {
+      "id": "w-004",
+      "type": "reading",
+      "question": "The phrase \"a double-edged sword\" in Paragraph 3 is closest in meaning to ____.",
+      "options": [
+        "something with both benefits and drawbacks",
+        "a weapon used only in ancient wars",
+        "a simple solution to a hard problem",
+        "a burden too heavy to carry"
+      ],
+      "answer": "A",
+      "userAnswer": "C",
+      "analysis": "a double-edged sword 指「双刃剑」，即利弊并存的事物，对应 A；C（轻松的解决办法）与文意相反。",
+      "createdAt": "2026-11-08"
+    },
+    {
+      "id": "w-005",
+      "type": "listening",
+      "question": "What does the woman suggest the man do?",
+      "options": [
+        "Attend the review session himself",
+        "Go over his notes before the exam",
+        "Skip the seminar and have a rest",
+        "Borrow her textbook for the test"
+      ],
+      "answer": "B",
+      "userAnswer": "A",
+      "analysis": "女士说 \"If I were you, I'd go over my notes first\"，为虚拟语气建议句型，故选 B；A 是把女士自己周末的安排误当成了建议。",
+      "createdAt": "2026-11-10"
+    },
+    {
+      "id": "w-006",
+      "type": "listening",
+      "question": "Why does the man call the housing office?",
+      "options": [
+        "To report a broken heater in his room",
+        "To apply for on-campus housing next term",
+        "To ask about changing to a single room",
+        "To check the rent of his current apartment"
+      ],
+      "answer": "C",
+      "userAnswer": "D",
+      "analysis": "对话开头男士说明来电目的是询问能否换到单人间（switch to a single room），故选 C；D 项的房租只是对话结尾顺带提及，并非来电目的。",
+      "createdAt": "2026-11-12"
+    },
+    {
+      "id": "w-007",
+      "type": "writing",
+      "question": "Which of the following is the most appropriate sentence for the concluding paragraph of an argumentative essay?",
+      "options": [
+        "In this essay, I will discuss three points.",
+        "To sum up, both views have their merits, but I stand by the former.",
+        "Firstly, social media brings people closer.",
+        "For example, many students use smartphones daily."
+      ],
+      "answer": "B",
+      "userAnswer": "D",
+      "analysis": "结论段需要总结全文并重申立场，B 用 To sum up 引出总结并表明态度；A 是开头句，C 是分论点，D 是举例句，均不适合收尾。",
+      "createdAt": "2026-11-13"
+    },
+    {
+      "id": "w-008",
+      "type": "writing",
+      "question": "Choose the sentence that is grammatically correct for CET writing.",
+      "options": [
+        "Every student have their own learning style.",
+        "The number of private cars are increasing rapidly.",
+        "Not only does reading broaden our minds, but it also enriches our life.",
+        "There is many people choose to study abroad."
+      ],
+      "answer": "C",
+      "userAnswer": "B",
+      "analysis": "C 正确使用了 Not only 引导的部分倒装（does reading broaden）；A 主谓不一致（have 应为 has），B 主谓不一致（are 应为 is），D 存在句与定语从句结构杂糅。",
+      "createdAt": "2026-11-14"
+    }
+  ]
+}

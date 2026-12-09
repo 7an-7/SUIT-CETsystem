@@ -1,0 +1,33 @@
+{
+  "id": "listening-001",
+  "type": "listening",
+  "title": "听力理解 · 图书借阅（模拟题）",
+  "passage": "W: Hello, I'd like to renew these two books, please. M: Sure. They're due today, so you'd better renew them online before five o'clock. W: Can I keep them for another two weeks? M: Yes, one renewal gives you fourteen more days. After that you have to return them. W: Great. And how much is the fine if I'm late? M: Two yuan per day for each book. W: I see. I'll set a reminder on my phone. M: That's a smart idea. Many students forget the due date during the exam week.",
+  "audio": "./audio/mock-listening-001.wav",
+  "questions": [
+    {
+      "id": "listening-001-q1",
+      "q": "How long can the woman keep the books after one renewal?",
+      "options": [
+        "Two days.",
+        "One week.",
+        "Fourteen days.",
+        "One month."
+      ],
+      "answer": "C",
+      "explain": "男士说 one renewal gives you fourteen more days，即续借一次可再用 14 天。"
+    },
+    {
+      "id": "listening-001-q2",
+      "q": "What is the fine for each late book per day?",
+      "options": [
+        "One yuan.",
+        "Two yuan.",
+        "Five yuan.",
+        "Nothing."
+      ],
+      "answer": "B",
+      "explain": "男士明确说 Two yuan per day for each book。"
+    }
+  ]
+}

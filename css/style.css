@@ -1,0 +1,1292 @@
+/* ==========================================================================
+   CET 备考系统 · Liquid Glass 设计系统
+   --------------------------------------------------------------------------
+   1. 设计 token（浅色 / 深色）
+   2. 基础重置与背景
+   3. 玻璃材质（多层背景 + 分层模糊 + 菲涅尔描边 + 光标高光）
+   4. 按钮 / 表单 / 导航 / 布局
+   5. 首页组件
+   6. 标准答题卡（js/utils/ui.js 唯一实现）
+   7. 模块切换动效 / 响应式 / 无障碍
+   ========================================================================== */
+
+/* ============================ 1. 设计 token ============================ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* 背景 */
+  --bg-solid: #e9edf8;
+  --bg-gradient: linear-gradient(158deg, #eef4fc 0%, #e8ecfa 34%, #f1eaf7 66%, #f9f1ea 100%);
+  --blob-opacity: 0.55;
+
+  /* 文字 */
+  --color-text: #151823;
+  --color-text-soft: rgba(21, 24, 35, 0.74);
+  --color-muted: rgba(35, 42, 64, 0.56);
+  --color-line: rgba(30, 42, 80, 0.12);
+
+  /* 主题色 */
+  --color-primary: #5468f0;
+  --color-primary-deep: #3f4fdc;
+  --color-on-accent: #ffffff;
+  --color-success: #1f8f5f;
+  --color-danger: #c8465f;
+  --color-warning: #a06a10;
+  --accent-gradient: linear-gradient(135deg, #7180ff 0%, #5a63ee 46%, #8f63e8 100%);
+
+  /* 玻璃材质 */
+  --glass-tint-1: rgba(255, 255, 255, 0.66);
+  --glass-tint-2: rgba(255, 255, 255, 0.34);
+  --glass-tint-3: rgba(255, 255, 255, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-glow-color: rgba(255, 255, 255, 0.5);
+  --glass-fallback: rgba(240, 243, 252, 0.94);
+  --glass-shadow:
+    0 28px 64px -32px rgba(46, 58, 116, 0.34),
+    0 10px 28px -18px rgba(46, 58, 116, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -22px 46px -36px rgba(84, 104, 240, 0.35);
+
+  /* 菲涅尔 / 色散描边 */
+  --ring-1: rgba(255, 255, 255, 0.96);
+  --ring-2: rgba(150, 205, 255, 0.55);
+  --ring-3: rgba(255, 165, 225, 0.45);
+  --ring-4: rgba(255, 255, 255, 0.9);
+
+  /* 导航 */
+  --nav-bg: rgba(255, 255, 255, 0.3);
+  --nav-border: rgba(255, 255, 255, 0.55);
+  --nav-hover: rgba(255, 255, 255, 0.42);
+  --nav-active: rgba(255, 255, 255, 0.84);
+  --nav-active-shadow:
+    0 6px 16px -8px rgba(40, 52, 110, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  /* 按钮 / 表单 */
+  --btn-shadow:
+    0 18px 40px -18px rgba(72, 84, 230, 0.65),
+    0 6px 18px -10px rgba(72, 84, 230, 0.5);
+  --field-bg: rgba(255, 255, 255, 0.55);
+  --field-border: rgba(255, 255, 255, 0.82);
+  --overlay-bg: rgba(238, 243, 252, 0.55);
+
+  /* 首页 hero */
+  --hero-1: rgba(255, 255, 255, 0.7);
+  --hero-2: rgba(230, 237, 255, 0.4);
+
+  /* Canvas 图表（js/modules/stats.js 读取） */
+  --color-canvas-surface: #ffffff;
+  --color-canvas-track: #eef1f6;
+  --color-canvas-text: #1b2131;
+  --color-canvas-muted: #8a93a8;
+
+  /* 形状 / 动效 */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-2xl: 34px;
+  --radius-pill: 999px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Helvetica Neue", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --ease-apple: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg-solid: #070a14;
+    --bg-gradient: linear-gradient(155deg, #080b16 0%, #0c1122 38%, #141026 70%, #1a1220 100%);
+    --blob-opacity: 0.34;
+
+    --color-text: #eef2fb;
+    --color-text-soft: rgba(238, 242, 251, 0.78);
+    --color-muted: rgba(214, 224, 248, 0.58);
+    --color-line: rgba(180, 200, 255, 0.16);
+
+    --color-primary: #96a2ff;
+    --color-primary-deep: #b3bcff;
+    --color-on-accent: #ffffff;
+    --color-success: #5ad3a0;
+    --color-danger: #ff8ba3;
+    --color-warning: #e6b566;
+    --accent-gradient: linear-gradient(135deg, #5d6dfa 0%, #6a5bf0 50%, #a05ce0 100%);
+
+    --glass-tint-1: rgba(46, 56, 88, 0.72);
+    --glass-tint-2: rgba(22, 28, 46, 0.5);
+    --glass-tint-3: rgba(36, 44, 74, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-glow-color: rgba(150, 175, 255, 0.3);
+    --glass-fallback: rgba(22, 27, 44, 0.94);
+    --glass-shadow:
+      0 32px 80px -36px rgba(0, 0, 0, 0.85),
+      0 12px 32px -20px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -26px 52px -40px rgba(120, 150, 255, 0.35);
+
+    --ring-1: rgba(255, 255, 255, 0.55);
+    --ring-2: rgba(120, 200, 255, 0.4);
+    --ring-3: rgba(255, 140, 220, 0.3);
+    --ring-4: rgba(255, 255, 255, 0.35);
+
+    --nav-bg: rgba(255, 255, 255, 0.05);
+    --nav-border: rgba(255, 255, 255, 0.1);
+    --nav-hover: rgba(255, 255, 255, 0.08);
+    --nav-active: rgba(255, 255, 255, 0.12);
+    --nav-active-shadow:
+      0 8px 20px -12px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+    --btn-shadow:
+      0 20px 44px -20px rgba(70, 90, 255, 0.7),
+      0 6px 18px -10px rgba(70, 90, 255, 0.5);
+    --field-bg: rgba(255, 255, 255, 0.06);
+    --field-border: rgba(255, 255, 255, 0.14);
+    --overlay-bg: rgba(8, 10, 20, 0.55);
+
+    --hero-1: rgba(42, 52, 88, 0.62);
+    --hero-2: rgba(20, 26, 46, 0.45);
+
+    --color-canvas-surface: #1a2036;
+    --color-canvas-track: #2a3350;
+    --color-canvas-text: #eef2fb;
+    --color-canvas-muted: #93a0bd;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-solid: #070a14;
+  --bg-gradient: linear-gradient(155deg, #080b16 0%, #0c1122 38%, #141026 70%, #1a1220 100%);
+  --blob-opacity: 0.34;
+
+  --color-text: #eef2fb;
+  --color-text-soft: rgba(238, 242, 251, 0.78);
+  --color-muted: rgba(214, 224, 248, 0.58);
+  --color-line: rgba(180, 200, 255, 0.16);
+
+  --color-primary: #96a2ff;
+  --color-primary-deep: #b3bcff;
+  --color-on-accent: #ffffff;
+  --color-success: #5ad3a0;
+  --color-danger: #ff8ba3;
+  --color-warning: #e6b566;
+  --accent-gradient: linear-gradient(135deg, #5d6dfa 0%, #6a5bf0 50%, #a05ce0 100%);
+
+  --glass-tint-1: rgba(46, 56, 88, 0.72);
+  --glass-tint-2: rgba(22, 28, 46, 0.5);
+  --glass-tint-3: rgba(36, 44, 74, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-glow-color: rgba(150, 175, 255, 0.3);
+  --glass-fallback: rgba(22, 27, 44, 0.94);
+  --glass-shadow:
+    0 32px 80px -36px rgba(0, 0, 0, 0.85),
+    0 12px 32px -20px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -26px 52px -40px rgba(120, 150, 255, 0.35);
+
+  --ring-1: rgba(255, 255, 255, 0.55);
+  --ring-2: rgba(120, 200, 255, 0.4);
+  --ring-3: rgba(255, 140, 220, 0.3);
+  --ring-4: rgba(255, 255, 255, 0.35);
+
+  --nav-bg: rgba(255, 255, 255, 0.05);
+  --nav-border: rgba(255, 255, 255, 0.1);
+  --nav-hover: rgba(255, 255, 255, 0.08);
+  --nav-active: rgba(255, 255, 255, 0.12);
+  --nav-active-shadow:
+    0 8px 20px -12px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --btn-shadow:
+    0 20px 44px -20px rgba(70, 90, 255, 0.7),
+    0 6px 18px -10px rgba(70, 90, 255, 0.5);
+  --field-bg: rgba(255, 255, 255, 0.06);
+  --field-border: rgba(255, 255, 255, 0.14);
+  --overlay-bg: rgba(8, 10, 20, 0.55);
+
+  --hero-1: rgba(42, 52, 88, 0.62);
+  --hero-2: rgba(20, 26, 46, 0.45);
+
+  --color-canvas-surface: #1a2036;
+  --color-canvas-track: #2a3350;
+  --color-canvas-text: #eef2fb;
+  --color-canvas-muted: #93a0bd;
+}
+
+/* ============================ 2. 基础重置与背景 ============================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg-solid);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(110, 130, 255, 0.28);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* 滚动条（WebKit） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(120, 135, 190, 0.35);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 135, 190, 0.55);
+  background-clip: content-box;
+}
+
+/* 环境光斑：让玻璃有可折射的层次，transform 驱动，不触发 layout */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-backdrop__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: var(--blob-opacity);
+  will-change: transform;
+}
+
+.app-backdrop__blob--a {
+  top: -18vh;
+  left: -12vw;
+  width: 46vw;
+  height: 46vw;
+  min-width: 420px;
+  min-height: 420px;
+  background: radial-gradient(circle at 35% 35%, rgba(126, 160, 255, 0.85), rgba(126, 160, 255, 0) 68%);
+  animation: blob-drift-a 34s var(--ease-apple) infinite alternate;
+}
+
+.app-backdrop__blob--b {
+  right: -16vw;
+  top: 8vh;
+  width: 42vw;
+  height: 42vw;
+  min-width: 380px;
+  min-height: 380px;
+  background: radial-gradient(circle at 50% 50%, rgba(214, 140, 255, 0.7), rgba(214, 140, 255, 0) 66%);
+  animation: blob-drift-b 42s var(--ease-apple) infinite alternate;
+}
+
+.app-backdrop__blob--c {
+  bottom: -22vh;
+  left: 26vw;
+  width: 52vw;
+  height: 52vw;
+  min-width: 460px;
+  min-height: 460px;
+  background: radial-gradient(circle at 50% 50%, rgba(140, 226, 230, 0.52), rgba(140, 226, 230, 0) 66%);
+  animation: blob-drift-c 38s var(--ease-apple) infinite alternate;
+}
+
+@keyframes blob-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6vw, 5vh, 0) scale(1.12);
+  }
+}
+
+@keyframes blob-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-5vw, 8vh, 0) scale(0.94);
+  }
+}
+
+@keyframes blob-drift-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(-4vw, -6vh, 0) scale(1.1);
+  }
+}
+
+/* ============================ 3. 玻璃材质 ============================ */
+
+/*
+ * 分层结构：
+ *   background   —— 多层半透明渐变（模拟玻璃厚度与内部漫反射）
+ *   backdrop-filter —— blur + saturate 分层模糊
+ *   ::before     —— 菲涅尔高光 + 极细色散色边（conic 光谱描边）
+ *   ::after      —— 随光标移动的柔和反射高光（--mx / --my 由 js/ui/glass.js 写入）
+ *   box-shadow   —— 大范围环境漫阴影 + 内侧顶部高光 + 底部反光
+ */
+.glass-surface,
+.glass-card,
+.quick-link {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 100% at var(--mx, 18%) var(--my, -10%),
+      var(--glass-glow-color) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(155deg, var(--glass-tint-1), var(--glass-tint-2) 46%, var(--glass-tint-3));
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: var(--glass-shadow);
+  transform: translateY(var(--lift, 0px));
+  transition:
+    transform 0.5s var(--spring),
+    box-shadow 0.5s var(--ease-apple),
+    border-color 0.35s var(--ease-apple);
+}
+
+.glass-surface::before,
+.glass-card::before,
+.quick-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    var(--ring-1) 0deg,
+    var(--ring-2) 46deg,
+    rgba(255, 255, 255, 0.04) 108deg,
+    rgba(255, 255, 255, 0.02) 206deg,
+    var(--ring-3) 282deg,
+    var(--ring-4) 340deg,
+    var(--ring-1) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.glass-surface::after,
+.glass-card::after,
+.quick-link::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px 220px at var(--mx, 50%) var(--my, 12%),
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: var(--glow, 0);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.55s var(--ease-apple);
+  pointer-events: none;
+}
+
+.glass-surface:hover,
+.glass-card:hover,
+.quick-link:hover {
+  --glow: 1;
+  border-color: var(--glass-border);
+}
+
+/* 玻璃内的内容位于伪元素之上 */
+.glass-surface > *,
+.glass-card > *,
+.quick-link > * {
+  position: relative;
+  z-index: 1;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface,
+  .glass-card,
+  .quick-link {
+    background:
+      radial-gradient(120% 100% at var(--mx, 18%) var(--my, -10%),
+        var(--glass-glow-color) 0%, rgba(255, 255, 255, 0) 58%),
+      var(--glass-fallback);
+  }
+}
+
+/* 轻量玻璃：用于次级容器，保持层次但不抢主内容 */
+.glass-soft {
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+/* ============================ 4. 按钮 / 表单 / 导航 / 布局 ============================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.5s var(--spring),
+    box-shadow 0.45s var(--ease-apple),
+    background 0.4s var(--ease-apple),
+    color 0.3s var(--ease-apple);
+}
+
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--accent-gradient);
+  color: var(--color-on-accent);
+  box-shadow:
+    var(--btn-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(var(--lift, 0px));
+}
+
+.btn-primary:hover {
+  --lift: -1px;
+  box-shadow:
+    0 22px 46px -20px rgba(72, 84, 230, 0.6),
+    0 8px 20px -12px rgba(72, 84, 230, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary:disabled {
+  background: var(--glass-fallback);
+  color: var(--color-muted);
+  box-shadow: none;
+  cursor: default;
+}
+
+.btn-ghost {
+  border: 1px solid var(--glass-border);
+  background: var(--nav-bg);
+  color: var(--color-text);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 14px 30px -22px rgba(40, 52, 110, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(var(--lift, 0px));
+}
+
+.btn-ghost:hover {
+  --lift: -1px;
+  background: var(--nav-hover);
+}
+
+/* 表单：与玻璃体系统一 */
+.glass-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-md);
+  background: var(--field-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  resize: vertical;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.glass-input::placeholder {
+  color: var(--color-muted);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(110, 128, 255, 0.6);
+  box-shadow:
+    0 0 0 4px rgba(110, 128, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- 顶部导航 ---------- */
+
+.app-header {
+  position: sticky;
+  top: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px 20px;
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 9px 12px 9px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.app-brand__mark {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--accent-gradient);
+  box-shadow:
+    0 8px 18px -8px rgba(80, 96, 240, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+
+.app-brand__mark::after {
+  content: "";
+  position: absolute;
+  inset: 2px 2px auto;
+  height: 45%;
+  border-radius: 7px 7px 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  padding: 4px;
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius-pill);
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.app-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.app-nav a {
+  flex: none;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition:
+    background 0.35s var(--ease-apple),
+    color 0.3s var(--ease-apple),
+    box-shadow 0.35s var(--ease-apple);
+}
+
+.app-nav a:hover {
+  color: var(--color-text);
+  background: var(--nav-hover);
+}
+
+.app-nav a.is-active {
+  color: var(--color-text);
+  background: var(--nav-active);
+  font-weight: 600;
+  box-shadow: var(--nav-active-shadow);
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--nav-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  transition:
+    transform 0.5s var(--spring),
+    background 0.3s var(--ease-apple),
+    box-shadow 0.35s var(--ease-apple);
+}
+
+.theme-toggle:hover {
+  background: var(--nav-hover);
+  box-shadow: 0 10px 22px -14px rgba(40, 52, 110, 0.6);
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ---------- 主内容区 ---------- */
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+body[data-route="/start"] .app-header {
+  display: none;
+}
+
+body[data-route="/start"] .app-main {
+  max-width: none;
+  padding: 0;
+}
+
+/* 模块根容器：模块内部自行控制布局与留白 */
+.view {
+  margin: 0;
+  padding: 0;
+}
+
+.view h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.view p {
+  color: var(--color-text-soft);
+}
+
+.view--notice {
+  max-width: 560px;
+  margin: 60px auto;
+  padding: 36px 40px;
+}
+
+.view--notice p {
+  margin: 10px 0 0;
+  color: var(--color-muted);
+}
+
+/* ============================ 5. 首页组件 ============================ */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 38px 40px 34px;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(120% 150% at 88% -30%, rgba(150, 174, 255, 0.55), rgba(150, 174, 255, 0) 62%),
+    radial-gradient(90% 130% at -4% 118%, rgba(255, 172, 222, 0.38), rgba(255, 172, 222, 0) 64%),
+    linear-gradient(150deg, var(--hero-1), var(--hero-2));
+}
+
+.hero-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.hero-title {
+  position: relative;
+  margin: 0;
+  max-width: 20em;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+}
+
+.hero-days {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 1.22em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  position: relative;
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+
+.hero-meta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin-top: 24px;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hero-meta-value {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-meta-label {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  position: relative;
+  margin-top: 26px;
+}
+
+.hero-actions .btn-primary {
+  padding: 12px 26px;
+  font-size: 14.5px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-xl);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.stat-value {
+  margin: 6px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.stat-unit {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+
+.quick-card {
+  padding: 22px 24px 24px;
+  border-radius: var(--radius-xl);
+}
+
+.quick-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.quick-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.quick-hint {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 172px;
+  min-width: 158px;
+  padding: 16px 18px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+}
+
+.quick-link:hover {
+  --lift: -1px;
+}
+
+.quick-link-name {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.quick-link-desc {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ============================ 6. 标准答题卡 ============================ */
+
+.answer-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.answer-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px 8px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--nav-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 8px 20px -18px rgba(40, 52, 110, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(var(--lift, 0px));
+  transition:
+    transform 0.5s var(--spring),
+    background 0.3s var(--ease-apple),
+    border-color 0.3s var(--ease-apple),
+    box-shadow 0.3s var(--ease-apple);
+}
+
+.answer-option:hover {
+  --lift: -1px;
+  background: var(--nav-hover);
+}
+
+.answer-option:has(.answer-option__input:checked) {
+  background: rgba(104, 122, 255, 0.14);
+  border-color: rgba(104, 122, 255, 0.5);
+  box-shadow:
+    0 10px 26px -18px rgba(72, 84, 230, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.answer-option__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.answer-option__input:focus-visible + .answer-option__badge {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.answer-option__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(104, 122, 255, 0.14);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
+}
+
+.answer-option__input:checked + .answer-option__badge {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(72, 84, 230, 0.7);
+}
+
+.answer-option__text {
+  color: var(--color-text);
+}
+
+.answer-option:has(.answer-option__input:disabled) {
+  cursor: default;
+}
+
+/* ============================ 7. 模块切换动效 ============================ */
+
+#app.is-entering > * {
+  animation: route-in 0.6s var(--ease-apple) both;
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* ============================ 响应式 ============================ */
+
+@media (max-width: 960px) {
+  .app-header {
+    top: 10px;
+    margin: 10px 12px 0;
+    padding: 8px 10px 8px 14px;
+  }
+
+  .app-main {
+    padding: 20px 14px 56px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    padding: 28px 24px 26px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .app-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  .hero-title {
+    max-width: none;
+  }
+
+  .hero-meta {
+    gap: 10px 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-link {
+    min-width: 100%;
+  }
+
+  .hero {
+    padding: 24px 20px;
+  }
+
+  .view--notice {
+    margin: 36px 12px;
+    padding: 28px 22px;
+  }
+}
+
+/* ============================ 无障碍 / 降级 ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .app-backdrop__blob {
+    animation: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .glass-surface,
+  .glass-card,
+  .answer-option,
+  .btn-primary {
+    --lift: 0px;
+  }
+}
+
+/* ========== 手机端适配（≤480px） ========== */
+
+@media (max-width: 480px) {
+  /* 顶部导航：横向滑动，不挤压、不显示滚动条 */
+  .app-header {
+    flex-wrap: nowrap;
+    gap: 8px 12px;
+    margin: 8px 8px 0;
+    padding: 8px 12px;
+  }
+
+  .app-brand {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Logo 与主题按钮不参与压缩，把剩余宽度全部留给导航滑动 */
+  .app-brand,
+  .theme-toggle {
+    flex-shrink: 0;
+  }
+
+  .app-nav {
+    order: 0;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .app-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-nav a {
+    flex: 0 0 auto;
+  }
+
+  /* 触控尺寸：按钮与可点击入口不小于 44px */
+  button:not(.theme-toggle),
+  .app-nav a,
+  .quick-link,
+  .btn-primary,
+  .answer-option {
+    min-height: 44px;
+  }
+
+  /* 主题按钮保持圆形，同时放大到可点击尺寸 */
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+  }
+
+  .app-nav a,
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 横向布局在窄屏改为单列或换行 */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quick-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 单列下让每个入口保持内容高度，而不是继承桌面端的 172px flex-basis */
+  .quick-link {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer-card {
+    flex-direction: column;
+  }
+
+  /* 防溢出：长英文单词不撑破屏幕 */
+  .view,
+  .glass-card,
+  .hero-title,
+  .hero-sub,
+  .stat-card,
+  .quick-link,
+  .answer-option {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* 输入框：占满容器且不撑破 */
+  input,
+  textarea,
+  select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .view {
+    padding: 18px 16px;
+  }
+}

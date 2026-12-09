@@ -1,0 +1,17 @@
+{
+  "id": "writing-001",
+  "type": "writing",
+  "title": "写作 · 校园活动的重要性（模拟题）",
+  "passage": "Directions: For this part, you are allowed 30 minutes to write an essay on the importance of joining campus activities. You should write at least 120 words but no more than 180 words.",
+  "audio": null,
+  "wordLimit": "120-180",
+  "questions": [
+    {
+      "id": "writing-001-q1",
+      "q": "Write an essay on the importance of joining campus activities.",
+      "options": [],
+      "answer": "Joining campus activities is far more than a way to fill spare time; it is an essential part of university life. To begin with, activities such as clubs and volunteer programmes allow students to meet people from different majors, which broadens their horizons and improves communication skills. In addition, taking part in a debate or a sports team teaches teamwork and time management, qualities that employers value. Finally, these experiences help students discover what they truly enjoy, making their career choices clearer. Of course, academic study remains the priority, so students should keep a balance between classes and activities. In short, campus activities enrich our knowledge, strengthen our abilities and make our university years more meaningful.",
+      "explain": "评分要点：1) 结构清晰（总—分—总，至少两个分论点）；2) 衔接词自然（To begin with / In addition / Finally / In short）；3) 词汇与句式有变化（far more than、broaden horizons、remains the priority）；4) 字数控制在 120-180 词。"
+    }
+  ]
+}

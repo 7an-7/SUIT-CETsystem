@@ -1,0 +1,72 @@
+[
+  {
+    "id": "w-001",
+    "word": "abandon",
+    "phonetic": "/əˈbændən/",
+    "pos": "v.",
+    "meaning": "放弃；抛弃"
+  },
+  {
+    "id": "w-002",
+    "word": "academic",
+    "phonetic": "/ˌækəˈdemɪk/",
+    "pos": "adj.",
+    "meaning": "学术的；学业的"
+  },
+  {
+    "id": "w-003",
+    "word": "accurate",
+    "phonetic": "/ˈækjərət/",
+    "pos": "adj.",
+    "meaning": "准确的；精确的"
+  },
+  {
+    "id": "w-004",
+    "word": "adapt",
+    "phonetic": "/əˈdæpt/",
+    "pos": "v.",
+    "meaning": "适应；改编"
+  },
+  {
+    "id": "w-005",
+    "word": "adequate",
+    "phonetic": "/ˈædɪkwət/",
+    "pos": "adj.",
+    "meaning": "足够的；适当的"
+  },
+  {
+    "id": "w-006",
+    "word": "affect",
+    "phonetic": "/əˈfekt/",
+    "pos": "v.",
+    "meaning": "影响；感染"
+  },
+  {
+    "id": "w-007",
+    "word": "alternative",
+    "phonetic": "/ɔːlˈtɜːnətɪv/",
+    "pos": "n./adj.",
+    "meaning": "替代方案；可供替代的"
+  },
+  {
+    "id": "w-008",
+    "word": "analyze",
+    "phonetic": "/ˈænəlaɪz/",
+    "pos": "v.",
+    "meaning": "分析"
+  },
+  {
+    "id": "w-009",
+    "word": "appreciate",
+    "phonetic": "/əˈpriːʃieɪt/",
+    "pos": "v.",
+    "meaning": "感激；欣赏"
+  },
+  {
+    "id": "w-010",
+    "word": "approach",
+    "phonetic": "/əˈprəʊtʃ/",
+    "pos": "n./v.",
+    "meaning": "方法；接近"
+  }
+]
