@@ -1,0 +1,921 @@
+[
+  {
+    "id": "cet4-news-tools",
+    "level": "CET-4",
+    "part": "短篇新闻",
+    "title": "A Library of Things",
+    "lines": [
+      "Greenbridge Library opened a new borrowing service on Monday. Adults with a library card can now take home small tools, such as screwdrivers and measuring tapes, for up to seven days.",
+      "The idea came from residents who said that buying a tool for one job was expensive and took up storage space. Library staff chose simple items that people could use safely after reading a short guide.",
+      "The service has twenty tool kits. Borrowers must book online and pick them up from the main branch. The library will use the first three months to decide which items to add."
+    ],
+    "audio": "./audio/cet4-news-tools.wav",
+    "questions": [
+      {
+        "id": "cet4-news-tools-q1",
+        "q": "What can residents borrow from the new service?",
+        "options": [
+          "Camping tents.",
+          "Small tools.",
+          "Office desks.",
+          "Cooking ingredients."
+        ],
+        "answer": "B",
+        "explain": "报道开头列举 screwdrivers 和 measuring tapes，说明可以借用小工具。"
+      },
+      {
+        "id": "cet4-news-tools-q2",
+        "q": "What must borrowers do before going to the main branch?",
+        "options": [
+          "Attend a safety class.",
+          "Buy a storage box.",
+          "Return a book.",
+          "Make an online booking."
+        ],
+        "answer": "D",
+        "explain": "末段指出 Borrowers must book online，然后在总馆领取。"
+      }
+    ],
+    "cues": [
+      0.0,
+      13.89,
+      27.48
+    ]
+  },
+  {
+    "id": "cet4-news-ferry",
+    "level": "CET-4",
+    "part": "短篇新闻",
+    "title": "A Different Ferry Landing",
+    "lines": [
+      "The River Lane ferry will use a temporary landing next week while workers replace boards at its usual dock. Boats will leave at their ordinary times, but passengers will board beside the public garden, about five minutes away on foot.",
+      "Signs will show the route from the bus stop. Travellers who need step-free access should use the garden gate on King Street, where there is a gentle slope. The ferry company expects to return to its normal landing on Saturday morning."
+    ],
+    "audio": "./audio/cet4-news-ferry.wav",
+    "questions": [
+      {
+        "id": "cet4-news-ferry-q1",
+        "q": "Why is the ferry using another landing?",
+        "options": [
+          "The river is too shallow.",
+          "Passenger numbers have fallen.",
+          "Work is being done at the usual dock.",
+          "The public garden is being enlarged."
+        ],
+        "answer": "C",
+        "explain": "首句说明原码头正在更换木板，临时改用另一处登船点。"
+      },
+      {
+        "id": "cet4-news-ferry-q2",
+        "q": "What will remain the same during the work?",
+        "options": [
+          "The departure times.",
+          "The boarding location.",
+          "The entrance used for step-free access.",
+          "The route from the bus stop to the dock."
+        ],
+        "answer": "A",
+        "explain": "原文 boats will leave at their ordinary times，发船时间照旧。"
+      }
+    ],
+    "cues": [
+      0.0,
+      16.04
+    ]
+  },
+  {
+    "id": "cet4-news-market",
+    "level": "CET-4",
+    "part": "短篇新闻",
+    "title": "Food Finds a Second Stop",
+    "lines": [
+      "A group of shops at East Street Market has begun giving away unsold produce at the end of the day. Instead of asking shoppers to return to the market at closing time, volunteers bring the food to two community centres on their way home.",
+      "The pilot accepts only whole fruits and vegetables. Volunteers say this keeps sorting simple and avoids the need for refrigeration. Shopkeepers put the produce into marked boxes before the regular waste collection begins.",
+      "In its first month the project supplied about sixty boxes a week. Its organisers plan to add a third collection point after consulting people who live too far from the two current centres."
+    ],
+    "audio": "./audio/cet4-news-market.wav",
+    "questions": [
+      {
+        "id": "cet4-news-market-q1",
+        "q": "Where can residents collect the produce?",
+        "options": [
+          "From volunteers' homes.",
+          "At the market before it opens.",
+          "At community centres.",
+          "At the waste collection site."
+        ],
+        "answer": "C",
+        "explain": "志愿者把剩余农产品送到两个社区中心。"
+      },
+      {
+        "id": "cet4-news-market-q2",
+        "q": "Why does the pilot limit what it accepts?",
+        "options": [
+          "To simplify sorting and avoid refrigeration.",
+          "To save the largest items for shopkeepers.",
+          "To raise more money for the shops.",
+          "To shorten the shops' opening hours."
+        ],
+        "answer": "A",
+        "explain": "原文直接说明品类限制便于分拣且无需冷藏。"
+      },
+      {
+        "id": "cet4-news-market-q3",
+        "q": "What do the organisers intend to do next?",
+        "options": [
+          "Close one of the two centres.",
+          "Consult people before adding a collection point.",
+          "Start accepting cooked meals immediately.",
+          "Move the market to a larger site."
+        ],
+        "answer": "B",
+        "explain": "末句说明咨询离现有中心较远的居民后增设第三个领取点。"
+      }
+    ],
+    "cues": [
+      0.0,
+      15.815,
+      31.725
+    ]
+  },
+  {
+    "id": "cet4-dialogue-study",
+    "level": "CET-4",
+    "part": "长对话",
+    "title": "A Room for the Group Project",
+    "lines": [
+      "W: Our group has to record a presentation. I booked a study room for Thursday, but the notice says no recording after four.",
+      "M: That's because the evening reading club meets next door. We could move the recording to three, or use the media room upstairs.",
+      "W: Two members have class until half past three. Is the media room available after four?",
+      "M: I checked the calendar. It's free from four thirty, but you'll need to collect a microphone from the service desk before it closes at five.",
+      "W: Four thirty works. I'll ask everyone to arrive ten minutes early so we can test the microphone before we start.",
+      "M: I'll change the booking now. Can you also send everyone the slides? Last time one person brought an older version.",
+      "W: Sure. I'll share the current file with the meeting details."
+    ],
+    "audio": "./audio/cet4-dialogue-study.wav",
+    "questions": [
+      {
+        "id": "cet4-dialogue-study-q1",
+        "q": "What is the group preparing?",
+        "options": [
+          "A club reading.",
+          "A recorded presentation.",
+          "A class timetable.",
+          "A library guide."
+        ],
+        "answer": "B",
+        "explain": "开头说明小组需要录制一次汇报。"
+      },
+      {
+        "id": "cet4-dialogue-study-q2",
+        "q": "Why won't the group record at three?",
+        "options": [
+          "The media room is being cleaned.",
+          "The microphone has already been reserved.",
+          "The service desk opens later.",
+          "Two members have class until half past three."
+        ],
+        "answer": "D",
+        "explain": "女生明确指出两名成员三点半之前有课。"
+      },
+      {
+        "id": "cet4-dialogue-study-q3",
+        "q": "What must be collected before five?",
+        "options": [
+          "A microphone.",
+          "A copy of the slides.",
+          "A new room key.",
+          "A list of club members."
+        ],
+        "answer": "A",
+        "explain": "服务台五点关门，之前需领麦克风。"
+      },
+      {
+        "id": "cet4-dialogue-study-q4",
+        "q": "What will the woman send the group?",
+        "options": [
+          "A report on the old booking.",
+          "A review of the presentation.",
+          "The latest slides and meeting details.",
+          "Instructions for the reading club."
+        ],
+        "answer": "C",
+        "explain": "结尾说分享 current file 与 meeting details。"
+      }
+    ],
+    "cues": [
+      0.0,
+      9.265,
+      18.75,
+      25.92,
+      35.77,
+      44.42,
+      53.955
+    ]
+  },
+  {
+    "id": "cet4-dialogue-fair",
+    "level": "CET-4",
+    "part": "长对话",
+    "title": "Volunteering at the City Fair",
+    "lines": [
+      "M: I signed up to help at the city fair on Saturday. The confirmation says to report to Gate Two, but I don't know what I'll be doing.",
+      "W: New volunteers usually start at the information stand. Visitors often have questions about the timetable, and you'll be given a printed copy.",
+      "M: I was hoping to help with the children's workshops. I worked at a summer camp last year.",
+      "W: Tell the organiser when you arrive. The morning workshop already has enough people, but the afternoon team needs someone to set out materials.",
+      "M: That's fine. I can keep the morning shift at the stand and help with the workshop later. Should I bring lunch?",
+      "W: You can get a free sandwich at the volunteer tent. Bring a reusable bottle, though. The organisers provide water but no disposable cups.",
+      "M: Thanks. I'll arrive a little early to ask about the afternoon shift."
+    ],
+    "audio": "./audio/cet4-dialogue-fair.wav",
+    "questions": [
+      {
+        "id": "cet4-dialogue-fair-q1",
+        "q": "Where do new volunteers usually begin?",
+        "options": [
+          "At the children's workshop.",
+          "At the volunteer tent.",
+          "At the information stand.",
+          "At the ticket office."
+        ],
+        "answer": "C",
+        "explain": "女生说新志愿者通常先到信息台。"
+      },
+      {
+        "id": "cet4-dialogue-fair-q2",
+        "q": "Why is the man interested in the workshop?",
+        "options": [
+          "He has experience from a summer camp.",
+          "He designed the workshop timetable.",
+          "He knows the morning organiser.",
+          "He wants to leave before the fair opens."
+        ],
+        "answer": "A",
+        "explain": "男生提到去年在夏令营工作，有相关经验。"
+      },
+      {
+        "id": "cet4-dialogue-fair-q3",
+        "q": "What kind of help is needed in the afternoon?",
+        "options": [
+          "Printing the fair schedule.",
+          "Preparing sandwiches.",
+          "Checking visitors' tickets.",
+          "Setting out workshop materials."
+        ],
+        "answer": "D",
+        "explain": "下午团队需要摆放活动材料。"
+      },
+      {
+        "id": "cet4-dialogue-fair-q4",
+        "q": "What does the woman suggest bringing?",
+        "options": [
+          "A printed map.",
+          "A reusable bottle.",
+          "A packed lunch.",
+          "A spare shirt."
+        ],
+        "answer": "B",
+        "explain": "组织方供水但不提供一次性杯，建议自带水瓶。"
+      }
+    ],
+    "cues": [
+      0.0,
+      9.68,
+      19.295,
+      26.45,
+      37.13,
+      46.12,
+      57.445
+    ]
+  },
+  {
+    "id": "cet4-passage-sound",
+    "level": "CET-4",
+    "part": "听力篇章",
+    "title": "A Walk for the Ears",
+    "lines": [
+      "A teacher in Southbrook asked her students to walk across the school grounds without speaking. Their task was to note five sounds. Many wrote down the same first two sounds: traffic and people talking. But halfway through the walk they began to hear smaller details, like water moving through a drain and leaves brushing a classroom window.",
+      "The point of the exercise was to practise paying attention. Back in class, students compared their notes and found that some had described the same sound in very different ways. They tried to explain why their accounts differed. A student who stood near the wall, for instance, heard a bicycle bell bounce back as an echo.",
+      "The teacher now repeats the activity at different times of the day. She asks students to write down where they are standing as well as what they hear. The extra information makes the observations easier to compare."
+    ],
+    "audio": "./audio/cet4-passage-sound.wav",
+    "questions": [
+      {
+        "id": "cet4-passage-sound-q1",
+        "q": "What did the teacher first ask the students to do?",
+        "options": [
+          "Describe a loud sound in a poem.",
+          "Build a model of the school grounds.",
+          "Make a recording while speaking.",
+          "Walk quietly and note several sounds."
+        ],
+        "answer": "D",
+        "explain": "学生安静走过校园，记录五种声音。"
+      },
+      {
+        "id": "cet4-passage-sound-q2",
+        "q": "Why did a bicycle bell sound different to one student?",
+        "options": [
+          "It echoed near a wall.",
+          "It rang twice as fast.",
+          "The student was wearing headphones.",
+          "The student was near a classroom drain."
+        ],
+        "answer": "A",
+        "explain": "靠墙的学生听到铃声反射产生的回声。"
+      },
+      {
+        "id": "cet4-passage-sound-q3",
+        "q": "What extra information are students now asked to record?",
+        "options": [
+          "The weather forecast.",
+          "The names of other students.",
+          "Their position when listening.",
+          "The total length of the walk."
+        ],
+        "answer": "C",
+        "explain": "最后要求记下站立位置，以便比较声音记录。"
+      }
+    ],
+    "cues": [
+      0.0,
+      23.765,
+      46.735
+    ]
+  },
+  {
+    "id": "cet4-passage-bottles",
+    "level": "CET-4",
+    "part": "听力篇章",
+    "title": "Returning a Reusable Cup",
+    "lines": [
+      "An office cafe introduced reusable cups for drinks taken away. A customer pays a small deposit and receives it back when the cup is returned. At first the cafe accepted returns only at its own counter. People who drank their coffee on the far side of the building often left the cups on their desks instead of bringing them back.",
+      "The cafe put collection boxes near the lifts on each floor. If customers scanned the code on a box, the deposit was returned to the same account they had used to buy the drink. A member of staff collected the cups at lunchtime and before closing.",
+      "The number returned increased. The cafe manager says that the deposit made people intend to return a cup, but placing a box along their usual route made the task easy enough to remember and do."
+    ],
+    "audio": "./audio/cet4-passage-bottles.wav",
+    "questions": [
+      {
+        "id": "cet4-passage-bottles-q1",
+        "q": "Why did some customers delay returning their cups?",
+        "options": [
+          "The deposit was too low to be refunded.",
+          "The original return point was inconvenient.",
+          "They did not know the cups were reusable.",
+          "The cafe asked them to wash every cup first."
+        ],
+        "answer": "B",
+        "explain": "原先只能回咖啡柜台归还，办公地点较远的顾客觉得不便。"
+      },
+      {
+        "id": "cet4-passage-bottles-q2",
+        "q": "Where were the new collection boxes placed?",
+        "options": [
+          "Near the lifts on each floor.",
+          "At entrances to nearby cafes.",
+          "Inside the cafe kitchen.",
+          "On customers' desks."
+        ],
+        "answer": "A",
+        "explain": "原文 near the lifts on each floor。"
+      },
+      {
+        "id": "cet4-passage-bottles-q3",
+        "q": "What does the manager learn from the change?",
+        "options": [
+          "All drinks should be sold in larger cups.",
+          "A higher deposit is the only solution.",
+          "Customers no longer care about deposits.",
+          "A convenient return point helps people follow through."
+        ],
+        "answer": "D",
+        "explain": "押金形成归还意愿，顺路的归还点帮助付诸行动。"
+      }
+    ],
+    "cues": [
+      0.0,
+      22.795,
+      40.015
+    ]
+  },
+  {
+    "id": "cet4-passage-garden",
+    "level": "CET-4",
+    "part": "听力篇章",
+    "title": "Watching a Rain Garden",
+    "lines": [
+      "During heavy rain, water used to collect beside the gate at Hilltop School. The school turned a strip of grass nearby into a shallow rain garden. Water now flows into the garden, where it can soak into soil rather than spreading across the path.",
+      "At first, children were surprised to see water standing in the garden. A science teacher explained that holding water for a short time was exactly what the garden was designed to do. Staff became concerned only if the water stayed for more than two days, which could mean that an entrance was blocked or the soil was not draining properly.",
+      "Students help to maintain the site. After a storm they check for leaves at the entrance and mark the water level on a ruler. Later they return to see how quickly it has fallen. The records give teachers material for lessons about weather and help the caretaker notice slow changes that might otherwise go unnoticed."
+    ],
+    "audio": "./audio/cet4-passage-garden.wav",
+    "questions": [
+      {
+        "id": "cet4-passage-garden-q1",
+        "q": "Why did the school build the rain garden?",
+        "options": [
+          "To keep water from spreading across a path.",
+          "To provide more space for indoor lessons.",
+          "To keep leaves away from classrooms.",
+          "To create a pool for summer activities."
+        ],
+        "answer": "A",
+        "explain": "花园使雨水流入土壤，解决校门旁路径积水。"
+      },
+      {
+        "id": "cet4-passage-garden-q2",
+        "q": "When do staff become concerned about standing water?",
+        "options": [
+          "As soon as the first drops collect.",
+          "When children can see water from the gate.",
+          "When it remains for more than two days.",
+          "When it reaches the ruler during a storm."
+        ],
+        "answer": "C",
+        "explain": "教师说明短时间蓄水正常，超过两天才需排查。"
+      },
+      {
+        "id": "cet4-passage-garden-q3",
+        "q": "What do students do after a storm?",
+        "options": [
+          "Replace all the plants.",
+          "Look for leaves and measure the water level.",
+          "Empty the garden using buckets.",
+          "Compare weather forecasts from several towns."
+        ],
+        "answer": "B",
+        "explain": "第三段描述检查入口叶片并记录水位。"
+      },
+      {
+        "id": "cet4-passage-garden-q4",
+        "q": "How does the caretaker benefit from the students' records?",
+        "options": [
+          "They show which students arrived on time.",
+          "They provide a list of plants to buy.",
+          "They predict the date of the next storm.",
+          "They make gradual changes easier to detect."
+        ],
+        "answer": "D",
+        "explain": "结尾指出维护人员可借记录发现不易察觉的缓慢变化。"
+      }
+    ],
+    "cues": [
+      0.0,
+      17.45,
+      39.67
+    ]
+  },
+  {
+    "id": "cet6-dialogue-museum",
+    "level": "CET-6",
+    "part": "长对话",
+    "title": "Digitising a Museum Catalogue",
+    "lines": [
+      "W: The museum wants to digitise the catalogue, but I'm uneasy about asking visitors to correct names directly in the records.",
+      "M: Are you concerned about inaccurate suggestions?",
+      "W: Some contributors know a great deal. The difficulty is that they give us a different spelling without explaining where it came from. We can't tell whether it appeared on the object, in a letter, or in a later guide.",
+      "M: Then ask them to attach a source and keep the original entry visible. A curator could accept the correction after checking the evidence.",
+      "W: That would preserve the history of the record. But our curators can review only a limited number of suggestions each week.",
+      "M: Start with one collection. If you see recurring problems, change the form before inviting people to work on every record.",
+      "W: The ceramics collection would be a good trial. The labels and photographs are already online, so volunteers can see the material we're referring to.",
+      "M: And you can measure how long the review takes rather than estimate it on the basis of a much larger collection."
+    ],
+    "audio": "./audio/cet6-dialogue-museum.wav",
+    "questions": [
+      {
+        "id": "cet6-dialogue-museum-q1",
+        "q": "What is the woman's main concern about suggested corrections?",
+        "options": [
+          "Visitors seldom know enough to make them.",
+          "The catalogue contains no names to correct.",
+          "The suggestions may lack information about their sources.",
+          "The photographs cannot be displayed online."
+        ],
+        "answer": "C",
+        "explain": "她认可贡献者知识，担心缺少出处使拼写更正无法验证。"
+      },
+      {
+        "id": "cet6-dialogue-museum-q2",
+        "q": "How does the man propose keeping the history of a record?",
+        "options": [
+          "By removing the dates from old entries.",
+          "By retaining the original entry alongside documented suggestions.",
+          "By asking visitors to edit only recent records.",
+          "By making the catalogue accessible only to curators."
+        ],
+        "answer": "B",
+        "explain": "建议保留原条目、要求附来源，经馆员审查后更正。"
+      },
+      {
+        "id": "cet6-dialogue-museum-q3",
+        "q": "Why should the museum begin with one collection?",
+        "options": [
+          "It intends to sell the other collections.",
+          "It needs to stop all public corrections after the trial.",
+          "Visitors are expected to have no interest in a larger catalogue.",
+          "It can improve the process before expanding the project."
+        ],
+        "answer": "D",
+        "explain": "小范围试验可先发现常见问题并改表单，再扩大。"
+      },
+      {
+        "id": "cet6-dialogue-museum-q4",
+        "q": "Why is ceramics suitable for the trial?",
+        "options": [
+          "Its labels and photographs are already available online.",
+          "It has the cheapest objects in the museum.",
+          "The curator has already corrected every entry.",
+          "Visitors will be able to handle the objects."
+        ],
+        "answer": "A",
+        "explain": "现有线上标签和照片使志愿者能核对材料。"
+      }
+    ],
+    "cues": [
+      0.0,
+      8.67,
+      12.51,
+      27.67,
+      37.08,
+      45.47,
+      54.94,
+      65.825
+    ]
+  },
+  {
+    "id": "cet6-dialogue-remote",
+    "level": "CET-6",
+    "part": "长对话",
+    "title": "Which Library Hours to Keep",
+    "lines": [
+      "M: We need to decide whether to keep the late opening hours. The number of evening visitors has fallen, so cancelling them looks like an easy saving.",
+      "W: The total includes the weeks our main study room was closed. People who need a quiet place didn't have a reason to come.",
+      "M: That accounts for some of the fall. We still need to know which evenings are most useful. Could we ask everyone leaving after eight?",
+      "W: We should, but that survey misses people who stopped coming during the closure. The student union could send a short survey to people who previously booked a desk.",
+      "M: Suppose we find demand only on two evenings. Would keeping those two be better than offering a shorter session on every evening?",
+      "W: Probably. A short extension doesn't help someone who works until nine. We should look at when people can actually arrive, not just the total number of extra hours.",
+      "M: I'll ask the union for help, and we can compare bookings with the same weeks before the study room closed."
+    ],
+    "audio": "./audio/cet6-dialogue-remote.wav",
+    "questions": [
+      {
+        "id": "cet6-dialogue-remote-q1",
+        "q": "Why might recent visitor totals understate demand?",
+        "options": [
+          "The main study room was closed for part of the period.",
+          "Evening visitors were all counted twice.",
+          "The library had permanently stopped taking bookings.",
+          "The student union had already surveyed all regular users."
+        ],
+        "answer": "A",
+        "explain": "总数包含自习室关闭时段，失去使用条件的人不来。"
+      },
+      {
+        "id": "cet6-dialogue-remote-q2",
+        "q": "What is a limitation of surveying only current visitors?",
+        "options": [
+          "The answers cannot be sorted by day.",
+          "There are no visitors after eight on any day.",
+          "The library cannot ask questions about opening hours.",
+          "The survey misses people who stopped visiting during the closure."
+        ],
+        "answer": "D",
+        "explain": "女生说明现场调查遗漏停止到访的人。"
+      },
+      {
+        "id": "cet6-dialogue-remote-q3",
+        "q": "Why might a brief extension every evening be less useful?",
+        "options": [
+          "It costs less than opening on two evenings.",
+          "People working late may still be unable to arrive in time.",
+          "It would make desk reservations impossible.",
+          "It reduces demand for daytime services."
+        ],
+        "answer": "B",
+        "explain": "对工作至九点的人，小幅延时仍无法到馆。"
+      },
+      {
+        "id": "cet6-dialogue-remote-q4",
+        "q": "What comparison does the man plan to make?",
+        "options": [
+          "Daytime attendance at two different libraries.",
+          "Students' wages before and after the survey.",
+          "Bookings with equivalent weeks before the room closed.",
+          "Recorded opening hours with the number of books borrowed."
+        ],
+        "answer": "C",
+        "explain": "结尾计划把预约与自习室关闭前的同期周比较。"
+      }
+    ],
+    "cues": [
+      0.0,
+      10.385,
+      19.135,
+      28.91,
+      40.42,
+      49.66,
+      62.5
+    ]
+  },
+  {
+    "id": "cet6-passage-observers",
+    "level": "CET-6",
+    "part": "听力篇章",
+    "title": "Where the Observers Went",
+    "lines": [
+      "A citizen science project asked volunteers to report birds seen beside canals. At first the team assumed that a stretch with very few sightings contained fewer birds. A volunteer pointed out a different possibility: some paths became muddy after rain and were rarely visited. On those stretches the team lacked observers as well as observations.",
+      "To separate the two possibilities, its next reporting form included a space for the amount of time spent at a site. It also allowed people to report a visit during which they saw none of the species under study. This did not turn every report into a controlled survey, but it helped researchers distinguish a place searched without success from one that no one had searched.",
+      "The revised project found that repeated visits with no sightings were informative. It also recognised that an absence could not be inferred from an empty part of the map alone."
+    ],
+    "audio": "./audio/cet6-passage-observers.wav",
+    "questions": [
+      {
+        "id": "cet6-passage-observers-q1",
+        "q": "What alternative explanation was offered for few sightings?",
+        "options": [
+          "Birds could not be recognised in wet weather.",
+          "Volunteers had visited the canal too early each day.",
+          "Some routes received fewer observers.",
+          "The team excluded uncommon species from its maps."
+        ],
+        "answer": "C",
+        "explain": "路径泥泞会减少观察者，低记录数未必代表鸟少。"
+      },
+      {
+        "id": "cet6-passage-observers-q2",
+        "q": "What information could a volunteer submit on the revised form?",
+        "options": [
+          "A visit with no relevant sighting.",
+          "A predicted number of birds for an unvisited site.",
+          "Only photographs accepted by a second volunteer.",
+          "The price of equipment purchased for the project."
+        ],
+        "answer": "A",
+        "explain": "新版表单可报告到访但没有观察到目标物种。"
+      },
+      {
+        "id": "cet6-passage-observers-q3",
+        "q": "What lesson does the passage emphasise?",
+        "options": [
+          "Volunteers should avoid repeating each other's routes.",
+          "Maps should contain only entries with photographs.",
+          "A controlled survey is always the only useful method.",
+          "Missing records and observations of absence mean different things."
+        ],
+        "answer": "D",
+        "explain": "结论区分未调查的缺失数据与明确调查后的未观察到。"
+      }
+    ],
+    "cues": [
+      0.0,
+      24.485,
+      49.14
+    ]
+  },
+  {
+    "id": "cet6-passage-schedule",
+    "level": "CET-6",
+    "part": "听力篇章",
+    "title": "How to Share a Rotating Schedule",
+    "lines": [
+      "A transport company replaced a wall notice with an online shift schedule. Managers expected that putting the schedule on a phone would eliminate confusion. Instead, some employees continued to arrive at the wrong time. Interviews revealed that the change had removed something the notice used to provide. When a paper schedule changed, a supervisor put a bright sticker beside the affected shift. The digital schedule displayed only the newest version.",
+      "The company added a record of revisions and sent a message to people whose assignments had changed. A new rule required the supervisor to state the effective date in that message. Employees could acknowledge it, allowing supervisors to contact anyone who had not seen an important change.",
+      "The number of missed changes fell. The study does not show that paper notices are generally better. It shows that an apparently simple tool can contain a communication practice that disappears when the tool is replaced."
+    ],
+    "audio": "./audio/cet6-passage-schedule.wav",
+    "questions": [
+      {
+        "id": "cet6-passage-schedule-q1",
+        "q": "What was lost when the paper notice was replaced?",
+        "options": [
+          "A record of workers' telephone numbers.",
+          "A visible signal that a shift had changed.",
+          "A method of calculating wages.",
+          "A list of the staff permitted to work at night."
+        ],
+        "answer": "B",
+        "explain": "纸质表用贴纸标出更改，数字版起初只显示最新结果。"
+      },
+      {
+        "id": "cet6-passage-schedule-q2",
+        "q": "What did supervisors have to include in revision messages?",
+        "options": [
+          "The reason a worker had been hired.",
+          "The annual holiday schedule.",
+          "The name of the designer of the system.",
+          "The date on which the change would take effect."
+        ],
+        "answer": "D",
+        "explain": "规定消息写明 effective date。"
+      },
+      {
+        "id": "cet6-passage-schedule-q3",
+        "q": "Why did acknowledgement matter?",
+        "options": [
+          "It identified people who had not seen a change.",
+          "It automatically created a new shift for every worker.",
+          "It allowed employees to rewrite the schedule.",
+          "It removed the need to record revisions."
+        ],
+        "answer": "A",
+        "explain": "回复确认让主管知道哪些人还需联系。"
+      },
+      {
+        "id": "cet6-passage-schedule-q4",
+        "q": "What is the central point of the passage?",
+        "options": [
+          "Digital schedules should be replaced with paper as soon as possible.",
+          "Companies should maintain two completely separate schedules.",
+          "Replacing a tool can accidentally remove a useful way of communicating.",
+          "People prefer online tools only when they receive fewer shifts."
+        ],
+        "answer": "C",
+        "explain": "结尾强调迁移工具必须一并考虑隐含的沟通做法。"
+      }
+    ],
+    "cues": [
+      0.0,
+      31.6,
+      51.16
+    ]
+  },
+  {
+    "id": "cet6-talk-feedback",
+    "level": "CET-6",
+    "part": "讲话 / 报道 / 讲座",
+    "title": "When a Feedback Form Gives a Partial Answer",
+    "lines": [
+      "Consider a public lecture that receives excellent ratings. If only people who remained until the end could fill in the form, the rating may tell us how the people who stayed felt. It will not necessarily represent people who left because they were confused, uncomfortable, or short of time.",
+      "One organiser tried collecting a short response at two points in a lecture. She also made it possible to send comments afterwards without giving a name. These changes did not remove every source of bias. They did reveal several practical issues that a final survey had missed, such as the difficulty of reading the first few slides from the back of the room.",
+      "When reporting feedback, say who had the opportunity to respond and how many people actually did. A number without those details encourages readers to make a broader claim than the evidence can support."
+    ],
+    "audio": "./audio/cet6-talk-feedback.wav",
+    "questions": [
+      {
+        "id": "cet6-talk-feedback-q1",
+        "q": "Why might a form available only at the end give a high rating?",
+        "options": [
+          "The organiser gives everyone the expected answers.",
+          "The audience has already seen the form twice.",
+          "The people who left early are not included.",
+          "The room is always quieter at the end."
+        ],
+        "answer": "C",
+        "explain": "只收集留到最后的人，可能漏掉不满意或有困难而离开者。"
+      },
+      {
+        "id": "cet6-talk-feedback-q2",
+        "q": "What did the broader feedback reveal?",
+        "options": [
+          "Some slides were hard to read from the back.",
+          "The lecturer ended every talk earlier than planned.",
+          "Most attendees opposed sending comments online.",
+          "No one understood the final survey."
+        ],
+        "answer": "A",
+        "explain": "文中举例从后排难以读清前几页幻灯片。"
+      },
+      {
+        "id": "cet6-talk-feedback-q3",
+        "q": "What should a report explain alongside the rating?",
+        "options": [
+          "The replacement cost of the projector.",
+          "The number of slides the speaker used.",
+          "Whether the organiser will hold another lecture.",
+          "Who could respond and how many did."
+        ],
+        "answer": "D",
+        "explain": "最后明确要报告有机会反馈的人群和实际人数。"
+      }
+    ],
+    "cues": [
+      0.0,
+      20.105,
+      44.66
+    ]
+  },
+  {
+    "id": "cet6-talk-heat",
+    "level": "CET-6",
+    "part": "讲话 / 报道 / 讲座",
+    "title": "Choosing a Useful Heat Measure",
+    "lines": [
+      "Two city districts can have the same afternoon temperature and present different problems to residents. In one district, shade is available along the main walking routes. In the other, pedestrians may spend a long time waiting at uncovered crossings. Choosing a single temperature reading for each district hides this difference.",
+      "For a project intended to protect walkers, researchers can combine local measurements with information about where people stop and how long they wait. This is not always the same information needed by an engineer selecting roofs for reflective paint. A roof map shows important patterns for that purpose, but it leaves out much of the experience on the ground.",
+      "The question to ask is what decision a measurement is meant to guide. Starting with the decision helps a team avoid using a number merely because it is readily available."
+    ],
+    "audio": "./audio/cet6-talk-heat.wav",
+    "questions": [
+      {
+        "id": "cet6-talk-heat-q1",
+        "q": "What difference is hidden by identical afternoon temperatures?",
+        "options": [
+          "The number of people living in each district.",
+          "How much protection walkers have from the sun.",
+          "The price of paint sold by nearby shops.",
+          "How many roofs an engineer can inspect in a day."
+        ],
+        "answer": "B",
+        "explain": "举例相同温度下遮阴与暴晒等候的不同街道体验。"
+      },
+      {
+        "id": "cet6-talk-heat-q2",
+        "q": "What information is particularly useful when protecting walkers?",
+        "options": [
+          "The overall cost of satellite photography.",
+          "The colour of every roof in the city.",
+          "The street names proposed for the next survey.",
+          "Where pedestrians wait and how long they stay there."
+        ],
+        "answer": "D",
+        "explain": "针对行人应叠加停留地点和等候时间。"
+      },
+      {
+        "id": "cet6-talk-heat-q3",
+        "q": "What general principle is recommended?",
+        "options": [
+          "Select a measure for the decision it must support.",
+          "Give priority to the information available fastest.",
+          "Use one figure for every aspect of city planning.",
+          "Collect figures from roofs before examining streets."
+        ],
+        "answer": "A",
+        "explain": "先明确决策目标，再选择测量指标。"
+      }
+    ],
+    "cues": [
+      0.0,
+      22.82,
+      46.595
+    ]
+  },
+  {
+    "id": "cet6-talk-coast",
+    "level": "CET-6",
+    "part": "讲话 / 报道 / 讲座",
+    "title": "Reading the Record of Small Floods",
+    "lines": [
+      "A coastal town installed a barrier to reduce flooding near its main square. For its first year after construction, the records showed no serious floods. That looked like clear evidence of success until researchers noticed that fewer storms had occurred. A single year of calm weather made it difficult to study whether the barrier would perform in difficult conditions.",
+      "Local staff therefore recorded smaller events as well. They noted the tide, the wind direction and whether water reached a set of marked points. This was useful even when a footpath was merely damp. Recording conditions helped distinguish days on which the barrier faced a real test from days on which no protection would have been needed.",
+      "The town also included a street beyond the barrier in its comparison. The two locations were not identical, so that comparison could not prove the effect on its own. Together with the tide and wind records, it gave residents a better basis for discussing what the barrier had achieved and which questions remained open.",
+      "The lesson is not to wait for a dramatic event before collecting evidence. Regular records give individual observations a context and make the next major event easier to interpret."
+    ],
+    "audio": "./audio/cet6-talk-coast.wav",
+    "questions": [
+      {
+        "id": "cet6-talk-coast-q1",
+        "q": "Why did the absence of serious flooding fail to establish the barrier's success?",
+        "options": [
+          "The barrier had already been removed by the end of the year.",
+          "No records had been kept before construction.",
+          "There had been fewer storms during the period.",
+          "Residents could not agree on the name of the main square."
+        ],
+        "answer": "C",
+        "explain": "风暴次数下降，单靠严重内涝减少无法归因于屏障。"
+      },
+      {
+        "id": "cet6-talk-coast-q2",
+        "q": "What was recorded on days with minor flooding?",
+        "options": [
+          "The age of every house beside the square.",
+          "Tides, wind directions and the points that water reached.",
+          "The number of shops closed for the day.",
+          "The amount spent building roads beyond the barrier."
+        ],
+        "answer": "B",
+        "explain": "地方人员在小事件也记录潮位、风向和水达到的位置。"
+      },
+      {
+        "id": "cet6-talk-coast-q3",
+        "q": "Why was the street beyond the barrier an imperfect comparison?",
+        "options": [
+          "It was located far from the town.",
+          "It had different staff recording the tides.",
+          "The records were kept only during large floods.",
+          "It was not identical to the protected location."
+        ],
+        "answer": "D",
+        "explain": "第三段明确两处并不相同，比较不能独立证明因果。"
+      },
+      {
+        "id": "cet6-talk-coast-q4",
+        "q": "What is the message of the talk?",
+        "options": [
+          "Regular observations help make sense of rare events.",
+          "A barrier cannot be assessed without a major storm every year.",
+          "A town should record only cases where a path is closed.",
+          "Minor events are useful only after a structure has failed."
+        ],
+        "answer": "A",
+        "explain": "总结强调提前连续记录，为罕见重大事件提供解释语境。"
+      }
+    ],
+    "cues": [
+      0.0,
+      24.14,
+      46.775,
+      67.89
+    ]
+  }
+]
