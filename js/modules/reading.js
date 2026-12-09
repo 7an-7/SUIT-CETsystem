@@ -233,9 +233,13 @@ function showError(container, message) {
     <section class="view read-page">
       <h2 class="read-title">阅读</h2>
       <p class="read-error"></p>
+      <div class="read-actions">
+        <button type="button" class="read-submit">重新加载</button>
+      </div>
     </section>
   `);
   container.querySelector('.read-error').textContent = message;
+  container.querySelector('.read-submit').addEventListener('click', () => render(container));
 }
 
 function normalizeAnswer(value) {
@@ -275,7 +279,7 @@ export async function render(container) {
   } catch (error) {
     if (token !== renderToken) return;
     console.warn('[reading] 阅读数据加载失败', error);
-    showError(container, '阅读数据加载失败，请确认 data/mock_reading.json 存在，并通过本地服务器访问页面。');
+    showError(container, '阅读材料加载失败，请重新加载。');
     return;
   }
 

@@ -47,13 +47,13 @@ export function createRouter({ container, nav }) {
   }
 
   function showNotFound(path) {
-    teardownActive();
     container.innerHTML = `
       <section class="view">
         <h2>页面不存在</h2>
-        <p>找不到路由：${path}</p>
+        <p></p>
       </section>
     `;
+    container.querySelector('p').textContent = `找不到路由：${path}`;
     document.title = `404 · ${APP_NAME}`;
     syncNav('');
   }
@@ -62,6 +62,7 @@ export function createRouter({ container, nav }) {
     const path = parseHash();
     const loader = routes[path];
     const currentToken = ++token;
+    teardownActive();
 
     if (!loader) {
       showNotFound(path);
@@ -73,23 +74,25 @@ export function createRouter({ container, nav }) {
       // 快速切换路由时丢弃过期结果
       if (currentToken !== token) return;
 
-      teardownActive();
       activeModule = module;
       container.innerHTML = '';
-      module.render(container);
+      const rendered = module.render(container);
 
       document.title = `${module.meta?.title ?? ''} · ${APP_NAME}`;
       syncNav(path);
       window.scrollTo({ top: 0 });
+      await rendered;
     } catch (error) {
+      if (currentToken !== token) return;
       console.error('[router] 模块加载失败', error);
       teardownActive();
       container.innerHTML = `
         <section class="view">
           <h2>模块加载失败</h2>
-          <p>${path} 未能加载，请检查文件是否存在。</p>
+          <p></p>
         </section>
       `;
+      container.querySelector('p').textContent = `${path} 未能加载，请检查文件是否存在。`;
       syncNav('');
     }
   }
@@ -98,6 +101,7 @@ export function createRouter({ container, nav }) {
     window.addEventListener('hashchange', renderRoute);
     if (!window.location.hash) {
       window.location.replace(`#${DEFAULT_ROUTE}`);
+      return;
     }
     renderRoute();
   }
