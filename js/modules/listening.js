@@ -1,6 +1,9 @@
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
-import { update } from '../store.js';
+import { getState, setState, update } from '../store.js';
+import { LEVEL_NAMES, loadListeningExercises } from '../utils/practice-data.js';
+import { gradeObjective, objectiveMistakes } from '../utils/objective.js';
+import { CountdownTimer } from '../utils/timer.js';
 
 export const meta = { title: '听力', path: '/listening' };
 
@@ -9,8 +12,17 @@ let renderToken = 0;
 
 /** 当前朗读实例，destroy 时统一取消 */
 let utteranceRef = null;
+let currentAudio = null;
 
 const STYLES = `
+.listen-picker { display: grid; gap: 6px; color: var(--color-muted); font-size: 13px; }
+.listen-picker select { min-width: 0; }
+.listen-track { width: 100%; }
+.listen-track-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.listen-track-controls select { width: auto; }
+.listen-cue { flex-shrink: 0; }
+.listen-cue-row { display: flex; align-items: flex-start; gap: 10px; margin: 9px 0; }
+.listen-actions [hidden] { display: none; }
 .listen-page {
   display: flex;
   flex-direction: column;
@@ -297,270 +309,258 @@ function mount(container, html) {
 }
 
 function showError(container, message) {
-  mount(container, `
-    <section class="view listen-page">
-      <h2 class="listen-title">听力</h2>
-      <p class="listen-error"></p>
-    </section>
-  `);
+  mount(container, '<section class="view listen-page"><h2 class="listen-title">听力</h2><p class="listen-error"></p><button type="button" class="btn btn-primary">重新加载</button></section>');
   container.querySelector('.listen-error').textContent = message;
+  container.querySelector('button').addEventListener('click', () => render(container));
 }
 
-function normalizeAnswer(value) {
-  return typeof value === 'string' ? value.trim().toUpperCase() : '';
+function stopPlayback() {
+  currentAudio?.pause();
+  currentAudio = null;
+  if (utteranceRef) window.speechSynthesis?.cancel();
+  utteranceRef = null;
 }
 
 export function destroy() {
   renderToken += 1;
-  // 切页时立即停止朗读，避免声音留在后台
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  utteranceRef = null;
+  stopPlayback();
+}
+
+function buildPlayer(page, exercise) {
+  const player = page.querySelector('.listen-player');
+  const script = page.querySelector('.listen-script-body');
+  let audio;
+
+  if (exercise.audio) {
+    const controls = document.createElement('div');
+    controls.className = 'listen-track-controls';
+    audio = document.createElement('audio');
+    audio.className = 'listen-track';
+    audio.controls = true;
+    audio.preload = 'metadata';
+    audio.src = exercise.audio;
+    audio.setAttribute('aria-label', '听力音频');
+    currentAudio = audio;
+
+    const rate = document.createElement('select');
+    rate.className = 'glass-input';
+    rate.setAttribute('aria-label', '播放速度');
+    for (const speed of [0.75, 1, 1.25, 1.5]) rate.add(new Option(speed + ' 倍速', speed));
+    rate.value = '1';
+    rate.addEventListener('change', () => { audio.playbackRate = Number(rate.value); });
+
+    const status = document.createElement('span');
+    status.className = 'listen-player-tip';
+    status.setAttribute('role', 'status');
+    status.textContent = '合成音频 · 可从原文分段回听';
+    audio.addEventListener('error', () => { status.textContent = '音频暂时无法播放，可先查看原文。'; });
+    controls.append(rate, status);
+    player.append(audio, controls);
+  } else {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-primary listen-play-btn';
+    button.textContent = '播放示例朗读';
+    const synth = window.speechSynthesis;
+    button.disabled = !synth || typeof SpeechSynthesisUtterance !== 'function';
+    if (button.disabled) button.textContent = '浏览器朗读不可用';
+    button.addEventListener('click', () => {
+      if (utteranceRef) {
+        synth.cancel();
+        utteranceRef = null;
+        button.textContent = '播放示例朗读';
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(exercise.lines.join(' '));
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      utterance.onend = utterance.onerror = () => {
+        if (utteranceRef !== utterance) return;
+        utteranceRef = null;
+        button.textContent = '播放示例朗读';
+      };
+      utteranceRef = utterance;
+      button.textContent = '停止朗读';
+      synth.speak(utterance);
+    });
+    player.append(button);
+  }
+
+  exercise.lines.forEach((line, index) => {
+    const row = document.createElement('div');
+    row.className = 'listen-cue-row';
+    const paragraph = document.createElement('p');
+    paragraph.className = 'listen-script-p';
+    paragraph.lang = 'en';
+    paragraph.textContent = line;
+    if (audio && Number.isFinite(exercise.cues?.[index])) {
+      const cue = document.createElement('button');
+      cue.type = 'button';
+      cue.className = 'btn btn-ghost listen-cue';
+      cue.textContent = CountdownTimer.format(exercise.cues[index] * 1000);
+      cue.setAttribute('aria-label', '从第 ' + (index + 1) + ' 段播放');
+      cue.addEventListener('click', () => {
+        audio.currentTime = exercise.cues[index];
+        audio.play().catch(() => {});
+      });
+      row.append(cue);
+    }
+    row.append(paragraph);
+    script.append(row);
+  });
+}
+
+function startAttempt(id, number = 1) {
+  const attempt = { id: 'listening:' + id + ':' + number, number, startedAt: Date.now(), answers: {} };
+  update('listening', (entries) => ({ ...entries, [id]: attempt }));
+  return attempt;
+}
+
+function optionLabel(exercise, record) {
+  const { result, answers } = record || {};
+  const status = result ? ' · 已交卷 ' + result.correct + '/' + result.total
+    : Object.values(answers || {}).some(Boolean) ? ' · 作答中' : '';
+  return exercise.part + ' · ' + exercise.title + status;
 }
 
 export async function render(container) {
   const token = ++renderToken;
-
-  mount(container, `
-    <section class="view listen-page">
-      <h2 class="listen-title">听力</h2>
-      <p class="listen-hint">正在加载听力材料…</p>
-    </section>
-  `);
-
-  let data;
+  mount(container, '<section class="view listen-page"><h2 class="listen-title">听力</h2><p class="listen-hint">正在加载听力材料…</p></section>');
+  let exercises;
   try {
-    const response = await fetch('./data/mock_listening.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    data = await response.json();
+    exercises = await loadListeningExercises();
   } catch (error) {
     if (token !== renderToken) return;
     console.warn('[listening] 听力数据加载失败', error);
-    showError(container, '听力数据加载失败，请确认 data/mock_listening.json 存在，并通过本地服务器访问页面。');
+    showError(container, '听力材料加载失败，请重新加载。');
     return;
   }
-
-  // 切页后回来的结果直接丢弃，避免写进别的页面
   if (token !== renderToken) return;
 
-  const questions = Array.isArray(data?.questions)
-    ? data.questions.filter((item) => item && Array.isArray(item.options) && item.options.length > 0)
-    : [];
-
-  if (!data || typeof data.passage !== 'string' || !data.passage.trim() || questions.length === 0) {
-    showError(container, '听力数据格式不正确：缺少听力原文或题目。');
-    return;
-  }
-
-  renderListening(container, data, questions);
+  const params = new URLSearchParams(window.location.hash.split('?')[1]);
+  const selected = getState().listeningSelectedId;
+  const exercise = exercises.find(({ id }) => id === (params.get('set') || selected)) || exercises[0];
+  if (selected !== exercise.id) setState({ listeningSelectedId: exercise.id });
+  renderListening(container, exercises, exercise);
 }
 
-function renderListening(container, data, questions) {
-  const title = typeof data.title === 'string' && data.title.trim() ? data.title : '听力理解';
-
+function renderListening(container, exercises, exercise) {
+  stopPlayback();
+  const { id, questions, title } = exercise;
+  const attempt = getState().listening?.[id] || startAttempt(id);
   mount(container, `
     <section class="view listen-page">
-      <header class="listen-head">
-        <h2 class="listen-title"></h2>
-        <p class="listen-meta">共 ${questions.length} 道题 · 单项选择</p>
-      </header>
-      <div class="listen-player">
-        <div class="listen-tts">
-          <button type="button" class="listen-play-btn">播放听力</button>
-        </div>
-        <p class="listen-player-tip" hidden>当前浏览器不支持语音朗读，请查看听力原文。</p>
-      </div>
-      <details class="listen-script">
-        <summary class="listen-script-summary">查看听力原文</summary>
-        <div class="listen-script-body"></div>
-      </details>
+      <label class="listen-picker">选择听力练习<select class="glass-input"></select></label>
+      <header class="listen-head"><h2 class="listen-title"></h2><p class="listen-meta"></p></header>
+      <div class="listen-player"></div>
+      <details class="listen-script"><summary class="listen-script-summary">查看听力原文</summary><div class="listen-script-body"></div></details>
       <div class="listen-questions"></div>
       <div class="listen-actions">
-        <button type="button" class="listen-submit">提交答案</button>
+        <button type="button" class="btn btn-primary listen-submit">提交答案</button>
         <p class="listen-score" role="status"></p>
+        <button type="button" class="btn btn-ghost listen-restart" hidden>再练一次</button>
       </div>
     </section>
   `);
 
   const page = container.querySelector('.listen-page');
   page.querySelector('.listen-title').textContent = title;
-
-  // 朗读：用 Web Speech API 读听力原文，不依赖音频文件
-  const passageText = String(data.passage)
-    .split(/\n+/)
-    .map((text) => text.trim())
-    .filter(Boolean)
-    .join(' ');
-  const playBtn = page.querySelector('.listen-play-btn');
-  const tip = page.querySelector('.listen-player-tip');
-  const synth = window.speechSynthesis;
-  const canSpeak = Boolean(synth) && typeof window.SpeechSynthesisUtterance === 'function';
-
-  if (!canSpeak || !passageText) {
-    playBtn.disabled = true;
-    tip.hidden = false;
-  } else {
-    // 三态机：idle -> speaking -> paused -> speaking ... -> idle
-    let state = 'idle';
-    const LABELS = { idle: '播放听力', speaking: '暂停播放', paused: '继续播放' };
-    const setState = (next) => {
-      state = next;
-      playBtn.textContent = LABELS[next];
-      playBtn.dataset.state = next;
-    };
-
-    playBtn.addEventListener('click', () => {
-      if (state === 'speaking') {
-        synth.pause();
-        setState('paused');
-        return;
-      }
-
-      if (state === 'paused') {
-        synth.resume();
-        setState('speaking');
-        return;
-      }
-
-      synth.cancel();
-      const utterance = new SpeechSynthesisUtterance(passageText);
-      utterance.lang = 'en-US';
-      utterance.rate = 0.9;
-      utterance.onend = () => {
-        if (utteranceRef !== utterance) return;
-        utteranceRef = null;
-        setState('idle');
-      };
-      utterance.onerror = utterance.onend;
-      utteranceRef = utterance;
-      synth.speak(utterance);
-      setState('speaking');
-    });
-
-    setState('idle');
+  page.querySelector('.listen-meta').textContent = exercise.level + ' · ' + exercise.part + ' · ' + questions.length + ' 题 · 模拟材料';
+  const picker = page.querySelector('.listen-picker select');
+  const progress = getState().listening || {};
+  for (const [level, label] of Object.entries(LEVEL_NAMES)) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const item of exercises.filter((entry) => entry.level === level)) {
+      group.append(new Option(optionLabel(item, progress[item.id]), item.id));
+    }
+    picker.append(group);
   }
+  picker.value = id;
+  picker.addEventListener('change', () => {
+    window.location.hash = meta.path + '?set=' + encodeURIComponent(picker.value);
+  });
+  buildPlayer(page, exercise);
 
-  // 听力原文默认折叠，统一用 textContent 写入，避免 HTML 注入
-  const scriptBody = page.querySelector('.listen-script-body');
-  String(data.passage)
-    .split(/\n+/)
-    .map((text) => text.trim())
-    .filter(Boolean)
-    .forEach((text) => {
-      const paragraph = document.createElement('p');
-      paragraph.className = 'listen-script-p';
-      paragraph.textContent = text;
-      scriptBody.append(paragraph);
-    });
-
-  const listEl = page.querySelector('.listen-questions');
+  const list = page.querySelector('.listen-questions');
   const items = questions.map((question, index) => {
     const root = document.createElement('div');
     root.className = 'listen-question';
-    root.dataset.qid = question.id || `listen-q-${index}`;
-
     const qTitle = document.createElement('p');
     qTitle.className = 'listen-q-title';
-
     const badge = document.createElement('span');
     badge.className = 'listen-q-index';
     badge.textContent = String(index + 1);
-
-    const stem = document.createElement('span');
-    stem.textContent = question.q || `第 ${index + 1} 题`;
-
-    qTitle.append(badge, stem);
-
-    const slot = document.createElement('div');
-    slot.className = 'listen-card-slot';
-
+    qTitle.append(badge, document.createTextNode(question.q));
+    const card = createAnswerCard({
+      name: question.id, options: question.options, value: attempt.answers[question.id],
+      onChange(value) {
+        const current = getState().listening?.[id];
+        if (current?.id !== attempt.id || current.result) {
+          renderListening(container, exercises, exercise);
+          return;
+        }
+        const draft = { ...current, answers: { ...current.answers, [question.id]: value } };
+        update('listening', (entries) => ({ ...entries, [id]: draft }));
+        picker.selectedOptions[0].textContent = optionLabel(exercise, draft);
+      },
+    });
     const explain = document.createElement('p');
     explain.className = 'listen-explain';
     explain.hidden = true;
-
-    root.append(qTitle, slot, explain);
-    listEl.append(root);
-
-    // 复用标准答题卡，选项文本直接作为 A/B/C/D 的说明
-    const card = createAnswerCard({
-      name: question.id || `listen-q-${index}`,
-      options: question.options,
-    });
-    slot.append(card);
-
-    return { question, root, card, explain };
+    root.append(qTitle, card, explain);
+    list.append(root);
+    return { question, card, explain };
   });
 
-  const submitBtn = page.querySelector('.listen-submit');
-  const scoreEl = page.querySelector('.listen-score');
-
-  submitBtn.addEventListener('click', () => {
-    let correctCount = 0;
-    let unanswered = 0;
-    const wrongItems = [];
-
-    items.forEach((item, index) => {
-      const { root, card, explain } = item;
-      const answer = normalizeAnswer(item.question.answer);
-      const picked = normalizeAnswer(readAnswerCard(card));
-      const isCorrect = picked !== '' && picked === answer;
-
-      if (isCorrect) correctCount += 1;
-      if (!picked) unanswered += 1;
-
-      // 标准答案标绿，选错的项标红；未作答时只显示正解
-      root.querySelectorAll('.answer-option').forEach((option) => {
-        const input = option.querySelector('input[type="radio"]');
-        const value = normalizeAnswer(input ? input.value : '');
-
-        if (value === answer) option.classList.add('listen-correct');
-        if (picked && value === picked && !isCorrect) option.classList.add('listen-wrong');
-        if (input) input.disabled = true;
-      });
-
-      const prefix = picked ? '' : '未作答。';
-      explain.hidden = false;
-      explain.textContent = `${prefix}正确答案：${answer || '—'}。${item.question.explain || '暂无解析。'}`;
-
-      // 未作答不计入错题本，只在本页提示
-      if (!isCorrect && picked) {
-        wrongItems.push({
-          id: item.question.id || `listen-q-${index}`,
-          type: 'listening',
-          question: item.question.q || `第 ${index + 1} 题`,
-          options: item.question.options,
-          answer,
-          userAnswer: picked,
-          analysis: item.question.explain,
-          sourceTitle: title,
-          wrongCount: 1,
-          createdAt: Date.now(),
-        });
+  const submit = page.querySelector('.listen-submit');
+  const restart = page.querySelector('.listen-restart');
+  function showResult(record) {
+    for (const { question, card, explain } of items) {
+      card.disabled = true;
+      const picked = record.answers[question.id];
+      for (const option of card.querySelectorAll('.answer-option')) {
+        const radio = option.querySelector('input');
+        radio.checked = radio.value === picked;
+        option.classList.toggle('listen-correct', radio.value === question.answer);
+        option.classList.toggle('listen-wrong', radio.value === picked && picked !== question.answer);
       }
-    });
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = '已提交';
-
-    const allCorrect = correctCount === items.length;
-    scoreEl.textContent = allCorrect
-      ? `全部答对：${correctCount} / ${items.length}`
-      : `答对 ${correctCount} / ${items.length} 题`;
-    scoreEl.classList.toggle('listen-score--all', allCorrect);
-
-    if (wrongItems.length > 0) {
-      update('wrongQuestions', (list) => mergeWrongQuestions(list, wrongItems));
+      explain.hidden = false;
+      explain.textContent = (picked ? '' : '未作答。') + '正确答案：' + question.answer + '。' + question.explain;
     }
+    const { correct, total, wrong, unanswered } = record.result;
+    page.querySelector('.listen-score').textContent = '答对 ' + correct + ' / ' + total + ' 题 · 答错 ' + wrong + ' 题 · 未答 ' + unanswered + ' 题';
+    submit.disabled = true;
+    submit.textContent = '已提交';
+    restart.hidden = false;
+  }
 
-    update('answerRecords', (records) => {
-      records.push({
-        id: `${data.id || 'listening'}-${Date.now()}`,
-        type: 'listening',
-        total: items.length,
-        correct: correctCount,
-        unanswered,
-        duration: 0,
-        createdAt: Date.now(),
-      });
+  submit.addEventListener('click', () => {
+    const state = getState();
+    const current = state.listening?.[id];
+    if (current?.id !== attempt.id || current.result) {
+      renderListening(container, exercises, exercise);
+      return;
+    }
+    const answers = Object.fromEntries(items.map(({ question, card }) => [question.id, readAnswerCard(card)]));
+    const createdAt = Date.now();
+    const result = { ...gradeObjective(questions, answers), id: current.id, type: 'listening',
+      level: exercise.level, createdAt, duration: Math.max(0, createdAt - current.startedAt) };
+    const wrong = objectiveMistakes(questions, answers, { type: 'listening', sourceTitle: title, sourceId: id }, createdAt);
+    const completed = { ...current, answers, result };
+    setState({
+      listening: { ...state.listening, [id]: completed },
+      answerRecords: [...(state.answerRecords || []), result],
+      wrongQuestions: mergeWrongQuestions(state.wrongQuestions, wrong),
     });
+    picker.selectedOptions[0].textContent = optionLabel(exercise, completed);
+    showResult(completed);
   });
+
+  restart.addEventListener('click', () => {
+    const current = getState().listening?.[id];
+    if (current?.id === attempt.id && current.result) startAttempt(id, current.number + 1);
+    renderListening(container, exercises, exercise);
+  });
+  if (attempt.result) showResult(attempt);
 }

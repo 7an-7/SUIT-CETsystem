@@ -219,8 +219,9 @@ function renderFilter(container) {
 function itemInner(item, mode, detailOpen) {
   const typeLabel = TYPE_LABELS[item.type] || '其他';
   const source = escapeHtml(item.sourceTitle);
-  const sourceLink = source && item.type === 'reading' && item.sourceId
-    ? `<a class="wrong-source-link" href="#/reading?set=${encodeURIComponent(item.sourceId)}">${source}</a>`
+  const hasSourcePage = item.type === 'reading' || item.type === 'listening';
+  const sourceLink = source && hasSourcePage && item.sourceId
+    ? `<a class="wrong-source-link" href="#/${item.type}?set=${encodeURIComponent(item.sourceId)}">${source}</a>`
     : source;
   const sourceRow = sourceLink ? `<p class="wrong-detail__row"><b>来源：</b>${sourceLink}</p>` : '';
 

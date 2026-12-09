@@ -1,23 +1,10 @@
 import { ALPHABETICAL_ANSWER_LABELS, createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
+import { LEVEL_NAMES, READING_FORMATS as FORMATS, loadReadingExercises } from '../utils/practice-data.js';
 import { getState, setState, update } from '../store.js';
 
 export const meta = { title: '阅读', path: '/reading' };
-
-const BANK_URLS = [
-  './data/mock_reading.json',
-  './data/mock_reading_cet4.json',
-  './data/mock_reading_cet6.json',
-];
-
-const FORMATS = {
-  bank: { name: '选词填空', instruction: '从词库中为每个空选择一个词，每个词限用一次。' },
-  match: { name: '段落匹配', instruction: '为每条陈述找出含有对应信息的段落，段落可以重复选择。' },
-  close: { name: '仔细阅读', instruction: '' },
-};
-
-const LEVEL_NAMES = { 'CET-4': '四级', 'CET-6': '六级' };
 
 /** 上次渲染的代号，用于丢弃切页后才回来的异步结果 */
 let renderToken = 0;
@@ -297,34 +284,6 @@ function startAttempt(materialId, number = 1) {
   return attempt;
 }
 
-async function fetchReadingData(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`HTTP ${response.status} · ${url}`);
-  return response.json();
-}
-
-function prepareExercise(data) {
-  const id = data?.id || 'reading';
-  const format = data?.format || 'close';
-  const level = data?.level || 'CET-4';
-  const passage = data?.passage;
-  const paragraphs = typeof passage === 'string' ? passage.split(/\n+/) : passage;
-  if (!Object.hasOwn(FORMATS, format) || !Object.hasOwn(LEVEL_NAMES, level) ||
-      !Array.isArray(paragraphs) || paragraphs.some((text) => typeof text !== 'string') ||
-      !paragraphs.some((text) => text.trim()) ||
-      !Array.isArray(data?.questions) || data.questions.length === 0) return null;
-
-  let choices;
-  if (format === 'bank') choices = data.choices;
-  if (format === 'match') choices = paragraphs.map((_, index) => `第 ${index + 1} 段`);
-  if (format !== 'close' && (!Array.isArray(choices) || choices.length === 0)) return null;
-
-  const questions = data.questions.map((question) => ({ ...question, options: choices || question?.options }));
-  if (questions.some((question) => !Array.isArray(question.options) || question.options.length === 0)) return null;
-
-  return { ...data, id, level, format, paragraphs, choices, questions };
-}
-
 function exerciseOptionLabel(exercise, attempt) {
   let label = `${FORMATS[exercise.format].name} · ${exercise.title}`;
   if (attempt?.result) label += ` · 已交卷 ${attempt.result.correct}/${attempt.result.total}`;
@@ -364,8 +323,7 @@ export async function render(container) {
 
   let exercises;
   try {
-    const [sample, cet4, cet6] = await Promise.all(BANK_URLS.map(fetchReadingData));
-    exercises = [sample, ...cet4, ...cet6].map(prepareExercise);
+    exercises = await loadReadingExercises();
   } catch (error) {
     if (token !== renderToken) return;
     console.warn('[reading] 阅读数据加载失败', error);
@@ -375,11 +333,6 @@ export async function render(container) {
 
   // 切页后回来的结果直接丢弃，避免写进别的页面
   if (token !== renderToken) return;
-
-  if (exercises.some((exercise) => !exercise)) {
-    showError(container, '阅读数据格式不正确：缺少文章正文或题目。');
-    return;
-  }
 
   const params = new URLSearchParams(window.location.hash.split('?')[1]);
   const { readingSelectedId } = getState();
