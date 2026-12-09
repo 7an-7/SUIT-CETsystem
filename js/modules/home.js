@@ -48,11 +48,15 @@ function getMetrics() {
   const records = Array.isArray(state.answerRecords) ? state.answerRecords : [];
   const wrongQuestions = Array.isArray(state.wrongQuestions) ? state.wrongQuestions : [];
 
-  const answered = records.reduce((sum, item) => sum + toCount(item?.total), 0);
-  const correct = records.reduce((sum, item) => {
-    const total = toCount(item?.total);
-    return sum + Math.min(toCount(item?.correct), total);
-  }, 0);
+  const { answered, correct } = records.reduce((sum, item) => {
+    if (item?.type !== 'reading' && item?.type !== 'listening') return sum;
+    const total = toCount(item.total);
+    const attempted = total - Math.min(total, toCount(item.unanswered));
+    return {
+      answered: sum.answered + attempted,
+      correct: sum.correct + Math.min(toCount(item.correct), attempted),
+    };
+  }, { answered: 0, correct: 0 });
   const mockCount = records.filter((item) => String(item?.type || '').toLowerCase() === 'mock').length;
 
   return {
@@ -96,11 +100,11 @@ function buildMarkup(m) {
           </div>
           <div class="hero-meta-item">
             <span class="hero-meta-value">${m.answered}</span>
-            <span class="hero-meta-label">累计答题</span>
+            <span class="hero-meta-label">听读已答</span>
           </div>
           <div class="hero-meta-item">
             <span class="hero-meta-value">${m.accuracy}%</span>
-            <span class="hero-meta-label">正确率</span>
+            <span class="hero-meta-label">听读正确率</span>
           </div>
           <div class="hero-meta-item">
             <span class="hero-meta-value">${m.checkinDays}</span>
@@ -119,9 +123,9 @@ function buildMarkup(m) {
           <p class="stat-label">已掌握 ${m.mastered} 个</p>
         </article>
         <article class="stat-card glass-card">
-          <p class="stat-label">正确率</p>
+          <p class="stat-label">听读正确率</p>
           <p class="stat-value">${m.accuracy}<span class="stat-unit">%</span></p>
-          <p class="stat-label">累计答题 ${m.answered} 题</p>
+          <p class="stat-label">累计已答 ${m.answered} 题</p>
         </article>
         <article class="stat-card glass-card">
           <p class="stat-label">错题本</p>

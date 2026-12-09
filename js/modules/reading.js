@@ -1,6 +1,7 @@
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
+import { CountdownTimer } from '../utils/timer.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
-import { update } from '../store.js';
+import { getState, setState, update } from '../store.js';
 
 export const meta = { title: '阅读', path: '/reading' };
 
@@ -241,6 +242,17 @@ function normalizeAnswer(value) {
   return typeof value === 'string' ? value.trim().toUpperCase() : '';
 }
 
+function startAttempt(materialId, number = 1) {
+  const attempt = {
+    id: `reading:${materialId}:${number}`,
+    number,
+    startedAt: Date.now(),
+    answers: {},
+  };
+  update('reading', (drafts) => ({ ...drafts, [materialId]: attempt }));
+  return attempt;
+}
+
 export function destroy() {
   renderToken += 1;
 }
@@ -284,6 +296,8 @@ export async function render(container) {
 
 function renderQuiz(container, data, questions) {
   const title = typeof data.title === 'string' && data.title.trim() ? data.title : '阅读理解';
+  const materialId = data.id || 'reading';
+  const attempt = getState().reading?.[materialId] || startAttempt(materialId);
 
   mount(container, `
     <section class="view read-page">
@@ -296,6 +310,7 @@ function renderQuiz(container, data, questions) {
       <div class="read-actions">
         <button type="button" class="read-submit">提交答案</button>
         <p class="read-score" role="status"></p>
+        <button type="button" class="btn-ghost read-restart" hidden>再练一次</button>
       </div>
     </section>
   `);
@@ -318,9 +333,10 @@ function renderQuiz(container, data, questions) {
 
   const listEl = page.querySelector('.read-questions');
   const items = questions.map((question, index) => {
+    const id = question.id || `${materialId}-q${index + 1}`;
     const root = document.createElement('div');
     root.className = 'read-question';
-    root.dataset.qid = question.id || `read-q-${index}`;
+    root.dataset.qid = id;
 
     const qTitle = document.createElement('p');
     qTitle.className = 'read-q-title';
@@ -346,82 +362,121 @@ function renderQuiz(container, data, questions) {
 
     // 复用标准答题卡，题干选项直接作为 A/B/C/D 文本渲染
     const card = createAnswerCard({
-      name: question.id || `read-q-${index}`,
+      name: id,
       options: question.options,
+      value: attempt.answers[id],
+      onChange: (value) => {
+        const current = getState().reading?.[materialId];
+        if (current?.id !== attempt.id || current.result) {
+          renderQuiz(container, data, questions);
+          return;
+        }
+        const draft = { ...current, answers: { ...current.answers, [id]: value } };
+        update('reading', (drafts) => ({ ...drafts, [materialId]: draft }));
+      },
     });
     slot.append(card);
 
-    return { question, root, card, explain };
+    return { id, question, root, card, explain };
   });
 
   const submitBtn = page.querySelector('.read-submit');
   const scoreEl = page.querySelector('.read-score');
+  const restartBtn = page.querySelector('.read-restart');
 
-  submitBtn.addEventListener('click', () => {
-    let correctCount = 0;
-    const wrongItems = [];
+  function showResults({ answers, result }) {
+    items.forEach(({ id, root, question, explain }) => {
+      const answer = normalizeAnswer(question.answer);
+      const picked = normalizeAnswer(answers[id]);
 
-    items.forEach((item, index) => {
-      const { root, card, explain } = item;
-      const answer = normalizeAnswer(item.question.answer);
-      const picked = normalizeAnswer(readAnswerCard(card));
-      const isCorrect = picked !== '' && picked === answer;
-
-      if (isCorrect) correctCount += 1;
-
-      // 标准答案标绿，选错的项标红；未作答时只显示正解
       root.querySelectorAll('.answer-option').forEach((option) => {
         const input = option.querySelector('input[type="radio"]');
-        const value = normalizeAnswer(input ? input.value : '');
-
-        if (value === answer) option.classList.add('read-correct');
-        if (picked && value === picked && !isCorrect) option.classList.add('read-wrong');
-        if (input) input.disabled = true;
+        const value = normalizeAnswer(input.value);
+        input.checked = value === picked;
+        input.disabled = true;
+        option.classList.toggle('read-correct', value === answer);
+        option.classList.toggle('read-wrong', value === picked && picked !== answer);
       });
 
       const prefix = picked ? '' : '未作答。';
       explain.hidden = false;
-      explain.textContent = `${prefix}正确答案：${answer || '—'}。${item.question.explain || '暂无解析。'}`;
-
-      // 未作答不计入错题本，只在本页提示
-      if (!isCorrect && picked) {
-        wrongItems.push({
-          id: item.question.id || `read-q-${index}`,
-          type: 'reading',
-          question: item.question.q || `第 ${index + 1} 题`,
-          options: item.question.options,
-          answer,
-          userAnswer: picked,
-          analysis: item.question.explain,
-          sourceTitle: title,
-          wrongCount: 1,
-          createdAt: Date.now(),
-        });
-      }
+      explain.textContent = `${prefix}正确答案：${answer || '—'}。${question.explain || '暂无解析。'}`;
     });
 
     submitBtn.disabled = true;
     submitBtn.textContent = '已提交';
+    restartBtn.hidden = false;
+    const { correct, total, wrong, unanswered, duration } = result;
+    const time = CountdownTimer.format(duration);
+    scoreEl.textContent = `答对 ${correct} / ${total} 题 · 答错 ${wrong} 题 · 未答 ${unanswered} 题 · 用时 ${time}`;
+    scoreEl.classList.toggle('read-score--all', correct === total);
+  }
 
-    const allCorrect = correctCount === items.length;
-    scoreEl.textContent = allCorrect
-      ? `全部答对：${correctCount} / ${items.length}`
-      : `答对 ${correctCount} / ${items.length} 题`;
-    scoreEl.classList.toggle('read-score--all', allCorrect);
-
-    if (wrongItems.length > 0) {
-      update('wrongQuestions', (list) => mergeWrongQuestions(list, wrongItems));
+  submitBtn.addEventListener('click', () => {
+    const state = getState();
+    const current = state.reading?.[materialId];
+    if (current?.id !== attempt.id || current.result) {
+      renderQuiz(container, data, questions);
+      return;
     }
 
-    update('answerRecords', (records) => {
-      records.push({
-        id: `${data.id || 'reading'}-${Date.now()}`,
-        type: 'reading',
-        total: items.length,
-        correct: correctCount,
-        duration: 0,
-        createdAt: Date.now(),
-      });
+    const now = Date.now();
+    let correct = 0;
+    let unanswered = 0;
+    const answers = {};
+    const wrongItems = [];
+
+    items.forEach(({ id, question, card }, index) => {
+      const answer = normalizeAnswer(question.answer);
+      const picked = normalizeAnswer(readAnswerCard(card));
+      answers[id] = picked;
+      if (!picked) {
+        unanswered += 1;
+      } else if (picked === answer) {
+        correct += 1;
+      } else {
+        wrongItems.push({
+          id,
+          type: 'reading',
+          question: question.q || `第 ${index + 1} 题`,
+          options: question.options,
+          answer,
+          userAnswer: picked,
+          analysis: question.explain,
+          sourceTitle: title,
+          wrongCount: 1,
+          createdAt: now,
+        });
+      }
     });
+
+    const result = {
+      id: current.id,
+      type: 'reading',
+      total: items.length,
+      correct,
+      wrong: wrongItems.length,
+      unanswered,
+      duration: Math.max(0, now - current.startedAt),
+      createdAt: now,
+    };
+    const completed = { ...current, answers, result };
+    const records = Array.isArray(state.answerRecords) ? state.answerRecords : [];
+    setState({
+      reading: { ...state.reading, [materialId]: completed },
+      wrongQuestions: mergeWrongQuestions(state.wrongQuestions, wrongItems),
+      answerRecords: [...records, result],
+    });
+    showResults(completed);
   });
+
+  restartBtn.addEventListener('click', () => {
+    const current = getState().reading?.[materialId];
+    if (current?.id === attempt.id && current.result) {
+      startAttempt(materialId, current.number + 1);
+    }
+    renderQuiz(container, data, questions);
+  });
+
+  if (attempt.result) showResults(attempt);
 }

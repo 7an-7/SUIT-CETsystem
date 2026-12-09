@@ -26,6 +26,8 @@ function createInitialState() {
     // 错题数组，单项建议结构：
     // { id, type, question, options, answer, userAnswer, analysis, sourceTitle, wrongCount, createdAt }
     wrongQuestions: [],
+    // 按材料 id 保存最近一轮阅读作答和交卷结果。
+    reading: {},
     // 答题记录，单项统一结构：{ id, type, total, correct, duration, createdAt }
     // type 取值：'reading' | 'listening' | 'writing' | 'mock'（小写）
     answerRecords: [],
@@ -74,6 +76,12 @@ function persist(next) {
 
 let state = loadState();
 const listeners = new Set();
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY || event.storageArea !== window.localStorage) return;
+  state = loadState();
+  notify();
+});
 
 /**
  * 读取状态。
