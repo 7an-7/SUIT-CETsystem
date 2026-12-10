@@ -8,7 +8,7 @@
  * 3. 私有样式注入到容器内，类名统一使用 writing- 前缀。
  */
 
-import { getState, subscribe, update } from '../store.js';
+import { getState, setState, subscribe, update } from '../store.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { countEssayWords, ESSAY_DURATION_MS, finishEssay, getEssayRequirements, hasEssayOpening, startEssay } from '../utils/essay.js';
 
@@ -786,13 +786,31 @@ function buildEssayPractice(item, { answerId, setReferenceVisible, updateProgres
   }
 
   function changeEssay(transform) {
-    update('writing', (state) => {
-      const essays = state?.essays || {};
-      const current = essays[item.id] || EMPTY_ESSAY;
-      const next = transform(current);
-      if (next === current) return state;
-      return { ...state, essays: { ...essays, [item.id]: next } };
-    });
+    const { writing, answerRecords } = getState();
+    const essays = writing?.essays || {};
+    const current = essays[item.id] || EMPTY_ESSAY;
+    const next = transform(current);
+    if (next === current) return;
+    const patch = { writing: { ...writing, essays: { ...essays, [item.id]: next } } };
+    if (current.draft && !next.draft && next.latest !== current.latest) {
+      const records = Array.isArray(answerRecords) ? answerRecords : [];
+      const id = 'essay:' + item.id + ':' + next.attempt;
+      if (!records.some((record) => record.id === id)) {
+        const entryFor = (entryId, result) => ({
+          id: entryId, type: 'writing', subtype: 'essay', sourceId: item.id,
+          createdAt: result.submittedAt, duration: result.duration,
+        });
+        const previous = current.latest;
+        const recorded = previous && records.some((record) => record.subtype === 'essay' &&
+          record.sourceId === item.id && record.createdAt === previous.submittedAt);
+        patch.answerRecords = [...records];
+        if (previous && !recorded) {
+          patch.answerRecords.push(entryFor('essay:' + item.id + ':legacy:' + previous.submittedAt, previous));
+        }
+        patch.answerRecords.push(entryFor(id, next.latest));
+      }
+    }
+    setState(patch);
   }
 
   function showReference(open) {

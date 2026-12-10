@@ -1,15 +1,16 @@
 import { getState, subscribe } from '../store.js';
+import { learningDays, objectiveActivity } from '../utils/study-progress.js';
 
 export const meta = { title: '首页', path: '/home' };
 
 const quickLinks = [
-  { name: '背诵练习', desc: '词汇释义 · 学习进度', href: '#/vocab' },
+  { name: '背诵练习', desc: '分级词卡 · 到期复习', href: '#/vocab' },
   { name: '阅读练习', desc: '四级 / 六级 · 三类专项', href: '#/reading' },
-  { name: '听力练习', desc: '模拟对话 · 原文对照', href: '#/listening' },
+  { name: '听力练习', desc: '四级 / 六级 · 分段回听', href: '#/listening' },
   { name: '整套模考', desc: '四级 / 六级 · 分阶段计时', href: '#/mock' },
   { name: '写作与翻译', desc: '限时作文 · 译文对照', href: '#/writing' },
   { name: '错题回顾', desc: '按题型复习错题', href: '#/wrongbook' },
-  { name: '错题统计', desc: '按题型查看错题分布', href: '#/stats' },
+  { name: '学习统计', desc: '近 14 天记录 · 错题分布', href: '#/stats' },
 ];
 
 // 只配置已经公布的考试日期，按北京时间切换日期。
@@ -35,12 +36,6 @@ function scheduleMidnightRefresh(paint) {
   }, delay);
 }
 
-/** 把任意来源的计数值转成安全整数，异常值一律按 0 处理 */
-function toCount(value) {
-  const num = Number(value);
-  return Number.isFinite(num) && num > 0 ? Math.floor(num) : 0;
-}
-
 /** 从 store.js 汇总首页需要的真实数据，缺失一律按 0 处理 */
 function getMetrics() {
   const state = getState() || {};
@@ -50,13 +45,8 @@ function getMetrics() {
   const wrongQuestions = Array.isArray(state.wrongQuestions) ? state.wrongQuestions : [];
 
   const { answered, correct } = records.reduce((sum, item) => {
-    if (item?.type !== 'reading' && item?.type !== 'listening') return sum;
-    const total = toCount(item.total);
-    const attempted = total - Math.min(total, toCount(item.unanswered));
-    return {
-      answered: sum.answered + attempted,
-      correct: sum.correct + Math.min(toCount(item.correct), attempted),
-    };
+    const activity = objectiveActivity(item);
+    return { answered: sum.answered + activity.answered, correct: sum.correct + activity.correct };
   }, { answered: 0, correct: 0 });
   const mockCount = records.filter((item) => String(item?.type || '').toLowerCase() === 'mock').length;
 
@@ -67,7 +57,7 @@ function getMetrics() {
     answered,
     accuracy: answered > 0 ? Math.round((correct / answered) * 100) : 0,
     mockCount,
-    checkinDays: Number(checkin.days) || 0,
+    studyDays: Math.max(Number(checkin.days) || 0, learningDays(state).size),
   };
 }
 
@@ -77,9 +67,9 @@ function getDaysLeft() {
 
 function buildCountdown(daysLeft) {
   if (daysLeft > 0) {
-    return `距离 ${EXAM_MONTH}四级笔试，还有<span class="hero-days">${daysLeft}</span>天`;
+    return `距离 ${EXAM_MONTH}四六级笔试，还有<span class="hero-days">${daysLeft}</span>天`;
   }
-  return daysLeft === 0 ? '今天是四级笔试日' : '下一场四级笔试日期待公布';
+  return daysLeft === 0 ? '今天是四六级笔试日' : '下一场四六级笔试日期待公布';
 }
 
 function buildMarkup(m) {
@@ -87,7 +77,7 @@ function buildMarkup(m) {
   return `
     <section class="home">
       <article class="hero glass-card">
-        <p class="hero-eyebrow">大学英语四级（CET-4） · 笔试</p>
+        <p class="hero-eyebrow">大学英语四、六级 · 笔试</p>
         <h2 class="hero-title">${buildCountdown(daysLeft)}</h2>
         <p class="hero-sub">按考试流程模拟，交卷后回顾错题</p>
         <div class="hero-meta">
@@ -108,13 +98,13 @@ function buildMarkup(m) {
             <span class="hero-meta-label">听读正确率</span>
           </div>
           <div class="hero-meta-item">
-            <span class="hero-meta-value">${m.checkinDays}</span>
-            <span class="hero-meta-label">打卡天数</span>
+            <span class="hero-meta-value">${m.studyDays}</span>
+            <span class="hero-meta-label">学习天数</span>
           </div>
         </div>
         <div class="hero-actions">
           <a class="btn-primary" href="#/mock">进入整套模考</a>
-          <a class="btn-ghost" href="#/reading">阅读专项</a>
+          <a class="btn btn-ghost" href="#/reading">阅读专项</a>
         </div>
       </article>
 

@@ -1,6 +1,7 @@
 export const meta = { title: '统计', path: '/stats' };
 
-import { getState } from '../store.js';
+import { getState, subscribe } from '../store.js';
+import { recentLearningDays } from '../utils/study-progress.js';
 
 /* ============================ 常量 ============================ */
 
@@ -23,6 +24,22 @@ const TYPE_COLORS = {
 
 const STYLE_TEXT = `
   .stats-view { max-width: 820px; }
+  .stats-activity { margin: 16px 0; padding: 16px; border-radius: var(--radius-lg); }
+  .stats-activity h3 { margin: 0 0 8px; }
+  .stats-activity-summary { color: var(--color-muted); font-size: 13px; line-height: 1.6; }
+  .stats-activity-bars { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; }
+  .stats-day { display: grid; gap: 3px; text-align: center; font-size: 10px; color: var(--color-muted); }
+  .stats-day-bars { height: 82px; display: flex; align-items: end; justify-content: center; gap: 2px; border-bottom: 1px solid var(--color-line); }
+  .stats-day-bar { width: 38%; max-width: 12px; border-radius: 3px 3px 0 0; }
+  .stats-vocab-bar { background: var(--color-primary); }
+  .stats-practice-bar { background: var(--color-success); }
+  .stats-activity-key { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+  .stats-activity-key span { display: inline-flex; align-items: center; gap: 5px; }
+  .stats-activity-key i { width: 8px; height: 8px; border-radius: 2px; }
+  .stats-activity details { margin-top: 12px; font-size: 13px; }
+  .stats-table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: right; }
+  .stats-table th, .stats-table td { padding: 6px 3px; border-bottom: 1px solid var(--color-line); }
+  .stats-table th:first-child { text-align: left; }
   .stats-header h2 { margin: 0 0 4px; font-size: 22px; }
   .stats-header__sub { margin: 0; font-size: 13px; color: var(--color-muted); }
   .stats-cards {
@@ -93,6 +110,7 @@ const STYLE_TEXT = `
 
 let canvasRef = null;
 let resizeHandler = null;
+let unsubscribe = null;
 let cacheSegments = [];
 
 /* ============================ 工具函数 ============================ */
@@ -146,16 +164,17 @@ function drawPieChart(canvas, segments) {
   const radius = size / 2 - 8;
   const inner = radius * 0.58;
   const total = segments.reduce((sum, seg) => sum + seg.value, 0);
+  const theme = getComputedStyle(canvas);
 
   if (total <= 0) {
     // 空数据：画一圈灰色底盘 + 提示文案
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.arc(cx, cy, inner, 0, Math.PI * 2, true);
-    ctx.fillStyle = '#eef1f6';
+    ctx.fillStyle = theme.getPropertyValue('--color-line').trim();
     ctx.fill();
 
-    ctx.fillStyle = '#98a2b3';
+    ctx.fillStyle = theme.getPropertyValue('--color-muted').trim();
     ctx.font = '12px system-ui, -apple-system, "Microsoft YaHei", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -187,15 +206,17 @@ function drawPieChart(canvas, segments) {
   // 挖空中心，形成环形图
   ctx.beginPath();
   ctx.arc(cx, cy, inner, 0, Math.PI * 2);
-  ctx.fillStyle = '#fff';
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
   ctx.fill();
+  ctx.restore();
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#1f2937';
+  ctx.fillStyle = theme.getPropertyValue('--color-text').trim();
   ctx.font = '600 24px system-ui, -apple-system, "Microsoft YaHei", sans-serif';
   ctx.fillText(String(total), cx, cy - 9);
-  ctx.fillStyle = '#98a2b3';
+  ctx.fillStyle = theme.getPropertyValue('--color-muted').trim();
   ctx.font = '12px system-ui, -apple-system, "Microsoft YaHei", sans-serif';
   ctx.fillText('错题总数', cx, cy + 15);
 }
@@ -249,7 +270,35 @@ function computeSegments() {
   return cacheSegments;
 }
 
+function renderActivity(container) {
+  const days = recentLearningDays(getState());
+  const max = Math.max(1, ...days.flatMap(({ words, practices }) => [words, practices]));
+  const total = days.reduce((sum, day) => ({
+    words: sum.words + day.words, practices: sum.practices + day.practices,
+    answered: sum.answered + day.answered, correct: sum.correct + day.correct,
+  }), { words: 0, practices: 0, answered: 0, correct: 0 });
+  const accuracy = total.answered ? Math.round(total.correct * 100 / total.answered) + '%' : '—';
+  container.querySelector('[data-role="activity-summary"]').textContent =
+    `词汇 ${total.words} 次 · 交卷 ${total.practices} 次 · 听读已答 ${total.answered} 题 · 正确率 ${accuracy}`;
+  container.querySelector('[data-role="activity-bars"]').innerHTML = days.map(({ date, words, practices }) => `
+    <div class="stats-day" title="${date} · 词汇 ${words} · 交卷 ${practices}">
+      <div class="stats-day-bars">
+        <span class="stats-day-bar stats-vocab-bar" style="height:${words * 100 / max}%"></span>
+        <span class="stats-day-bar stats-practice-bar" style="height:${practices * 100 / max}%"></span>
+      </div>
+      <span>${date.slice(8)}</span>
+    </div>`).join('');
+  container.querySelector('[data-role="activity-days"]').innerHTML = days.map((day) => `
+    <tr>
+      <th scope="row">${day.date.slice(5)}</th><td>${day.words}</td>
+      <td>${day.practices}</td><td>${day.answered}</td>
+      <td>${day.answered ? Math.round(day.correct * 100 / day.answered) + '%' : '—'}</td>
+    </tr>`).join('');
+}
+
 function paint(container) {
+  computeSegments();
+  renderActivity(container);
   const total = cacheSegments.reduce((sum, seg) => sum + seg.value, 0);
   renderCards(container, total, countByType(getAllQuestions()));
   renderLegend(container, total, cacheSegments);
@@ -267,14 +316,26 @@ function paint(container) {
 /* ============================ 模块入口 ============================ */
 
 export function render(container) {
-  computeSegments();
-
   container.innerHTML = `
     <section class="view stats-view">
       <header class="stats-header">
-        <h2>错题统计</h2>
-        <p class="stats-header__sub">按题型统计错题分布，帮助定位薄弱环节</p>
+        <h2>学习统计</h2>
+        <p class="stats-header__sub">查看练习记录和错题分布</p>
       </header>
+      <section class="stats-activity glass-card">
+        <h3>近 14 天学习记录</h3>
+        <p class="stats-activity-summary" data-role="activity-summary"></p>
+        <div class="stats-activity-bars" data-role="activity-bars" aria-hidden="true"></div>
+        <p class="stats-activity-key"><span><i class="stats-vocab-bar"></i>词汇学习与复习</span><span><i class="stats-practice-bar"></i>练习交卷</span></p>
+        <details>
+          <summary>查看每日明细</summary>
+          <table class="stats-table">
+            <thead><tr><th scope="col">日期</th><th scope="col">词汇</th><th scope="col">交卷</th><th scope="col">已答</th><th scope="col">正确率</th></tr></thead>
+            <tbody data-role="activity-days"></tbody>
+          </table>
+        </details>
+      </section>
+      <h3>错题分布</h3>
       <div class="stats-cards" data-role="cards"></div>
       <div class="stats-chart-panel">
         <canvas class="stats-canvas" data-role="chart" aria-label="错题题型分布饼图" role="img"></canvas>
@@ -300,13 +361,18 @@ export function render(container) {
     drawPieChart(canvasRef, cacheSegments);
   };
   window.addEventListener('resize', resizeHandler);
+  window.addEventListener('themechange', resizeHandler);
+  unsubscribe = subscribe(() => paint(container));
 }
 
 export function destroy() {
   if (resizeHandler) {
     window.removeEventListener('resize', resizeHandler);
+    window.removeEventListener('themechange', resizeHandler);
     resizeHandler = null;
   }
   canvasRef = null;
   cacheSegments = [];
+  unsubscribe?.();
+  unsubscribe = null;
 }

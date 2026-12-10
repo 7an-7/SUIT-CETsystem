@@ -2,6 +2,10 @@ export const DAY_MS = 86_400_000;
 const CHINA_OFFSET_MS = 8 * 3_600_000;
 const REVIEW_DAYS = [1, 3, 7, 14, 30];
 
+function count(value) {
+  return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+}
+
 export function studyDay(timestamp = Date.now()) {
   return new Date(timestamp + CHINA_OFFSET_MS).toISOString().slice(0, 10);
 }
@@ -38,6 +42,12 @@ export function recordWord(vocab, id, action, now = Date.now()) {
   };
 }
 
+export function objectiveActivity(record) {
+  if (!['reading', 'listening', 'mock'].includes(record?.type)) return { answered: 0, correct: 0 };
+  const answered = Math.max(0, count(record.total) - count(record.unanswered));
+  return { answered, correct: Math.min(answered, count(record.correct)) };
+}
+
 export function learningDays(state) {
   const days = new Map();
   const getDay = (date) => {
@@ -46,21 +56,22 @@ export function learningDays(state) {
   };
 
   for (const [date, items] of Object.entries(state.vocab?.days || {})) {
-    getDay(date).words = (items?.learned || 0) + (items?.reviewed || 0);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) getDay(date).words = count(items?.learned) + count(items?.reviewed);
   }
-  for (const record of Array.isArray(state.answerRecords) ? state.answerRecords : []) {
+  const records = Array.isArray(state.answerRecords) ? state.answerRecords : [];
+  const savedEssays = new Set();
+  for (const record of records) {
     if (!Number.isFinite(record?.createdAt) || record.createdAt <= 0) continue;
     const entry = getDay(studyDay(record.createdAt));
     entry.practices += 1;
-    if (['reading', 'listening', 'mock'].includes(record.type)) {
-      const attempted = Math.max(0, (record.total || 0) - (record.unanswered || 0));
-      entry.answered += attempted;
-      entry.correct += Math.min(attempted, Math.max(0, record.correct || 0));
-    }
+    const { answered, correct } = objectiveActivity(record);
+    entry.answered += answered;
+    entry.correct += correct;
+    if (record.subtype === 'essay') savedEssays.add(record.sourceId + ':' + record.createdAt);
   }
-  for (const entry of Object.values(state.writing?.essays || {})) {
+  for (const [id, entry] of Object.entries(state.writing?.essays || {})) {
     const at = entry?.latest?.submittedAt;
-    if (Number.isFinite(at) && at > 0) getDay(studyDay(at)).practices += 1;
+    if (Number.isFinite(at) && at > 0 && !savedEssays.has(id + ':' + at)) getDay(studyDay(at)).practices += 1;
   }
   return days;
 }
