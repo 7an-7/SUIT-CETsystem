@@ -12,6 +12,7 @@ const STYLES = `
   .vocab-search { flex: 1 1 150px; }
   .vocab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .vocab-actions [hidden] { display: none; }
+  .vocab-toolbar .vocab-btn[aria-pressed="true"] { background: var(--accent-gradient); color: var(--color-on-accent); }
   .vocab-example, .vocab-feedback { margin: 0; line-height: 1.7; color: var(--color-muted); }
   .vocab-quiz { display: grid; gap: 12px; }
   .vocab-page {
@@ -378,6 +379,7 @@ export async function render(container) {
         feedback.textContent = '请先选择释义。';
         return;
       }
+      submit.disabled = true;
       const hit = saveAnswer(selected, word, options, answer);
       correct += Number(hit);
       choices.disabled = true;
