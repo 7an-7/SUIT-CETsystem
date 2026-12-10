@@ -84,7 +84,13 @@ const listeners = new Set();
 
 window.addEventListener('storage', (event) => {
   if (event.key !== STORAGE_KEY || event.storageArea !== window.localStorage) return;
-  state = loadState();
+  const next = loadState();
+  const replaced = state.localDataRevision !== next.localDataRevision;
+  state = next;
+  if (replaced) {
+    window.location.reload();
+    return;
+  }
   notify();
 });
 
@@ -94,6 +100,19 @@ window.addEventListener('storage', (event) => {
  */
 export function getState() {
   return { ...state };
+}
+
+/** 更换或清理整份学习记录，写入成功后刷新其他打开的同站页面。 */
+export function replaceProgress(snapshot = {}) {
+  const next = {
+    ...createInitialState(),
+    ...snapshot,
+    localDataRevision: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2),
+  };
+  if (!persist(next)) return false;
+  state = next;
+  notify();
+  return true;
 }
 
 /** 从旧版本状态中移除已经写入个人错题本的内置示例。 */

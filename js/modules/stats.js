@@ -1,7 +1,8 @@
 export const meta = { title: '统计', path: '/stats' };
 
-import { getState, subscribe } from '../store.js';
-import { recentLearningDays } from '../utils/study-progress.js';
+import { getState, replaceProgress, subscribe } from '../store.js';
+import { recentLearningDays, studyDay } from '../utils/study-progress.js';
+import { decodeProgress, encodeProgress, MAX_BACKUP_BYTES } from '../utils/progress-backup.js';
 
 /* ============================ 常量 ============================ */
 
@@ -37,6 +38,8 @@ const STYLE_TEXT = `
   .stats-activity-key span { display: inline-flex; align-items: center; gap: 5px; }
   .stats-activity-key i { width: 8px; height: 8px; border-radius: 2px; }
   .stats-activity details { margin-top: 12px; font-size: 13px; }
+  .stats-data-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stats-data-tools [hidden] { display: none; }
   .stats-table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: right; }
   .stats-table th, .stats-table td { padding: 6px 3px; border-bottom: 1px solid var(--color-line); }
   .stats-table th:first-child { text-align: left; }
@@ -313,6 +316,74 @@ function paint(container) {
     : `数据来自错题本（共 ${total} 道），共 ${TYPE_ORDER.length} 个题型。`;
 }
 
+function bindDataTools(container) {
+  const status = container.querySelector('[data-role="data-status"]');
+  const picker = container.querySelector('[data-role="backup-file"]');
+  const choose = container.querySelector('[data-action="choose-backup"]');
+  const restore = container.querySelector('[data-action="restore-backup"]');
+  let selected = null;
+
+  container.querySelector('[data-action="export-backup"]').addEventListener('click', () => {
+    const backup = new Blob([encodeProgress(getState())], { type: 'application/json' });
+    if (backup.size > MAX_BACKUP_BYTES) {
+      status.textContent = '记录超过 5 MB，请先联系维护人员。';
+      return;
+    }
+    const url = URL.createObjectURL(backup);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `CET-学习记录-${studyDay()}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = '已开始下载学习记录备份。';
+  });
+
+  choose.addEventListener('click', () => picker.click());
+  picker.addEventListener('change', async () => {
+    const file = picker.files[0];
+    picker.value = '';
+    selected = null;
+    restore.hidden = true;
+    if (!file) return;
+    if (file.size > MAX_BACKUP_BYTES) {
+      status.textContent = '备份文件须小于或等于 5 MB。';
+      return;
+    }
+    choose.disabled = true;
+    try {
+      selected = decodeProgress(await file.text());
+      status.textContent = `备份中有 ${selected.answerRecords.length} 条答题记录、${selected.wrongQuestions.length} 道错题。恢复会替换本浏览器在此站点的学习记录。`;
+      restore.hidden = false;
+    } catch {
+      status.textContent = '无法识别该备份，请选择本系统导出的 JSON 文件。';
+    } finally {
+      choose.disabled = false;
+    }
+  });
+
+  restore.addEventListener('click', () => {
+    if (!selected || !window.confirm('使用这份备份替换本浏览器在此站点的学习记录？')) return;
+    if (!replaceProgress(selected)) {
+      status.textContent = '本机存储写入失败，原记录已保留。';
+      return;
+    }
+    selected = null;
+    restore.hidden = true;
+    status.textContent = '学习记录已恢复。';
+  });
+
+  container.querySelector('[data-action="clear-progress"]').addEventListener('click', () => {
+    if (!window.confirm('清除本浏览器在此站点保存的草稿、错题和学习记录？如需保留，请先导出。')) return;
+    if (!replaceProgress()) {
+      status.textContent = '本机存储写入失败，原记录已保留。';
+      return;
+    }
+    selected = null;
+    restore.hidden = true;
+    status.textContent = '本浏览器在此站点的学习记录已清除。';
+  });
+}
+
 /* ============================ 模块入口 ============================ */
 
 export function render(container) {
@@ -345,6 +416,18 @@ export function render(container) {
       <div class="stats-actions">
         <a class="stats-btn" href="#/wrongbook">返回错题本</a>
       </div>
+      <section class="stats-activity glass-card">
+        <h3>学习记录备份</h3>
+        <p class="stats-activity-summary">记录保存在此浏览器。换设备或切换到校园网址时，可以导出并恢复。使用机房电脑后，可在这里清除记录。</p>
+        <div class="stats-data-tools">
+          <button type="button" class="btn btn-ghost" data-action="export-backup">导出学习记录</button>
+          <button type="button" class="btn btn-ghost" data-action="choose-backup">选择备份文件</button>
+          <button type="button" class="btn btn-primary" data-action="restore-backup" hidden>恢复这份备份</button>
+          <button type="button" class="btn btn-ghost" data-action="clear-progress">清除本机记录</button>
+          <input type="file" data-role="backup-file" accept=".json,application/json" hidden>
+        </div>
+        <p class="stats-activity-summary" data-role="data-status" role="status"></p>
+      </section>
     </section>
   `;
 
@@ -354,6 +437,7 @@ export function render(container) {
   container.prepend(style);
 
   paint(container);
+  bindDataTools(container);
 
   // 屏幕缩放 / 跨屏拖动时按新的 dpr 重绘，保证饼图清晰
   resizeHandler = () => {
