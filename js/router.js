@@ -1,3 +1,5 @@
+import { siteConfig } from '../data/site-config.js';
+
 // 集中登记所有路由，新增页面在此处添加
 const routes = {
   '/home': () => import('./modules/home.js'),
@@ -11,7 +13,8 @@ const routes = {
 };
 
 const DEFAULT_ROUTE = '/home';
-const APP_NAME = 'CET 备考系统';
+const schoolName = typeof siteConfig.schoolName === 'string' ? siteConfig.schoolName.trim() : '';
+const APP_NAME = [schoolName, 'CET 备考系统'].filter(Boolean).join(' · ');
 
 function parseHash() {
   const raw = window.location.hash.replace(/^#/, '').split('?')[0];

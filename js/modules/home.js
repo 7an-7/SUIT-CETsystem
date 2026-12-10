@@ -1,4 +1,5 @@
 import { getState, subscribe } from '../store.js';
+import { siteConfig } from '../../data/site-config.js';
 import { learningDays, objectiveActivity } from '../utils/study-progress.js';
 
 export const meta = { title: '首页', path: '/home' };
@@ -14,10 +15,12 @@ const quickLinks = [
 ];
 
 // 只配置已经公布的考试日期，按北京时间切换日期。
-const EXAM_DAY = Date.UTC(2026, 11, 12);
+const parsedDay = Date.parse(siteConfig.examDate + 'T00:00:00Z');
+const EXAM_DAY = Number.isFinite(parsedDay) && new Date(parsedDay).toISOString().slice(0, 10) === siteConfig.examDate
+  ? parsedDay : null;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CHINA_OFFSET_MS = 8 * 60 * 60 * 1000;
-const EXAM_MONTH = new Intl.DateTimeFormat('zh-CN', {
+const EXAM_MONTH = EXAM_DAY === null ? '' : new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric',
   month: 'long',
   timeZone: 'UTC',
@@ -62,6 +65,7 @@ function getMetrics() {
 }
 
 function getDaysLeft() {
+  if (EXAM_DAY === null) return null;
   return EXAM_DAY / DAY_MS - Math.floor((Date.now() + CHINA_OFFSET_MS) / DAY_MS);
 }
 
@@ -154,8 +158,12 @@ function buildMarkup(m) {
 }
 
 export function render(container) {
+  const schoolName = typeof siteConfig.schoolName === 'string' ? siteConfig.schoolName.trim() : '';
   const paint = () => {
     container.innerHTML = buildMarkup(getMetrics());
+    if (schoolName) {
+      container.querySelector('.hero-eyebrow').textContent = schoolName + ' · 大学英语四、六级笔试备考';
+    }
   };
 
   paint();

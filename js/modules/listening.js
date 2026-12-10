@@ -4,6 +4,7 @@ import { getState, setState, update } from '../store.js';
 import { LEVEL_NAMES, loadListeningExercises } from '../utils/practice-data.js';
 import { gradeObjective, objectiveMistakes } from '../utils/objective.js';
 import { CountdownTimer } from '../utils/timer.js';
+import { createLocalEnglishUtterance } from '../utils/local-speech.js';
 
 export const meta = { title: '听力', path: '/listening' };
 
@@ -371,9 +372,11 @@ function buildPlayer(page, exercise) {
         button.textContent = '播放示例朗读';
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(exercise.lines.join(' '));
-      utterance.lang = 'en-US';
-      utterance.rate = 0.9;
+      const utterance = createLocalEnglishUtterance(exercise.lines.join(' '), 0.9);
+      if (!utterance) {
+        button.textContent = '本机无英语语音，可查看原文';
+        return;
+      }
       utterance.onend = utterance.onerror = () => {
         if (utteranceRef !== utterance) return;
         utteranceRef = null;

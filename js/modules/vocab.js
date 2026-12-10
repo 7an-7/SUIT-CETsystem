@@ -3,6 +3,7 @@ import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { fetchPracticeData } from '../utils/practice-data.js';
 import { dueForReview, recordWord } from '../utils/study-progress.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
+import { createLocalEnglishUtterance } from '../utils/local-speech.js';
 
 const BATCH_SIZE = 60;
 
@@ -204,8 +205,12 @@ function shuffled(items) {
 function pronunciation(word) {
   const control = button('读音', () => {
     destroy();
-    const voice = new SpeechSynthesisUtterance(word);
-    voice.lang = 'en-US';
+    const voice = createLocalEnglishUtterance(word);
+    if (!voice) {
+      control.textContent = '本机无英语语音';
+      return;
+    }
+    control.textContent = '读音';
     voice.onend = voice.onerror = () => {
       if (currentUtterance === voice) currentUtterance = null;
     };
