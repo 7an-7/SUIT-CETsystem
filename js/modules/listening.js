@@ -5,6 +5,7 @@ import { LEVEL_NAMES, loadListeningExercises, selectedExercise } from '../utils/
 import { gradeObjective, objectiveMistakes } from '../utils/objective.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { tokenizeText, computeDiff } from '../utils/word-diff.js';
+import { practiceNav, PRACTICE_NAV_STYLE } from '../utils/practice-nav.js';
 import { createLocalEnglishUtterance } from '../utils/local-speech.js';
 
 export const meta = { title: '听力', path: '/listening' };
@@ -17,6 +18,8 @@ let utteranceRef = null;
 let currentAudio = null;
 
 const STYLES = `
+${PRACTICE_NAV_STYLE}
+.listen-question { scroll-margin-top:145px; }
 .listen-picker { display: grid; gap: 6px; color: var(--color-muted); font-size: 13px; }
 .listen-picker select { min-width: 0; }
 .listen-track { width: 100%; }
@@ -605,11 +608,13 @@ function renderListening(container, exercises, exercise) {
       <header class="listen-head"><h2 class="listen-title"></h2><p class="listen-meta"></p></header>
       <div class="listen-player glass-card"></div>
       <details class="listen-script"><summary class="listen-script-summary">查看听力原文</summary><div class="listen-script-body"></div></details>
+      <nav class="practice-nav glass-soft" aria-label="听力题号"></nav>
       <div class="listen-questions"></div>
       <div class="listen-actions">
         <button type="button" class="btn btn-primary listen-submit">提交答案</button>
         <p class="listen-score" role="status"></p>
         <button type="button" class="btn btn-ghost listen-restart" hidden>再练一次</button>
+        <a href="#/home" class="btn btn-ghost">回到今日计划</a>
       </div>
     </section>
   `);
@@ -661,12 +666,14 @@ function renderListening(container, exercises, exercise) {
     explain.hidden = true;
     root.append(qTitle, card, explain);
     list.append(root);
-    return { question, card, explain };
+    return { question, root, card, explain };
   });
 
   const submit = page.querySelector('.listen-submit');
   const restart = page.querySelector('.listen-restart');
+  const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, page.querySelector('.listen-score'));
   function showResult(record) {
+    nav.grade(record.answers);
     for (const { question, card, explain } of items) {
       card.disabled = true;
       const picked = record.answers[question.id];
@@ -693,6 +700,7 @@ function renderListening(container, exercises, exercise) {
       renderListening(container, exercises, exercise);
       return;
     }
+    if (!nav.ready()) return;
     const answers = Object.fromEntries(items.map(({ question, card }) => [question.id, readAnswerCard(card)]));
     const createdAt = Date.now();
     const result = { ...gradeObjective(questions, answers), id: current.id, type: 'listening',
@@ -706,12 +714,14 @@ function renderListening(container, exercises, exercise) {
     });
     picker.selectedOptions[0].textContent = optionLabel(exercise, completed);
     showResult(completed);
+    page.querySelector('.practice-nav').scrollIntoView({ block: 'center' });
   });
 
   restart.addEventListener('click', () => {
     const current = getState().listening?.[id];
     if (current?.id === attempt.id && current.result) startAttempt(id, current.number + 1);
     renderListening(container, exercises, exercise);
+    window.scrollTo({ top: 0 });
   });
   if (attempt.result) showResult(attempt);
 }

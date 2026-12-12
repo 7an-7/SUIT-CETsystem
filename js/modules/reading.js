@@ -1,5 +1,6 @@
 import { ALPHABETICAL_ANSWER_LABELS, createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { CountdownTimer } from '../utils/timer.js';
+import { practiceNav, PRACTICE_NAV_STYLE } from '../utils/practice-nav.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { LEVEL_NAMES, READING_FORMATS as FORMATS, loadReadingExercises, selectedExercise } from '../utils/practice-data.js';
 import { getState, setState, update } from '../store.js';
@@ -10,6 +11,26 @@ export const meta = { title: '阅读', path: '/reading' };
 let renderToken = 0;
 
 const STYLES = `
+${PRACTICE_NAV_STYLE}
+.read-grid { display:grid; grid-template-columns:1.05fr 1fr; align-items:start; gap:16px; }
+.read-grid > * { min-width:0; }
+.read-text { position:sticky; top:100px; max-height:calc(100dvh - 125px); overflow-y:auto; scrollbar-width:thin; }
+.read-grid .read-question { scroll-margin-top:110px; }
+.read-grid .answer-card { display:grid; grid-template-columns:minmax(0,1fr); }
+.read-grid .answer-card select { max-width:100%; }
+.read-actions [hidden] { display:none; }
+.read-text .read-word-list { font-size:14px; }
+.read-word-list .read-used { text-decoration:line-through; color:var(--color-muted); }
+.read-question .read-return, .read-text .read-resume { display:none; }
+.read-passage:focus, .read-question:focus { outline-offset:3px; }
+@media(max-width:820px) {
+  .read-grid { grid-template-columns:minmax(0,1fr); }
+  .read-text { position:static; max-height:none; overflow:visible; scroll-margin-top:148px; }
+  .read-grid .read-question { scroll-margin-top:148px; }
+  .read-text .read-resume { display:inline-flex; position:sticky; top:145px; z-index:2; margin:8px 12px 0; }
+  .read-text .read-passage { padding-top:12px; }
+  .read-question .read-return { display:inline-block; align-self:flex-end; cursor:pointer; color:var(--color-primary-deep); font-size:13px; }
+}
 .read-page {
   display: flex;
   flex-direction: column;
@@ -261,7 +282,7 @@ function showError(container, message) {
       <h2 class="read-title">阅读</h2>
       <p class="read-error"></p>
       <div class="read-actions">
-        <button type="button" class="read-submit">重新加载</button>
+        <button type="button" class="btn btn-primary read-submit">重新加载</button>
       </div>
     </section>
   `);
@@ -358,6 +379,9 @@ function renderQuiz(container, exercises, data) {
         <p class="read-meta">${data.level} · ${formatName} · ${questions.length} 题 · 模拟材料</p>
       </header>
       ${instruction ? `<p class="read-hint">${instruction}</p>` : ''}
+      <nav class="practice-nav glass-soft" aria-label="阅读题号"></nav>
+      <div class="read-grid">
+      <div class="read-text glass-card">
       <article class="read-passage" lang="en"></article>
       ${format === 'bank' ? `
         <section class="read-passage">
@@ -365,11 +389,14 @@ function renderQuiz(container, exercises, data) {
           <ul class="read-word-list" lang="en"></ul>
         </section>
       ` : ''}
+      </div>
       <div class="read-questions"></div>
+      </div>
       <div class="read-actions">
-        <button type="button" class="read-submit">提交答案</button>
+        <button type="button" class="btn btn-primary read-submit">提交答案</button>
         <p class="read-score" role="status"></p>
-        <button type="button" class="btn-ghost read-restart" hidden>再练一次</button>
+        <button type="button" class="btn btn-ghost read-restart" hidden>再练一次</button>
+        <a href="#/home" class="btn btn-ghost">回到今日计划</a>
       </div>
     </section>
   `);
@@ -404,7 +431,7 @@ function renderQuiz(container, exercises, data) {
   const items = questions.map((question, index) => {
     const id = question.id || `${materialId}-q${index + 1}`;
     const root = document.createElement('div');
-    root.className = 'read-question';
+    root.className = 'read-question glass-card';
     root.dataset.qid = id;
 
     const qTitle = document.createElement('p');
@@ -427,7 +454,23 @@ function renderQuiz(container, exercises, data) {
     explain.className = 'read-explain';
     explain.hidden = true;
 
-    root.append(qTitle, slot, explain);
+    const back = document.createElement('button');
+    back.className = 'btn btn-ghost read-return';
+    back.textContent = '对照原文 ↑';
+    back.onclick = () => {
+      const text = page.querySelector('.read-text');
+      const resume = document.createElement('button');
+      resume.className = 'btn btn-primary read-resume';
+      resume.textContent = '返回第 ' + (index + 1) + ' 题 ↓';
+      resume.onclick = () => {
+        resume.remove();
+        root.scrollIntoView({ block: 'start' });
+      };
+      text.querySelector('.read-resume')?.remove();
+      text.prepend(resume);
+      text.scrollIntoView({ block: 'start' });
+    };
+    root.append(qTitle, slot, explain, back);
     listEl.append(root);
 
     // 选项多的题型用下拉答题卡，仔细阅读保留四选一。
@@ -462,10 +505,13 @@ function renderQuiz(container, exercises, data) {
   const submitBtn = page.querySelector('.read-submit');
   const scoreEl = page.querySelector('.read-score');
   const restartBtn = page.querySelector('.read-restart');
+  const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, scoreEl);
 
   const bankSelects = wordList ? [...listEl.querySelectorAll('select')] : [];
   function updateUsedWords() {
     const used = new Set(bankSelects.map((select) => select.value));
+    wordList?.querySelectorAll('li').forEach((item, i) =>
+      item.classList.toggle('read-used', used.has(ALPHABETICAL_ANSWER_LABELS[i])));
     for (const select of bankSelects) {
       for (const option of select.options) {
         option.disabled = Boolean(option.value && option.value !== select.value && used.has(option.value));
@@ -475,6 +521,7 @@ function renderQuiz(container, exercises, data) {
   updateUsedWords();
 
   function showResults({ answers, result }) {
+    nav.grade(answers);
     items.forEach(({ id, root, card, question, explain }) => {
       const answer = normalizeAnswer(question.answer);
       const picked = normalizeAnswer(answers[id]);
@@ -514,6 +561,7 @@ function renderQuiz(container, exercises, data) {
       return;
     }
 
+    if (!nav.ready()) return;
     const now = Date.now();
     let correct = 0;
     let unanswered = 0;
@@ -567,6 +615,7 @@ function renderQuiz(container, exercises, data) {
     });
     picker.selectedOptions[0].textContent = exerciseOptionLabel(data, completed);
     showResults(completed);
+    page.querySelector('.practice-nav').scrollIntoView({ block: 'center' });
   });
 
   restartBtn.addEventListener('click', () => {
@@ -575,6 +624,7 @@ function renderQuiz(container, exercises, data) {
       startAttempt(materialId, current.number + 1);
     }
     renderQuiz(container, exercises, data);
+    window.scrollTo({ top: 0 });
   });
 
   if (attempt.result) showResults(attempt);
