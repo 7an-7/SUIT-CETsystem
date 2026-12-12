@@ -132,5 +132,119 @@
       { "zh": "随着中外交流的增多，中国茶越来越受到外国朋友的喜爱。", "en": "With the increase in exchanges between China and other countries, Chinese tea is becoming more and more popular among foreign friends." },
       { "zh": "茶文化体现了中国人崇尚自然、追求和谐的生活态度。", "en": "Tea culture reflects the Chinese people's attitude toward life, which values nature and harmony." }
     ]
+  },
+  {
+    "id": "cet4-mock-2-writing",
+    "type": "写作",
+    "level": "CET-4",
+    "set_number": "四级原创模拟 · 第 2 组",
+    "title": "Directions: For this part, you are allowed 30 minutes to complete the following task. Suppose your university is collecting suggestions for making better use of empty classrooms in the evening. Write a proposal explaining one change and how students would benefit from it. You should write at least 120 words but no more than 180 words.",
+    "answer": "I suggest opening one empty classroom each evening for students who want to practise speaking English. The library offers plenty of quiet seats, but finding a place where a small group can talk without disturbing others is surprisingly difficult.\n\nThe arrangement could be simple. Students would book a thirty-minute slot through the university website and choose a topic before they arrived. A volunteer could put a few sample questions on the board at the start of the evening. Each group would leave the room ready for the next one.\n\nThis small change would give students a regular chance to speak outside class. It would be especially helpful for those who feel nervous about joining a large English club. After a month, the university could ask participants for feedback and decide whether a second room was needed."
+  },
+  {
+    "id": "cet4-mock-2-translation",
+    "type": "翻译",
+    "level": "CET-4",
+    "set_number": "四级原创模拟 · 第 2 组",
+    "title": "在中国的许多城市，越来越多的旧厂房被改造成公共文化空间。改造过程中，人们尽量保留原有建筑的外观，同时改善内部设施。过去摆放机器的车间，如今成了明亮的展厅和阅览室。周末，附近的居民可以来这里参观展览，孩子们也可以参加各种手工活动。这些老建筑记录着城市的发展历程，也为今天的社区生活增添了新的活力。",
+    "answer": "In many Chinese cities, more and more former factories are being turned into public cultural spaces. During renovation, efforts are made to preserve the original appearance of the buildings while improving their facilities. Workshops that once housed machines now serve as bright exhibition halls and reading rooms. At weekends, local residents can visit exhibitions here, and children can take part in a variety of craft activities. These old buildings tell the story of the city’s development and bring new energy to community life.",
+    "segments": [
+      {
+        "zh": "在中国的许多城市，越来越多的旧厂房被改造成公共文化空间。",
+        "en": "In many Chinese cities, more and more former factories are being turned into public cultural spaces."
+      },
+      {
+        "zh": "改造过程中，人们尽量保留原有建筑的外观，同时改善内部设施。",
+        "en": "During renovation, efforts are made to preserve the original appearance of the buildings while improving their facilities."
+      },
+      {
+        "zh": "过去摆放机器的车间，如今成了明亮的展厅和阅览室。",
+        "en": "Workshops that once housed machines now serve as bright exhibition halls and reading rooms."
+      },
+      {
+        "zh": "周末，附近的居民可以来这里参观展览，孩子们也可以参加各种手工活动。",
+        "en": "At weekends, local residents can visit exhibitions here, and children can take part in a variety of craft activities."
+      },
+      {
+        "zh": "这些老建筑记录着城市的发展历程，也为今天的社区生活增添了新的活力。",
+        "en": "These old buildings tell the story of the city’s development and bring new energy to community life."
+      }
+    ]
+  },
+  {
+    "id": "cet4-mock-3-writing",
+    "type": "写作",
+    "level": "CET-4",
+    "set_number": "四级原创模拟 · 第 3 组",
+    "title": "Directions: For this part, you are allowed 30 minutes to complete the following task. Write a short essay on how college students can make good use of feedback. Give a specific example to support your view. You should write at least 120 words but no more than 180 words.",
+    "answer": "A page covered with corrections can be discouraging. Yet a single comment can improve several pieces of work if we learn how to use it.\n\nLast term my writing teacher noted that the examples in my essay were too general. At first I simply added a longer list of examples. The result was even harder to follow. I then asked her to show me a paragraph that worked well. I noticed that the writer had described one event in detail and explained its connection to the main idea. I tried the same approach in my next assignment, and my classmates found the argument much clearer.\n\nSince then I have kept a short list of comments beside my desk. Before submitting a new piece of work, I check whether I have applied one of them. This habit turns feedback into a practical guide for my next attempt."
+  },
+  {
+    "id": "cet4-mock-3-translation",
+    "type": "翻译",
+    "level": "CET-4",
+    "set_number": "四级原创模拟 · 第 3 组",
+    "title": "在一些中国乡村，村民们把闲置的房屋改成了小型图书馆。这些图书馆的书籍大多来自社会各界的捐赠，内容涵盖农业技术、文学和儿童教育等。为了方便白天忙于农活的村民，许多图书馆晚上也开放。放学后，孩子们常常聚在这里，一起阅读，交流从书中学到的知识。小小的图书馆逐渐成为村民学习和交流的重要场所。",
+    "answer": "In some Chinese villages, residents have turned unused houses into small libraries. Most of the books have been donated by people from all walks of life and cover subjects such as farming techniques, literature and children’s education. Many of these libraries stay open in the evening for villagers who are busy working in the fields during the day. After school, children often gather here to read together and share what they have learned from books. These small libraries have gradually become important places for villagers to learn and exchange ideas.",
+    "segments": [
+      {
+        "zh": "在一些中国乡村，村民们把闲置的房屋改成了小型图书馆。",
+        "en": "In some Chinese villages, residents have turned unused houses into small libraries."
+      },
+      {
+        "zh": "这些图书馆的书籍大多来自社会各界的捐赠，内容涵盖农业技术、文学和儿童教育等。",
+        "en": "Most of the books have been donated by people from all walks of life and cover subjects such as farming techniques, literature and children’s education."
+      },
+      {
+        "zh": "为了方便白天忙于农活的村民，许多图书馆晚上也开放。",
+        "en": "Many of these libraries stay open in the evening for villagers who are busy working in the fields during the day."
+      },
+      {
+        "zh": "放学后，孩子们常常聚在这里，一起阅读，交流从书中学到的知识。",
+        "en": "After school, children often gather here to read together and share what they have learned from books."
+      },
+      {
+        "zh": "小小的图书馆逐渐成为村民学习和交流的重要场所。",
+        "en": "These small libraries have gradually become important places for villagers to learn and exchange ideas."
+      }
+    ]
+  },
+  {
+    "id": "cet4-mock-4-writing",
+    "type": "写作",
+    "level": "CET-4",
+    "set_number": "四级原创模拟 · 第 4 组",
+    "title": "Directions: For this part, you are allowed 30 minutes to complete the following task. Suppose your university newspaper is inviting students to share their experiences of working in a team. Describe a problem you encountered and explain how your team solved it. You should write at least 120 words but no more than 180 words.",
+    "answer": "Last spring three classmates and I made a short film about the morning market near our campus. Our biggest problem was finding a time when everyone could be there. After two meetings we still had no footage, and our deadline was getting closer.\n\nWe decided to divide the work according to our schedules. Two early risers filmed the market before breakfast. I interviewed a fruit seller during my lunch break, and our fourth member edited the material in the evening. To keep the film consistent, we agreed on three questions for every interview and shared a sample video.\n\nOur film was ready a day early. More importantly, we learned to plan around the time each person actually had. A clear agreement about the final result allowed us to work separately and still tell one story."
+  },
+  {
+    "id": "cet4-mock-4-translation",
+    "type": "翻译",
+    "level": "CET-4",
+    "set_number": "四级原创模拟 · 第 4 组",
+    "title": "每到春天，中国许多城市都会举办形式多样的赏花活动。为了方便游客出行，一些城市开通了连接地铁站和公园的临时公交线路。游客还可以通过手机查询不同地区的开花时间，提前安排自己的行程。除了欣赏美丽的自然风景，人们还有机会品尝当地小吃，了解与花有关的传统习俗。这些活动吸引了各地游客，也给当地商家带来了更多机会。",
+    "answer": "Every spring, many Chinese cities hold a variety of events for people to enjoy the flowers. To make travel easier for visitors, some cities introduce temporary bus services linking underground stations with parks. Visitors can also use their phones to find out when flowers will bloom in different areas and plan their trips in advance. As well as enjoying the beautiful natural scenery, people have a chance to try local snacks and learn about traditional customs associated with flowers. These events attract visitors from across the country and create more opportunities for local businesses.",
+    "segments": [
+      {
+        "zh": "每到春天，中国许多城市都会举办形式多样的赏花活动。",
+        "en": "Every spring, many Chinese cities hold a variety of events for people to enjoy the flowers."
+      },
+      {
+        "zh": "为了方便游客出行，一些城市开通了连接地铁站和公园的临时公交线路。",
+        "en": "To make travel easier for visitors, some cities introduce temporary bus services linking underground stations with parks."
+      },
+      {
+        "zh": "游客还可以通过手机查询不同地区的开花时间，提前安排自己的行程。",
+        "en": "Visitors can also use their phones to find out when flowers will bloom in different areas and plan their trips in advance."
+      },
+      {
+        "zh": "除了欣赏美丽的自然风景，人们还有机会品尝当地小吃，了解与花有关的传统习俗。",
+        "en": "As well as enjoying the beautiful natural scenery, people have a chance to try local snacks and learn about traditional customs associated with flowers."
+      },
+      {
+        "zh": "这些活动吸引了各地游客，也给当地商家带来了更多机会。",
+        "en": "These events attract visitors from across the country and create more opportunities for local businesses."
+      }
+    ]
   }
 ]

@@ -214,6 +214,16 @@ export async function render(container) {
     const note = container.querySelector('.home-note');
     note.textContent = siteConfig.schoolName?.trim() || '';
     note.hidden = !note.textContent;
+    const essay = Object.entries(state.writing?.essays || {})
+      .filter(([, entry]) => entry.draft)
+      .sort((a, b) => a[1].draft.deadline - b[1].draft.deadline)[0];
+    if (essay) {
+      const link = document.createElement('a');
+      link.className = 'glass-soft home-resume';
+      link.href = '#/writing?set=' + encodeURIComponent(essay[0]);
+      link.textContent = essay[1].draft.deadline > Date.now() ? '限时作文正在计时，继续写作 →' : '作文计时已结束，查看作答情况 →';
+      container.querySelector('.home-section').before(link);
+    }
     container.querySelectorAll('[data-level]').forEach((button) => {
       button.onclick = () => setState({ plan: { ...plan, level: button.dataset.level } });
     });

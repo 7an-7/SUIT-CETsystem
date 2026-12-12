@@ -294,7 +294,7 @@ const STYLES = `
   gap: 10px;
 }
 
-.writing-essay-practice [hidden] {
+.writing-page [hidden] {
   display: none;
 }
 
@@ -621,8 +621,9 @@ const STYLES = `
     min-height: 44px;
   }
 
+  .writing-filter-sep { width:100%; height:0; }
   .writing-filter {
-    padding: 10px 14px;
+    padding: 7px 10px;
   }
 
   .writing-star-btn {
@@ -630,14 +631,14 @@ const STYLES = `
   }
 
   .writing-filter-hint {
-    width: 100%;
-    margin-left: 0;
+    display:none;
   }
 
   .writing-card {
     padding: 14px 16px;
   }
 
+  .writing-practice { padding:8px 0; }
   .writing-practice-actions {
     flex-direction: column;
     align-items: stretch;
@@ -935,10 +936,8 @@ function makeFilter(kind, label, value, count, active) {
   btn.type = 'button';
   if (kind === 'level') {
     btn.dataset.level = value;
-    btn.dataset.levelCount = value;
   } else {
     btn.dataset.filter = value;
-    btn.dataset.count = value;
   }
   btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   btn.classList.toggle('is-active', active);
@@ -949,10 +948,10 @@ function makeFilter(kind, label, value, count, active) {
 function buildShell(container) {
   const page = makeEl('div', 'writing-page');
 
-  const hero = makeEl('header', 'writing-hero');
+  const hero = makeEl('header', 'writing-hero glass-card');
   hero.append(
     makeEl('p', 'writing-eyebrow', 'CET-4 / CET-6 · 写作与翻译'),
-    makeEl('h1', '', '写作 · 翻译刷题卡'),
+    makeEl('h1', '', '写作与翻译'),
     makeEl('p', 'writing-subtitle', '作文可限时练写、交卷后自查并对照范文。翻译题支持译文对照。')
   );
 
@@ -976,7 +975,7 @@ function buildShell(container) {
   const progressDetail = makeEl('p', 'writing-progress-detail', '');
   progressDetail.id = 'progress-detail';
 
-  const progressCard = makeEl('section', 'writing-progress-card');
+  const progressCard = makeEl('section', 'writing-progress-card glass-soft');
   progressCard.append(progressTop, progressBar, progressDetail);
 
   const filters = makeEl('nav', 'writing-filters');
@@ -1117,33 +1116,34 @@ function init(container) {
     const detail = container.querySelector('#progress-detail');
     if (!fill || !value || !bar || !detail) return;
 
-    const total = DATA.length;
-    const translationDone = DATA.filter(function (item) {
+    const scope = DATA.filter((item) => currentLevel === 'all' || item.level === currentLevel);
+    const total = scope.length;
+    const translationDone = scope.filter(function (item) {
       if (item.type !== '翻译') return false;
       const saved = savedState[item.id];
       return Boolean(saved && (saved.completed || saved.submitted));
     }).length;
     const { essays = {}, viewed = {} } = getState().writing || {};
-    const prompts = DATA.filter((item) => item.type === '写作');
-    const writingDone = prompts.filter((item) => essays[item.id]?.latest || viewed[item.id]).length;
+    const prompts = scope.filter((item) => item.type === '写作');
     const essaysSubmitted = prompts.filter((item) => essays[item.id]?.latest).length;
     const referencesViewed = prompts.filter((item) => viewed[item.id]).length;
-    const done = translationDone + writingDone;
+    const done = translationDone + essaysSubmitted;
     const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
     fill.style.width = percent + '%';
     value.textContent = percent + '%';
     bar.setAttribute('aria-valuenow', String(percent));
-    detail.textContent = '已完成 ' + done + ' / ' + total +
-      ' 题（作文提交 ' + essaysSubmitted + ' · 范文查看 ' + referencesViewed + ' · 翻译提交 ' + translationDone + '）';
+    detail.textContent = '已提交 ' + done + ' / ' + total +
+      ' 题（作文 ' + essaysSubmitted + ' · 翻译 ' + translationDone + '） · 已读范文 ' + referencesViewed + ' 篇';
   }
 
-  function updateFavoriteCount() {
-    const badge = container.querySelector('[data-count="收藏"]');
-    if (!badge) return;
-    badge.textContent = DATA.filter(function (item) {
-      return Boolean(uiState.favorites[item.id]);
-    }).length;
+  function updateTypeCounts() {
+    const scope = DATA.filter((item) => currentLevel === 'all' || item.level === currentLevel);
+    typeFilters.forEach((button) => {
+      const type = button.dataset.filter;
+      button.querySelector('.writing-count').textContent = scope.filter((item) =>
+        type === 'all' || (type === '收藏' ? uiState.favorites[item.id] : item.type === type)).length;
+    });
   }
 
   /* ---------- 翻译评分与差异对比 ---------- */
@@ -1250,7 +1250,7 @@ function init(container) {
   function buildCard(item) {
     const isTranslation = item.type === '翻译';
     const card = document.createElement('article');
-    card.className = 'writing-card';
+    card.className = 'writing-card glass-card';
     card.dataset.type = item.type;
     card.dataset.level = item.level;
     card.dataset.id = item.id;
@@ -1296,8 +1296,8 @@ function init(container) {
       star.classList.toggle('is-favorite', active);
       star.setAttribute('aria-pressed', String(active));
       star.setAttribute('aria-label', active ? '取消收藏本题' : '收藏本题');
-      updateFavoriteCount();
       if (currentType === '收藏') applyFilters();
+      else updateTypeCounts();
     });
 
     top.append(badge, setNumber, star);
@@ -1329,7 +1329,7 @@ function init(container) {
 
       const submit = document.createElement('button');
       submit.type = 'button';
-      submit.className = 'writing-submit-btn';
+      submit.className = 'btn btn-primary writing-submit-btn';
       submit.textContent = '提交我的翻译';
 
       const scorePill = document.createElement('span');
@@ -1363,7 +1363,7 @@ function init(container) {
           const zh = makeEl('p', 'writing-segment-zh', segment.zh);
 
           const segInput = document.createElement('textarea');
-          segInput.className = 'writing-segment-input';
+          segInput.className = 'glass-input writing-segment-input';
           segInput.id = 'input-' + item.id + '-' + index;
           segInput.rows = 2;
           segInput.placeholder = '输入这一句的英文翻译…';
@@ -1382,7 +1382,7 @@ function init(container) {
         inputLabel.textContent = '我的翻译';
 
         const textarea = document.createElement('textarea');
-        textarea.className = 'writing-translation-input';
+        textarea.className = 'glass-input writing-translation-input';
         textarea.id = 'input-' + item.id;
         textarea.rows = 4;
         textarea.placeholder = '在此输入你的英文译文，然后点击下方按钮提交…';
@@ -1497,6 +1497,12 @@ function init(container) {
       const saved = savedState[item.id];
       let hasResult = Boolean(saved && saved.submitted);
       let completed = Boolean(saved && (saved.completed || saved.submitted));
+      function setSubmitted(value) {
+        hasResult = value;
+        submit.disabled = value;
+        submit.textContent = value ? '已提交，修改后可再对照' : '提交我的翻译';
+      }
+      setSubmitted(hasResult);
 
       const els = {
         plainAnswer: plainAnswer,
@@ -1627,7 +1633,7 @@ function init(container) {
         segInputs.forEach(function (input) {
           input.addEventListener('input', function () {
             const shouldHint = hasResult;
-            hasResult = false;
+            setSubmitted(false);
             const values = readSegmentValues();
             savedState[item.id] = {
               text: values
@@ -1659,7 +1665,7 @@ function init(container) {
             return;
           }
           const outcome = showSegmentResult();
-          hasResult = true;
+          setSubmitted(true);
           completed = true;
           savedState[item.id] = {
             text: outcome.combined,
@@ -1698,7 +1704,7 @@ function init(container) {
 
         textarea.addEventListener('input', function () {
           const shouldHint = hasResult;
-          hasResult = false;
+          setSubmitted(false);
           savedState[item.id] = {
             text: textarea.value,
             submitted: false,
@@ -1721,7 +1727,7 @@ function init(container) {
             return;
           }
           const result = showTranslationResult(els, item, text);
-          hasResult = true;
+          setSubmitted(true);
           completed = true;
           savedState[item.id] = {
             text: textarea.value,
@@ -1758,39 +1764,8 @@ function init(container) {
 
   const cards = Array.from(list.children);
 
-  const countEls = {
-    all: container.querySelector('[data-count="all"]'),
-    写作: container.querySelector('[data-count="写作"]'),
-    翻译: container.querySelector('[data-count="翻译"]'),
-    levelAll: container.querySelector('[data-level-count="all"]'),
-    level4: container.querySelector('[data-level-count="CET-4"]'),
-    level6: container.querySelector('[data-level-count="CET-6"]')
-  };
-
-  if (countEls.all) countEls.all.textContent = DATA.length;
-  if (countEls.写作) {
-    countEls.写作.textContent = countWhere(function (item) {
-      return item.type === '写作';
-    });
-  }
-  if (countEls.翻译) {
-    countEls.翻译.textContent = countWhere(function (item) {
-      return item.type === '翻译';
-    });
-  }
-  if (countEls.levelAll) countEls.levelAll.textContent = DATA.length;
-  if (countEls.level4) {
-    countEls.level4.textContent = countWhere(function (item) {
-      return item.level === 'CET-4';
-    });
-  }
-  if (countEls.level6) {
-    countEls.level6.textContent = countWhere(function (item) {
-      return item.level === 'CET-6';
-    });
-  }
-
   function applyFilters() {
+    updateTypeCounts();
     let visible = 0;
     cards.forEach(function (card) {
       const levelMatch = currentLevel === 'all' || card.dataset.level === currentLevel;
@@ -1823,6 +1798,7 @@ function init(container) {
   levelFilters.forEach(function (button) {
     button.addEventListener('click', function () {
       currentLevel = button.dataset.level;
+      updateProgress();
       levelFilters.forEach(function (item) {
         const active = item === button;
         item.classList.toggle('is-active', active);
@@ -1832,9 +1808,15 @@ function init(container) {
     });
   });
 
-  const preferred = levelFilters.find((button) => button.dataset.level === (getState().plan?.level || 'CET-4'));
+  const requested = new URLSearchParams(window.location.hash.split('?')[1]).get('set');
+  const selected = cards.find((card) => card.dataset.id === requested);
+  const level = selected?.dataset.level || getState().plan?.level || 'CET-4';
+  const preferred = levelFilters.find((button) => button.dataset.level === level);
   if (preferred) preferred.click();
   else applyFilters();
   updateProgress();
-  updateFavoriteCount();
+  if (selected) {
+    selected.style.scrollMarginTop = '145px';
+    selected.scrollIntoView({ block: 'start' });
+  }
 }

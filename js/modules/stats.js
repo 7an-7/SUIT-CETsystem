@@ -24,7 +24,7 @@ const TYPE_COLORS = {
 };
 
 const STYLE_TEXT = `
-  .stats-view { max-width: 820px; }
+  .stats-view { max-width: 820px; margin-inline:auto; }
   .stats-activity { margin: 16px 0; padding: 16px; border-radius: var(--radius-lg); }
   .stats-activity h3 { margin: 0 0 8px; }
   .stats-activity-summary { color: var(--color-muted); font-size: 13px; line-height: 1.6; }
@@ -92,7 +92,8 @@ const STYLE_TEXT = `
   .stats-empty-note { margin: 12px 0 0; font-size: 12px; color: var(--color-muted); }
 
 @media (max-width: 480px) {
-    .stats-cards { grid-template-columns: minmax(0, 1fr); }
+    .stats-cards { grid-template-columns: repeat(2,minmax(0, 1fr)); }
+    .stats-card--total { grid-column: 1 / -1; }
     .stats-chart-panel { flex-direction: column; align-items: stretch; gap: 14px; padding: 14px; }
     .stats-canvas { margin: 0 auto; }
     .stats-actions { flex-direction: column; }
@@ -237,7 +238,7 @@ function renderCards(container, total, counts) {
   ];
 
   container.querySelector('[data-role="cards"]').innerHTML = cards.map((card) => `
-    <div class="stats-card${card.isTotal ? ' stats-card--total' : ''}">
+    <div class="glass-soft stats-card${card.isTotal ? ' stats-card--total' : ''}">
       <div class="stats-card__label">${card.label}</div>
       <div class="stats-card__value${card.isTotal ? ' stats-card__value--top' : ''}"
         ${card.color ? `style="color:${card.color}"` : ''}>${card.value}</div>
@@ -408,7 +409,7 @@ export function render(container) {
       </section>
       <h3>错题分布</h3>
       <div class="stats-cards" data-role="cards"></div>
-      <div class="stats-chart-panel">
+      <div class="stats-chart-panel glass-soft">
         <canvas class="stats-canvas" data-role="chart" aria-label="错题题型分布饼图" role="img"></canvas>
         <div class="stats-legend" data-role="legend"></div>
       </div>
