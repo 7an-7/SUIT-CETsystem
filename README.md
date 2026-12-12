@@ -1,6 +1,6 @@
 # SUIT CET 备考系统
 
-[打开在线版](https://7an-7.github.io/SUIT-CETsystem/)
+[打开在线版](https://7an-7.github.io/cet-prep/)
 
 这是一个面向大学英语四、六级笔试的备考网页。它使用原生 HTML、CSS 和 JavaScript，支持手机和桌面浏览器。
 
