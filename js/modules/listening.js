@@ -1,7 +1,7 @@
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { getState, setState, update } from '../store.js';
-import { LEVEL_NAMES, loadListeningExercises } from '../utils/practice-data.js';
+import { LEVEL_NAMES, loadListeningExercises, selectedExercise } from '../utils/practice-data.js';
 import { gradeObjective, objectiveMistakes } from '../utils/objective.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { createLocalEnglishUtterance } from '../utils/local-speech.js';
@@ -440,9 +440,8 @@ export async function render(container) {
   }
   if (token !== renderToken) return;
 
-  const params = new URLSearchParams(window.location.hash.split('?')[1]);
-  const selected = getState().listeningSelectedId;
-  const exercise = exercises.find(({ id }) => id === (params.get('set') || selected)) || exercises[0];
+  const { listeningSelectedId: selected, plan } = getState();
+  const exercise = selectedExercise(exercises, selected, plan?.level);
   if (selected !== exercise.id) setState({ listeningSelectedId: exercise.id });
   renderListening(container, exercises, exercise);
 }
@@ -548,7 +547,7 @@ function renderListening(container, exercises, exercise) {
     const answers = Object.fromEntries(items.map(({ question, card }) => [question.id, readAnswerCard(card)]));
     const createdAt = Date.now();
     const result = { ...gradeObjective(questions, answers), id: current.id, type: 'listening',
-      level: exercise.level, createdAt, duration: Math.max(0, createdAt - current.startedAt) };
+      level: exercise.level, sourceId: id, createdAt, duration: Math.max(0, createdAt - current.startedAt) };
     const wrong = objectiveMistakes(questions, answers, { type: 'listening', sourceTitle: title, sourceId: id }, createdAt);
     const completed = { ...current, answers, result };
     setState({

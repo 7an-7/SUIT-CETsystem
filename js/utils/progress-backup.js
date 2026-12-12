@@ -54,10 +54,12 @@ const writing = record({
 });
 const vocab = record({
   currentIndex: optional(count), learned: optional(textList), masteredIds: optional(textList),
-  review: optional(dictionary(record({ streak: count, dueAt: dateTime }))),
+  savedIds: optional(textList),
+  review: optional(dictionary(record({ streak: count, dueAt: dateTime, lastAt: optional(dateTime) }))),
   days: optional(dictionary(record({ learned: optional(count), reviewed: optional(count) }))),
 });
 const progress = record({
+  plan: optional(record({ level: oneOf('CET-4', 'CET-6'), goal: oneOf(5, 10, 15, 20) })),
   checkin: optional(record({ days: count, lastCheckinDate: nullable(text) })),
   vocab, wrongQuestions: list(mistake), answerRecords: list(result), writing,
   wrongSeeded: optional(flag),

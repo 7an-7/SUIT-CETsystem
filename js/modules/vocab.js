@@ -1,21 +1,38 @@
 import { getState, setState, update } from '../store.js';
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
-import { fetchPracticeData } from '../utils/practice-data.js';
+import { loadWords } from '../utils/practice-data.js';
 import { dueForReview, recordWord } from '../utils/study-progress.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { createLocalEnglishUtterance } from '../utils/local-speech.js';
 
-const BATCH_SIZE = 60;
+import { dailyWords, DEFAULT_PLAN } from '../utils/daily-plan.js';
+
+export const meta = { title: '背单词', path: '/vocab' };
+const BATCH_SIZE = 24;
 
 const STYLES = `
   .vocab-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .vocab-toolbar .glass-input { width: auto; min-width: 0; }
   .vocab-search { flex: 1 1 150px; }
   .vocab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .vocab-actions [hidden] { display: none; }
+  .vocab-page .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(310px,100%),1fr)); }
+  .vocab-actions { margin-top: auto; }
+  .vocab-toolbar [hidden], .vocab-actions [hidden] { display: none; }
   .vocab-toolbar .vocab-btn[aria-pressed="true"] { background: var(--accent-gradient); color: var(--color-on-accent); }
   .vocab-example, .vocab-feedback { margin: 0; line-height: 1.7; color: var(--color-muted); }
-  .vocab-quiz { display: grid; gap: 12px; }
+  .vocab-page .vocab-quiz { display: grid; gap: 20px; max-width: 760px; margin: 6px auto; padding: clamp(18px,4vw,36px); }
+  .vocab-quiz .vocab-word { font-size: 1.9rem; }
+  .vocab-quiz .answer-card { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(245px,100%),1fr)); }
+  .vocab-quiz .answer-option { min-height: 54px; }
+  .vocab-quiz .answer-option.vocab-key { border-color: var(--color-success); background: rgba(50,190,130,.12); }
+  .vocab-quiz .answer-option.vocab-miss { border-color: var(--color-danger); }
+  .vocab-quiz .vocab-feedback:empty { display: none; }
+  .vocab-page .vocab-saved { color: var(--color-primary-deep); }
+  .vocab-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media(max-width: 640px) {
+    .vocab-modes { width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .vocab-page .vocab-btn { padding-inline: 8px; font-size: 13px; }
+  }
   .vocab-page {
     --vocab-primary: var(--color-primary, #5468f0);
     --vocab-text: var(--color-text);
@@ -131,10 +148,9 @@ const STYLES = `
   }
 
   .vocab-btn {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 16px;
-    font-size: 1rem;
+    min-height: 40px;
+    padding: 8px 15px;
+    font-size: 14px;
     border-radius: var(--radius-pill);
   }
 
@@ -187,7 +203,7 @@ function element(tag, className, text) {
 }
 
 function button(text, action) {
-  const control = element('button', 'vocab-btn', text);
+  const control = element('button', 'btn btn-ghost vocab-btn', text);
   control.type = 'button';
   control.addEventListener('click', action);
   return control;
@@ -227,17 +243,6 @@ export function destroy() {
   currentUtterance = null;
 }
 
-function loadWords() {
-  return Promise.all(['./data/vocab.json', './data/vocab_core.json', './data/mock_vocab.json'].map(fetchPracticeData))
-    .then(([legacy, core, sample]) => {
-      const examples = new Map((sample.words || []).map((word) => [word.id, word.example]));
-      return [
-        ...legacy.map((word) => ({ level: 'CET-4', ...word, example: word.example || examples.get(word.id) })),
-        ...core,
-      ];
-    });
-}
-
 export async function render(container) {
   container.innerHTML = `
     <style>${STYLES}</style>
@@ -251,13 +256,18 @@ export async function render(container) {
           <option value="all">全部核心词</option><option value="CET-4">四级核心</option><option value="CET-6">六级核心</option>
         </select>
         <input type="search" class="glass-input vocab-search" aria-label="搜索单词" placeholder="搜索单词或释义">
-        <button type="button" class="vocab-btn" data-view="cards">词卡</button>
-        <button type="button" class="vocab-btn" data-view="review">到期复习</button>
-        <button type="button" class="vocab-btn" data-view="test">释义自测</button>
+        <div class="vocab-modes">
+          <button type="button" class="btn btn-ghost vocab-btn" data-view="daily">今日任务</button>
+          <button type="button" class="btn btn-ghost vocab-btn" data-view="cards">词库</button>
+          <button type="button" class="btn btn-ghost vocab-btn" data-view="saved">生词本</button>
+          <button type="button" class="btn btn-ghost vocab-btn" data-view="review">到期复习</button>
+          <button type="button" class="btn btn-ghost vocab-btn" data-view="test">释义自测</button>
+          <button type="button" class="btn btn-ghost vocab-btn" data-view="spell">拼写</button>
+        </div>
       </div>
       <div class="vocab-list" data-role="list"></div>
       <p class="vocab-state" data-role="state" aria-live="polite">词库加载中…</p>
-      <button type="button" class="vocab-btn vocab-more" data-role="more" hidden>加载更多</button>
+      <button type="button" class="btn btn-ghost vocab-btn vocab-more" data-role="more" hidden>加载更多</button>
     </section>
   `;
 
@@ -280,7 +290,10 @@ export async function render(container) {
   }
   if (!container.contains(list)) return;
 
-  let mode = 'cards';
+  const plan = getState().plan || DEFAULT_PLAN;
+  const params = new URLSearchParams(window.location.hash.split('?')[1]);
+  level.value = plan.level;
+  let mode = modes.find((entry) => entry.dataset.view === params.get('mode'))?.dataset.view || 'cards';
   let shown = BATCH_SIZE;
   let quiz = [];
   let position = 0;
@@ -298,8 +311,29 @@ export async function render(container) {
       ' · 待复习 ' + group.filter(({ id }) => learned.has(id) && dueForReview(data, id)).length;
   }
 
+  function bookmark(word) {
+    const control = button('', () => {
+      update('vocab', (data) => {
+        const ids = new Set(data.savedIds);
+        if (ids.has(word.id)) ids.delete(word.id);
+        else ids.add(word.id);
+        return { ...data, savedIds: [...ids] };
+      });
+      sync();
+      if (mode === 'saved') showCards();
+    });
+    function sync() {
+      const saved = vocabState().savedIds?.includes(word.id) || false;
+      control.textContent = saved ? '★ 已收藏' : '☆ 加入生词本';
+      control.classList.toggle('vocab-saved', saved);
+      control.setAttribute('aria-pressed', String(saved));
+    }
+    sync();
+    return control;
+  }
+
   function cardFor(word) {
-    const card = element('article', 'vocab-card');
+    const card = element('article', 'vocab-card glass-card');
     card.dataset.id = word.id;
     const head = element('div', 'vocab-card-head');
     const name = element('h2', 'vocab-word', word.word);
@@ -318,7 +352,7 @@ export async function render(container) {
     });
     mark.disabled = learned;
     card.classList.toggle('vocab-card-done', learned);
-    actions.append(mark, pronunciation(word.word));
+    actions.append(mark, pronunciation(word.word), bookmark(word));
     card.append(head, meaning);
     if (word.example) {
       const example = element('p', 'vocab-example', word.example);
@@ -331,10 +365,17 @@ export async function render(container) {
 
   function showCards() {
     const term = search.value.trim().toLowerCase();
-    const matching = scopedWords().filter((word) => (word.word + ' ' + word.meaning).toLowerCase().includes(term));
+    const saved = new Set(vocabState().savedIds);
+    const matching = scopedWords().filter((word) => (mode !== 'saved' || saved.has(word.id)) && (word.word + ' ' + word.meaning).toLowerCase().includes(term));
     list.replaceChildren(...matching.slice(0, shown).map(cardFor));
     more.hidden = matching.length <= shown;
-    status.textContent = matching.length ? '已显示 ' + Math.min(shown, matching.length) + ' / ' + matching.length + ' 个词' : '暂无匹配单词。';
+    status.textContent = matching.length ? '已显示 ' + Math.min(shown, matching.length) + ' / ' + matching.length + ' 个词' : mode === 'saved' ? '当前筛选下暂无生词。点击词卡上的 ☆ 即可收藏。' : '暂无匹配单词。';
+    if (mode === 'saved' && matching.length) {
+      const practice = button('练习这些生词', () => startQuiz(shuffled(matching).slice(0, 15)));
+      practice.className = 'btn btn-primary vocab-btn';
+      list.prepend(practice);
+      practice.style.gridColumn = '1 / -1';
+    }
     updateProgress();
   }
 
@@ -361,55 +402,110 @@ export async function render(container) {
       list.replaceChildren();
       status.textContent = quiz.length ? '本轮答对 ' + correct + ' / ' + quiz.length + ' 题。'
         : '该级别暂时没有到期词，先学一些词或试试释义自测。';
-      if (quiz.length) list.append(button('再练一轮', () => selectMode(mode)));
+      if (mode === 'daily') {
+        const panel = element('article', 'vocab-card glass-card');
+        const today = dailyWords(scopedWords(), vocabState(), plan.goal);
+        panel.append(element('h2', 'vocab-word', '今日词汇已完成'),
+          element('p', 'vocab-example', '今天已练 ' + today.count + ' 个词。' + (today.due ? '还有 ' + today.due + ' 个词需要巩固。' : '可以继续听力和阅读。')));
+        if (!quiz.length) status.textContent = '';
+        const actions = element('div', 'vocab-actions');
+        const home = element('a', 'btn btn-primary', '回到今日计划');
+        home.href = '#/home';
+        actions.append(home, button(today.due ? '巩固到期词' : '再测一组', () => selectMode(today.due ? 'review' : 'test')));
+        panel.append(actions);
+        list.append(panel);
+      } else if (mode === 'saved') list.append(button('返回生词本', () => selectMode(mode)));
+      else if (quiz.length) list.append(button('再练一轮', () => selectMode(mode)));
       return;
     }
     status.textContent = '第 ' + (position + 1) + ' / ' + quiz.length + ' 题';
-    const card = element('article', 'vocab-card vocab-quiz');
+    const card = element('article', 'vocab-card vocab-quiz glass-card');
+    const spelling = mode === 'spell';
     const name = element('h2', 'vocab-word', word.word);
     name.lang = 'en';
-    const others = shuffled(words.filter((candidate) => candidate.id !== word.id && candidate.level === word.level));
+    if (spelling) {
+      name.textContent = word.pos + ' ' + word.meaning;
+      name.lang = 'zh-CN';
+    }
+    const others = shuffled(words.filter((candidate) => candidate.word !== word.word && candidate.level === word.level));
     const distractors = [...new Set(others.map(({ meaning }) => meaning))].filter((meaning) => meaning !== word.meaning);
     const options = shuffled([word.meaning, ...distractors.slice(0, 3)]);
     const answer = 'ABCD'[options.indexOf(word.meaning)];
-    const choices = createAnswerCard({ name: 'vocab-' + word.id, options });
+    const choices = spelling ? element('input', 'glass-input') : createAnswerCard({ name: 'vocab-' + word.id, options });
+    if (spelling) {
+      choices.placeholder = '请输入英文单词，可点读音提示';
+      choices.setAttribute('aria-label', '英文拼写');
+      choices.autocomplete = 'off';
+      choices.spellcheck = false;
+      choices.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.isComposing) submit.click();
+      });
+    }
     const feedback = element('p', 'vocab-feedback');
     feedback.setAttribute('role', 'status');
     const actions = element('div', 'vocab-actions');
-    const next = button('下一题', () => { position += 1; showQuestion(); });
+    const next = button(position + 1 < quiz.length ? '下一题' : '查看本轮结果', () => { position += 1; showQuestion(); });
     next.hidden = true;
     const submit = button('检查答案', () => {
-      const selected = readAnswerCard(choices);
+      const selected = spelling ? choices.value.trim().toLowerCase() : readAnswerCard(choices);
       if (!selected) {
-        feedback.textContent = '请先选择释义。';
+        feedback.textContent = spelling ? '请先输入单词。' : '请先选择释义。';
         return;
       }
       submit.disabled = true;
-      const hit = saveAnswer(selected, word, options, answer);
+      const hit = spelling ? selected === word.word.toLowerCase() : saveAnswer(selected, word, options, answer);
+      if (spelling) {
+        update('vocab', (data) => {
+          const nextState = recordWord(data, word.id, hit ? 'correct' : 'wrong');
+          return hit ? nextState : { ...nextState, savedIds: [...new Set([...(data.savedIds || []), word.id])] };
+        });
+      } else {
+        choices.querySelectorAll('input').forEach((input) => {
+          input.parentElement.classList.toggle('vocab-key', input.value === answer);
+          input.parentElement.classList.toggle('vocab-miss', input.checked && !hit);
+        });
+      }
       correct += Number(hit);
       choices.disabled = true;
       submit.hidden = true;
       next.hidden = false;
-      feedback.textContent = (hit ? '答对了。' : '正确释义是「' + word.meaning + '」。') + (word.example || '');
+      const note = spelling && !hit ? '拼写有误，已加入生词本。' : hit ? '答对了！' : '已收入错题本。';
+      feedback.textContent = note + ' ' + word.word + ' · ' + word.meaning + '。' + (word.example || '');
+      next.focus({ preventScroll: true });
       updateProgress();
     });
-    actions.append(submit, next, pronunciation(word.word));
+    for (const primary of [submit, next]) primary.classList.replace('btn-ghost', 'btn-primary');
+    const pronounce = pronunciation(word.word);
+    if (spelling) pronounce.setAttribute('aria-label', '播放单词读音');
+    actions.append(submit, next, pronounce, bookmark(word));
     card.append(name, choices, actions, feedback);
     list.replaceChildren(card);
+    if (spelling) choices.focus({ preventScroll: true });
   }
 
   function selectMode(nextMode) {
     mode = nextMode;
     for (const control of modes) control.setAttribute('aria-pressed', String(control.dataset.view === mode));
-    search.hidden = mode !== 'cards';
-    if (mode === 'cards') {
+    if (mode === 'daily' && level.value === 'all') level.value = plan.level;
+    const browsing = mode === 'cards' || mode === 'saved';
+    search.hidden = !browsing;
+    list.classList.toggle('vocab-grid', browsing);
+    if (browsing) {
       shown = BATCH_SIZE;
       showCards();
       return;
     }
     const data = vocabState();
     const learned = new Set(data.learned || []);
-    quiz = shuffled(scopedWords().filter(({ id }) => mode !== 'review' || learned.has(id) && dueForReview(data, id))).slice(0, 15);
+    const group = scopedWords();
+    startQuiz(mode === 'daily' ? dailyWords(group, data, plan.goal).queue :
+      shuffled(group.filter(({ id }) => mode !== 'review' || learned.has(id) && dueForReview(data, id))).slice(0, 15));
+  }
+
+  function startQuiz(group) {
+    list.classList.remove('vocab-grid');
+    search.hidden = true;
+    quiz = group;
     correct = 0;
     position = 0;
     showQuestion();

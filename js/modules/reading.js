@@ -1,7 +1,7 @@
 import { ALPHABETICAL_ANSWER_LABELS, createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
-import { LEVEL_NAMES, READING_FORMATS as FORMATS, loadReadingExercises } from '../utils/practice-data.js';
+import { LEVEL_NAMES, READING_FORMATS as FORMATS, loadReadingExercises, selectedExercise } from '../utils/practice-data.js';
 import { getState, setState, update } from '../store.js';
 
 export const meta = { title: '阅读', path: '/reading' };
@@ -334,10 +334,8 @@ export async function render(container) {
   // 切页后回来的结果直接丢弃，避免写进别的页面
   if (token !== renderToken) return;
 
-  const params = new URLSearchParams(window.location.hash.split('?')[1]);
-  const { readingSelectedId } = getState();
-  const selectedId = params.get('set') || readingSelectedId;
-  const exercise = exercises.find((item) => item.id === selectedId) || exercises[0];
+  const { readingSelectedId, plan } = getState();
+  const exercise = selectedExercise(exercises, readingSelectedId, plan?.level);
   if (exercise.id !== readingSelectedId) setState({ readingSelectedId: exercise.id });
   renderQuiz(container, exercises, exercise);
 }
@@ -551,6 +549,8 @@ function renderQuiz(container, exercises, data) {
     const result = {
       id: current.id,
       type: 'reading',
+      sourceId: materialId,
+      level: data.level,
       total: items.length,
       correct,
       wrong: wrongItems.length,

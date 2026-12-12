@@ -95,7 +95,7 @@ export async function render(container) {
     const papers = await loadMockPapers();
     if (token !== renderToken) return;
     const requested = new URLSearchParams(window.location.hash.split('?')[1]).get('level');
-    const level = Object.hasOwn(papers, requested) ? requested : 'CET-4';
+    const level = Object.hasOwn(papers, requested) ? requested : getState().plan?.level || 'CET-4';
     renderPaper(container, papers[level]);
   } catch (error) {
     if (token !== renderToken) return;

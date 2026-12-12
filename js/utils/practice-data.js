@@ -12,6 +12,25 @@ export async function fetchPracticeData(url) {
   return response.json();
 }
 
+export async function loadWords() {
+  const [legacy, core, sample] = await Promise.all([
+    './data/vocab.json', './data/vocab_core.json', './data/mock_vocab.json',
+  ].map(fetchPracticeData));
+  const examples = new Map(sample.words.map((word) => [word.id, word.example]));
+  return [
+    ...legacy.map((word) => ({ level: 'CET-4', ...word, example: word.example || examples.get(word.id) })),
+    ...core,
+  ];
+}
+
+export function selectedExercise(items, selectedId, level) {
+  const requested = new URLSearchParams(window.location.hash.split('?')[1]).get('set');
+  return items.find((item) => item.id === requested)
+    || items.find((item) => item.id === selectedId && (!level || item.level === level))
+    || items.find((item) => item.level === level)
+    || items[0];
+}
+
 function prepareReading(data) {
   const id = data?.id || 'reading';
   const format = data?.format || 'close';
@@ -43,7 +62,7 @@ export async function loadReadingExercises() {
     './data/mock_reading_cet4.json',
     './data/mock_reading_cet6.json',
   ].map(fetchPracticeData));
-  return [sample, ...cet4, ...cet6].map(prepareReading);
+  return [...cet4, ...cet6, sample].map(prepareReading);
 }
 
 export async function loadListeningExercises() {

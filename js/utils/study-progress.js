@@ -37,7 +37,7 @@ export function recordWord(vocab, id, action, now = Date.now()) {
   const activity = action === 'learn' ? 'learned' : 'reviewed';
   return {
     ...vocab, learned: [...learned], masteredIds: [...mastered],
-    review: { ...vocab.review, [id]: review },
+    review: { ...vocab.review, [id]: { ...review, lastAt: now } },
     days: { ...vocab.days, [day]: { ...previousDay, [activity]: (previousDay[activity] || 0) + 1 } },
   };
 }

@@ -1268,9 +1268,9 @@ function init(container) {
   function renderScorePill(target, score) {
     target.textContent = '';
     target.append(
-      makeEl('span', 'writing-score-label', '得分'),
+      makeEl('span', 'writing-score-label', '用词重合度'),
       makeEl('span', 'writing-score-value', String(score)),
-      makeEl('span', 'writing-score-unit', '分')
+      makeEl('span', 'writing-score-unit', '%')
     );
   }
 
@@ -1291,11 +1291,11 @@ function init(container) {
     els.scorePill.className = 'writing-score-pill ' +
       (result.score >= 80 ? 'good' : result.score >= 60 ? 'mid' : 'low');
     renderScorePill(els.scorePill, result.score);
-    els.scorePill.setAttribute('aria-label', '得分 ' + result.score + ' 分');
+    els.scorePill.setAttribute('aria-label', '用词重合度 ' + result.score + '%');
     els.scoreNote.hidden = false;
     els.scoreNote.textContent =
       '字词重合 ' + result.intersection + ' / ' + result.refTotal +
-      ' 个参考词 · 分数仅反映字词匹配度，不代表真实翻译质量';
+      ' 个参考词 · 同义改写也可能正确，请对照原文检查信息、语法和表达';
     return result;
   }
 
@@ -1630,7 +1630,7 @@ function init(container) {
           els.scorePill.className = 'writing-score-pill ' +
             (result.score >= 80 ? 'good' : result.score >= 60 ? 'mid' : 'low');
           renderScorePill(els.scorePill, result.score);
-          els.scorePill.setAttribute('aria-label', '得分 ' + result.score + ' 分');
+          els.scorePill.setAttribute('aria-label', '用词重合度 ' + result.score + '%');
 
           const goodCount = texts.filter(function (text, index) {
             return Boolean(text) && segResults[index].score >= 60;
@@ -1640,7 +1640,7 @@ function init(container) {
           els.scoreNote.textContent =
             '共 ' + segments.length + ' 句 · ' + goodCount + ' 句匹配较好 · 字词重合 ' +
             result.intersection + ' / ' + result.refTotal +
-            ' 个参考词 · 分数仅反映字词匹配度，不代表真实翻译质量';
+            ' 个参考词 · 同义改写也可能正确，请对照原文检查信息、语法和表达';
 
           return { result: result, combined: combined, goodCount: goodCount, total: segments.length };
         }
@@ -1699,7 +1699,7 @@ function init(container) {
             clearSegmentMarks();
             if (shouldHint) {
               els.scoreNote.hidden = false;
-              els.scoreNote.textContent = '内容已修改，请重新提交评分。';
+              els.scoreNote.textContent = '内容已修改，请重新提交对照。';
             }
           });
         });
@@ -1762,7 +1762,7 @@ function init(container) {
           resetTranslationResult(els);
           if (shouldHint) {
             els.scoreNote.hidden = false;
-            els.scoreNote.textContent = '内容已修改，请重新提交评分。';
+            els.scoreNote.textContent = '内容已修改，请重新提交对照。';
           }
         });
 
@@ -1886,7 +1886,9 @@ function init(container) {
     });
   });
 
-  applyFilters();
+  const preferred = levelFilters.find((button) => button.dataset.level === (getState().plan?.level || 'CET-4'));
+  if (preferred) preferred.click();
+  else applyFilters();
   updateProgress();
   updateFavoriteCount();
 }
