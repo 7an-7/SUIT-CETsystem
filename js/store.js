@@ -8,6 +8,11 @@
 import { mergeWrongQuestions } from './utils/wrong-questions.js';
 
 const STORAGE_KEY = 'cet:state';
+let storageWarning = false;
+
+export function hasStorageWarning() {
+  return storageWarning;
+}
 
 /** 首次运行或数据损坏时使用的初始结构 */
 function createInitialState() {
@@ -63,6 +68,7 @@ function loadState() {
       wrongQuestions: saved.wrongSeeded ? wrongQuestions : mergeWrongQuestions(wrongQuestions),
     };
   } catch (error) {
+    storageWarning = true;
     console.warn('[store] 读取本地数据失败，已回退到初始数据', error);
     return initial;
   }
@@ -71,8 +77,10 @@ function loadState() {
 function persist(next) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    storageWarning = false;
     return true;
   } catch (error) {
+    storageWarning = true;
     // 隐私模式、存储配额不足等情况下不抛错，内存中的状态依然可用
     console.warn('[store] 写入本地存储失败，本次修改仅在本页生效', error);
     return false;

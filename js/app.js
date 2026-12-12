@@ -1,5 +1,5 @@
 import { createRouter } from './router.js';
-import { removeLegacyWrongSamples } from './store.js';
+import { hasStorageWarning, removeLegacyWrongSamples, subscribe } from './store.js';
 import { initTheme } from './ui/theme.js';
 import { initGlass } from './ui/glass.js';
 
@@ -9,6 +9,12 @@ initGlass();
 
 const container = document.getElementById('app');
 const nav = document.getElementById('app-nav');
+const warning = document.getElementById('storage-warning');
+function showStorageWarning() {
+  if (warning) warning.hidden = !hasStorageWarning();
+}
+showStorageWarning();
+subscribe(showStorageWarning);
 
 await removeLegacyWrongSamples();
 createRouter({ container, nav }).start();

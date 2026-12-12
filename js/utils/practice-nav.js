@@ -1,7 +1,7 @@
 import { readAnswerCard } from './ui.js';
 
 // 题号导航只读取共享答题卡，作答和交卷仍由专项模块处理。
-export function practiceNav(nav, items, answers, feedback) {
+export function practiceNav(nav, items, answers, feedback, restart) {
   const counter = document.createElement('strong');
   nav.append(counter);
   const jumps = items.map(({ root }, i) => {
@@ -47,7 +47,15 @@ export function practiceNav(nav, items, answers, feedback) {
       }
       return !blank || window.confirm('还有 ' + blank + ' 题未答。交卷后可看解析，本组不计入今日计划。仍要交卷吗？');
     },
-    grade(values) { refresh(values, true); },
+    grade(values) {
+      refresh(values, true);
+      const again = document.createElement('button');
+      again.className = 'btn btn-ghost';
+      again.type = 'button';
+      again.textContent = '再练一次';
+      again.onclick = () => restart.click();
+      nav.append(again);
+    },
   };
 }
 

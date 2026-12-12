@@ -672,7 +672,7 @@ function renderListening(container, exercises, exercise) {
 
   const submit = page.querySelector('.listen-submit');
   const restart = page.querySelector('.listen-restart');
-  const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, page.querySelector('.listen-score'));
+  const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, page.querySelector('.listen-score'), restart);
   function showResult(record) {
     nav.grade(record.answers);
     reviewWords(page.querySelector('.practice-nav'), exercise);

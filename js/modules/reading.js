@@ -506,7 +506,7 @@ function renderQuiz(container, exercises, data) {
   const submitBtn = page.querySelector('.read-submit');
   const scoreEl = page.querySelector('.read-score');
   const restartBtn = page.querySelector('.read-restart');
-  const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, scoreEl);
+  const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, scoreEl, restartBtn);
 
   const bankSelects = wordList ? [...listEl.querySelectorAll('select')] : [];
   function updateUsedWords() {
