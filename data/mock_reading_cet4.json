@@ -1,5 +1,145 @@
 [
   {
+    "id": "cet4-practice-notes",
+    "level": "CET-4",
+    "format": "close",
+    "title": "Borrowing a Classmate’s Notes",
+    "passage": [
+      "For her first few weeks at college, Tina tried to write down everything her biology teacher said. She usually filled six pages in an hour. When a friend missed a class, Tina was pleased to lend her the notebook. The next morning the friend returned it with an unexpected question. Why had Tina drawn a tiny umbrella next to a diagram of a leaf?",
+      "Tina remembered the umbrella immediately. Just as the teacher began to explain how water moves through a plant, a student had come in carrying a wet umbrella. The drawing brought the whole explanation back to Tina. For her friend, who had been at home with a cold, it meant nothing at all.",
+      "That evening Tina invited two classmates to compare notes. Much of the information appeared in all three notebooks, but each student had left out something that seemed obvious at the time. Tina had copied a long list of numbers without writing down what was being measured. Another student had drawn an excellent diagram but had forgotten to label its parts.",
+      "They decided to meet for fifteen minutes after each Friday class. Instead of simply passing their notebooks around, each person took a turn explaining one idea without looking at the page. The others asked questions. Only then did they open their notebooks to check what they had missed.",
+      "By the end of the term Tina was writing less in class. She still drew pictures in the margins, but she now added a sentence to explain the point of each one. When her friend missed another lesson, Tina sent her a photograph of just two pages. This time the reply was short. Could they meet on Friday to discuss one of the examples?"
+    ],
+    "questions": [
+      {
+        "q": "How did Tina initially take notes?",
+        "options": [
+          "She copied nearly everything she heard.",
+          "She wrote questions for her friends.",
+          "She recorded only the key terms.",
+          "She borrowed notes after every lesson."
+        ],
+        "answer": "A",
+        "explain": "第 1 段 write down everything 对应 nearly everything。六页是笔记量的例证。"
+      },
+      {
+        "q": "Why was the umbrella useful to Tina?",
+        "options": [
+          "It showed how to draw a leaf.",
+          "It reminded her to bring a coat.",
+          "It helped her recall the teacher’s explanation.",
+          "It was part of a homework task."
+        ],
+        "answer": "C",
+        "explain": "第 2 段 brought ... back 表示唤起记忆。雨伞和当时的课堂情境有关。"
+      },
+      {
+        "q": "What problem did the group find in all three notebooks?",
+        "options": [
+          "Each contained incorrect figures.",
+          "They all lacked information the writers had taken for granted.",
+          "The handwriting was difficult to read.",
+          "None included any drawings."
+        ],
+        "answer": "B",
+        "explain": "第 3 段的共同问题是省掉了自以为显然的内容。缺少数字含义只是 Tina 的例子。"
+      },
+      {
+        "q": "What did the students do first during their Friday meetings?",
+        "options": [
+          "They exchanged their notebooks.",
+          "They asked the teacher for examples.",
+          "They corrected labels on diagrams.",
+          "They tried to explain an idea from memory."
+        ],
+        "answer": "D",
+        "explain": "第 4 段 without looking at the page 和 Only then 表明先回忆讲解，再翻笔记核实。"
+      },
+      {
+        "q": "How did Tina change her note-taking?",
+        "options": [
+          "She stopped using personal drawings.",
+          "She added explanations to make her pictures meaningful.",
+          "She began writing six pages after each class.",
+          "She replaced her notes with photographs."
+        ],
+        "answer": "B",
+        "explain": "末段 still drew pictures 排除 A，新增的说明句让图片更易理解。"
+      }
+    ]
+  },
+  {
+    "id": "cet4-practice-seats",
+    "level": "CET-4",
+    "format": "close",
+    "title": "A Seat for Dinner",
+    "passage": [
+      "The dining hall at Elm College had a problem every Tuesday evening. A line of students waited outside with trays in their hands, yet a quick walk around the room showed dozens of empty seats. The manager, Mr Lee, was asked to buy more tables. Before placing an order, he decided to spend two evenings watching what happened near the door.",
+      "Most of the dining tables were designed for six people. A group of four would sit down and put their bags on the two remaining chairs. Even when those chairs were free, students arriving alone were often unwilling to ask a group of strangers if they could join them. Several preferred to eat outside, even on cold evenings.",
+      "Mr Lee tried placing a small green sign on each table. One side read 'Happy to share'. Diners could turn that side towards the door if they welcomed company. At first almost nobody touched the signs. A student assistant suggested a simple change. She began each evening by turning the green side towards the entrance herself. Anyone who needed space for a friend could still turn it back.",
+      "The following Tuesday, half of the students who arrived alone joined a table where people were already eating. The waiting line grew shorter. A survey showed that some students enjoyed meeting new people. Others said they were simply happy to find a place to sit without having to interrupt a conversation.",
+      "Mr Lee has kept a few tables without signs in a quiet corner. These are popular with students who like to read over dinner. He has also spent part of the money set aside for new tables on hooks for bags under the old ones."
+    ],
+    "questions": [
+      {
+        "q": "What was unusual about the dining hall on Tuesday evenings?",
+        "options": [
+          "The kitchen ran out of food early.",
+          "People waited despite there being empty seats.",
+          "Few students came in groups.",
+          "All the tables were booked in advance."
+        ],
+        "answer": "B",
+        "explain": "第 1 段 yet 连接排队与空座的反差。"
+      },
+      {
+        "q": "Why did some students choose to eat outside?",
+        "options": [
+          "They needed space for their bags.",
+          "They preferred the weather outdoors.",
+          "They were saving seats for friends.",
+          "They felt uncomfortable asking to join strangers."
+        ],
+        "answer": "D",
+        "explain": "第 2 段 unwilling to ask 点明独自就餐时的顾虑，even on cold evenings 排除 B。"
+      },
+      {
+        "q": "What change did the student assistant make?",
+        "options": [
+          "She displayed the invitation to share by default.",
+          "She put signs on the outside door.",
+          "She set up tables for smaller groups.",
+          "She removed bags from empty chairs."
+        ],
+        "answer": "A",
+        "explain": "第 3 段说学生助理先把欢迎拼桌的一面朝外，用餐者仍可翻回去。"
+      },
+      {
+        "q": "What benefit did some students mention besides making new friends?",
+        "options": [
+          "Longer opening hours.",
+          "More time to read.",
+          "Finding a seat without disturbing others.",
+          "Being able to save money on food."
+        ],
+        "answer": "C",
+        "explain": "第 4 段 without having to interrupt a conversation 与 without disturbing others 同义。"
+      },
+      {
+        "q": "What did Mr Lee finally buy?",
+        "options": [
+          "Smaller dining tables.",
+          "Hooks for students’ bags.",
+          "Additional chairs.",
+          "New books for the quiet corner."
+        ],
+        "answer": "B",
+        "explain": "末段最后一句说明原来买桌子的部分经费改用于购置挂钩。"
+      }
+    ]
+  },
+  {
     "id": "cet4-repair-table",
     "level": "CET-4",
     "format": "bank",

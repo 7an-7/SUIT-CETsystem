@@ -1,5 +1,235 @@
 [
   {
+    "id": "cet4-practice-bus",
+    "level": "CET-4",
+    "part": "短篇新闻",
+    "title": "A Later Bus for Evening Classes",
+    "lines": [
+      "Students at Westfield College will soon have another way to get home. From next Monday, the last bus to North Station will leave the main gate at ten fifteen, forty minutes later than it does now.",
+      "The change follows a survey of students taking evening classes. Many said they had to leave before the end of a lesson to catch the bus. Others paid for taxis, which cost more than the class itself.",
+      "The college will cover the extra cost for six weeks. Drivers will count passengers each night. If an average of twelve or more students use the late bus, the service will continue next term."
+    ],
+    "audio": "./audio/cet4-practice-bus.mp3",
+    "questions": [
+      {
+        "id": "cet4-practice-bus-q1",
+        "q": "Why did some students miss part of their lessons?",
+        "options": [
+          "They worked at a railway station.",
+          "They had to catch the last bus.",
+          "Their teachers changed the timetable.",
+          "Their classes started too early."
+        ],
+        "answer": "B",
+        "explain": "第二段 leave before the end of a lesson 点明提前离开是为了赶末班车。"
+      },
+      {
+        "id": "cet4-practice-bus-q2",
+        "q": "What will decide whether the service continues?",
+        "options": [
+          "The price of taxi rides.",
+          "The length of the lessons.",
+          "The number of teachers on duty.",
+          "The average number of passengers."
+        ],
+        "answer": "D",
+        "explain": "末段以平均每晚至少 12 人为条件，六周是试行期限。"
+      }
+    ],
+    "cues": [
+      0.0,
+      12.79,
+      26.27
+    ],
+    "speechEnd": 39.365
+  },
+  {
+    "id": "cet4-practice-pots",
+    "level": "CET-4",
+    "part": "短文",
+    "title": "The Pots on the Windowsill",
+    "lines": [
+      "When I moved into my first flat, my grandmother sent me three small pots of herbs. I did everything I could to keep them alive. I even bought a little notebook to record how much water I gave them each morning.",
+      "To my surprise, the leaves soon turned yellow. My neighbour, who grew vegetables on his balcony, offered to help. He picked up one of the pots. It was very heavy, although I had not watered it since the previous morning.",
+      "He suggested that I wait until the soil felt dry before adding any water. He also showed me how to lift each pot to check its weight. Within a month, two of the plants had grown new leaves.",
+      "I still use my notebook. But these days I draw the plants in it. Looking closely at the leaves helps me notice small changes that I used to miss."
+    ],
+    "audio": "./audio/cet4-practice-pots.mp3",
+    "questions": [
+      {
+        "id": "cet4-practice-pots-q1",
+        "q": "What did the speaker first use the notebook for?",
+        "options": [
+          "Drawing pictures of a balcony.",
+          "Keeping family recipes.",
+          "Recording the amount of water used.",
+          "Listing herbs to buy."
+        ],
+        "answer": "C",
+        "explain": "开头 record how much water 对应记录浇水量，画画是后来才做的。"
+      },
+      {
+        "id": "cet4-practice-pots-q2",
+        "q": "What did the neighbour notice?",
+        "options": [
+          "A pot was still surprisingly heavy.",
+          "A pot was too small for the plant.",
+          "The speaker had no balcony.",
+          "The herbs received little light."
+        ],
+        "answer": "A",
+        "explain": "第二段的转折在 although 后，隔了一天花盆仍很重。"
+      },
+      {
+        "id": "cet4-practice-pots-q3",
+        "q": "How does drawing help the speaker now?",
+        "options": [
+          "It saves money on books.",
+          "It draws attention to tiny changes.",
+          "It helps identify different herbs.",
+          "It reduces the need for water."
+        ],
+        "answer": "B",
+        "explain": "最后一句说仔细观察叶子能发现之前漏掉的小变化。"
+      }
+    ],
+    "cues": [
+      0.0,
+      13.86,
+      30.13,
+      43.035
+    ],
+    "speechEnd": 53.17
+  },
+  {
+    "id": "cet6-practice-labels",
+    "level": "CET-6",
+    "part": "讲座",
+    "title": "When a Label Becomes a Prediction",
+    "lines": [
+      "Imagine opening a museum guide and finding a gold star beside one of the paintings. Would you spend longer looking at it? At a small gallery where I worked, stars originally indicated works that had attracted the most attention in a survey of visitors.",
+      "Six months later we conducted the survey again. The same paintings dominated the list. That looked like evidence that public taste was remarkably stable, until a colleague pointed out that we had distributed thousands of guides in the meantime.",
+      "To investigate, we printed two editions. A painting marked in one was left unmarked in the other. We handed out the editions alternately, and observers recorded the time visitors spent in front of each painting. We found a sizeable increase in viewing time when a painting carried a star.",
+      "There is an important qualification. Visitors who were asked privately which picture they would take home rarely mentioned the stars. The symbol may have directed their attention without altering their preferences. This distinction matters if a gallery uses viewing time to decide which works to purchase."
+    ],
+    "audio": "./audio/cet6-practice-labels.mp3",
+    "questions": [
+      {
+        "id": "cet6-practice-labels-q1",
+        "q": "What did a gold star originally signify?",
+        "options": [
+          "The artist had received an award.",
+          "The work was a recent acquisition.",
+          "The painting had drawn considerable visitor interest.",
+          "The painting was available for purchase."
+        ],
+        "answer": "C",
+        "explain": "首段 indicated works that had attracted the most attention 说明标记来自参观者调查。"
+      },
+      {
+        "id": "cet6-practice-labels-q2",
+        "q": "Why did the colleague question the initial interpretation?",
+        "options": [
+          "The guides might have influenced visitors' behaviour.",
+          "The second survey used a smaller sample.",
+          "Several paintings had been moved.",
+          "Observers had recorded the wrong time."
+        ],
+        "answer": "A",
+        "explain": "星号本身可能引导行为，第二轮结果无法单独证明品味稳定。"
+      },
+      {
+        "id": "cet6-practice-labels-q3",
+        "q": "How did the researchers test the effect of a star?",
+        "options": [
+          "They removed all labels for six months.",
+          "They asked artists to rank the paintings.",
+          "They compared museums of different sizes.",
+          "They varied the marking of the same painting across guides."
+        ],
+        "answer": "D",
+        "explain": "第三段用两个版本，让同一幅画只在其中一版带星，以比较观看时间。"
+      },
+      {
+        "id": "cet6-practice-labels-q4",
+        "q": "What distinction does the speaker emphasise?",
+        "options": [
+          "Public and private ownership.",
+          "Attention and personal preference.",
+          "Price and artistic reputation.",
+          "First visits and return visits."
+        ],
+        "answer": "B",
+        "explain": "结尾指出停留更久未必更喜欢，购买决策要分清这两件事。"
+      }
+    ],
+    "cues": [
+      0.0,
+      13.86,
+      27.205,
+      43.595
+    ],
+    "speechEnd": 59.455
+  },
+  {
+    "id": "cet6-practice-maps",
+    "level": "CET-6",
+    "part": "短文",
+    "title": "The Roads Missing from a Map",
+    "lines": [
+      "A regional archive recently invited residents to help digitise a collection of nineteenth-century maps. Volunteers were asked to trace the roads in each image. Initially, the project manager assumed that any disagreement between volunteers reflected carelessness or a lack of experience.",
+      "One particular district forced her to reconsider. Several otherwise meticulous volunteers had omitted the same series of narrow tracks. When questioned, they explained that the instructions said roads, and the tracks appeared too narrow to accommodate a carriage.",
+      "Rather than settle the dispute with a single definition, the team allowed volunteers to record a track and attach a note describing the evidence for including it. The system took longer to use, but it preserved information that would otherwise have disappeared.",
+      "A historian later used those notes to investigate how people reached markets on foot. Had the archive retained only routes suitable for vehicles, an entire network of pedestrian connections would have remained invisible."
+    ],
+    "audio": "./audio/cet6-practice-maps.mp3",
+    "questions": [
+      {
+        "id": "cet6-practice-maps-q1",
+        "q": "What did the manager initially attribute disagreements to?",
+        "options": [
+          "Damage to the original maps.",
+          "Errors made by volunteers.",
+          "Changes in local transport.",
+          "A shortage of historical records."
+        ],
+        "answer": "B",
+        "explain": "首段提到负责人起初归因于粗心或缺乏经验，后来才发现分类标准存在歧义。"
+      },
+      {
+        "id": "cet6-practice-maps-q2",
+        "q": "Why did some volunteers exclude narrow tracks?",
+        "options": [
+          "They doubted the maps were authentic.",
+          "They were tracing only modern streets.",
+          "They found the lines hard to distinguish.",
+          "They defined roads in terms of carriage access."
+        ],
+        "answer": "D",
+        "explain": "第二段说志愿者认为路应能通马车，因而排除了过窄的小道。"
+      },
+      {
+        "id": "cet6-practice-maps-q3",
+        "q": "What did the revised system enable a historian to study?",
+        "options": [
+          "How pedestrians travelled to markets.",
+          "Why the district lost its archive.",
+          "How carriage prices were calculated.",
+          "When the roads were first paved."
+        ],
+        "answer": "A",
+        "explain": "末段 reached markets on foot 对应步行去市场的路线。"
+      }
+    ],
+    "cues": [
+      0.0,
+      16.145,
+      31.01,
+      44.455
+    ],
+    "speechEnd": 56.07
+  },
+  {
     "id": "cet4-news-tools",
     "level": "CET-4",
     "part": "短篇新闻",

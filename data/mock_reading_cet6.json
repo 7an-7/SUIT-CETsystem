@@ -1,5 +1,147 @@
 [
   {
+    "id": "cet6-practice-silence",
+    "level": "CET-6",
+    "format": "close",
+    "title": "The Value of an Unsent Message",
+    "passage": [
+      "At a design studio, the introduction of an internal advice platform was accompanied by an unusually precise promise. Within a year, the average time it took a junior designer to obtain help would fall by half. Every request and response carried a time stamp, so evaluating the promise appeared to be a straightforward exercise. By December, the figures suggested that the target had been comfortably exceeded.",
+      "An apprentice who had kept a diary of her first year offered a less cheerful account. Whenever she encountered a problem, she composed a message. Before posting it, she searched previous discussions to make sure nobody had raised an identical question. She then revised her description to demonstrate how much she had already tried. On several occasions, the search took most of the morning. The interval recorded by the platform began only when she pressed 'send'.",
+      "The studio's managers were inclined to treat this preliminary work as a cost. Yet a closer examination of the diary revealed that a substantial proportion of the drafts had never been sent. In the course of specifying precisely what had gone wrong, the apprentice had often discovered the solution herself. Eliminating the interval altogether might therefore have deprived her of a valuable opportunity to learn.",
+      "There was, however, a second category of abandoned drafts. The apprentice had occasionally concluded that a question would expose a gap in her knowledge that colleagues would expect her to have filled. On those occasions she quietly adopted a familiar technique, even when she suspected that another approach would produce a better design. The platform recorded neither the unanswered question nor the compromise that followed.",
+      "The studio eventually asked a rotating sample of designers to keep a brief record of unresolved difficulties and to discuss a selection of them in private with a mentor. Participation was voluntary. Managers recognised that a compulsory register of every moment of uncertainty might reproduce the very reluctance they were trying to understand.",
+      "The response-time figure is still published. It tells designers how long a posted request is likely to remain unanswered, a useful consideration when a deadline approaches. What the studio has given up is the assumption that a record of messages can, on its own, reveal how readily people obtain the help they need."
+    ],
+    "questions": [
+      {
+        "q": "What made the studio’s original promise seem easy to evaluate?",
+        "options": [
+          "The studio employed few junior designers.",
+          "An apprentice had agreed to keep a diary.",
+          "The platform recorded the timing of exchanges.",
+          "The requests concerned similar technical problems."
+        ],
+        "answer": "C",
+        "explain": "第 1 段的 time stamp 让请求到回复的间隔容易计算，日记是在下一段才引入的另一类证据。"
+      },
+      {
+        "q": "What limitation of the platform is illustrated by the apprentice’s morning searches?",
+        "options": [
+          "It excluded the time spent preparing a request.",
+          "It failed to identify repeated requests.",
+          "It discouraged people from using old replies.",
+          "It measured only messages posted in the morning."
+        ],
+        "answer": "A",
+        "explain": "第 2 段 only when ... pressed ‘send’ 限定了计时起点，前期准备不在统计内。"
+      },
+      {
+        "q": "Why might removing all preliminary work be undesirable?",
+        "options": [
+          "Senior designers would have to keep their own diaries.",
+          "The studio would lose access to past discussions.",
+          "Apprentices would no longer meet their deadlines.",
+          "Formulating a problem sometimes led to its solution."
+        ],
+        "answer": "D",
+        "explain": "第 3 段 specifying precisely 与 formulating 同义，表达问题有时就是解决问题的过程。"
+      },
+      {
+        "q": "What motivated the decision to make the new record voluntary?",
+        "options": [
+          "A lack of staff to read the records.",
+          "Concern that mandatory reporting could inhibit openness.",
+          "A desire to limit participation to senior employees.",
+          "The cost of providing access to a mentor."
+        ],
+        "answer": "B",
+        "explain": "第 5 段指出强制记录会重现原有顾虑，反而让员工不愿暴露困难。"
+      },
+      {
+        "q": "What conclusion does the author draw about response time?",
+        "options": [
+          "It should be replaced with a count of drafts.",
+          "It is valuable only for assessing apprentices.",
+          "It answers a narrower question than the studio first assumed.",
+          "It provides a reliable measure of design quality."
+        ],
+        "answer": "C",
+        "explain": "末段承认它能估计发出请求后的等待时间，同时限定其解释范围。"
+      }
+    ]
+  },
+  {
+    "id": "cet6-practice-seeds",
+    "level": "CET-6",
+    "format": "close",
+    "title": "Seeds with a Biography",
+    "passage": [
+      "When a coastal town established a community seed exchange, its organisers expected the main challenge to be keeping the seeds dry. They bought airtight containers, installed shelves away from the windows and devised an elaborate system of coloured labels. Within a season a different problem had emerged. Three envelopes bearing the same local name for a bean produced plants that differed markedly in height, colour and the time at which they flowered.",
+      "A visiting botanist suggested assigning a separate number to every donation. This would make it possible to trace each sample back to its source, even if its popular name changed. Some gardeners objected that the numbers would make the collection unintelligible to the very people who had built it. A name might recall the family who had saved the seeds through a particularly wet decade or the dish for which the beans were traditionally grown.",
+      "The compromise was to retain both identifiers and invite donors to describe the conditions under which they selected seed. One gardener, for instance, habitually saved beans from the first plants to mature because autumn storms often flooded her plot. Another preferred plants that matured gradually, enabling him to pick modest quantities over several weeks. Neither had set out to develop a distinctive variety. Repeated choices had nevertheless favoured different characteristics.",
+      "These accounts proved useful when a school requested a bean that pupils could harvest before the summer holiday. A catalogue listing the average time to maturity would have offered a starting point. The donor's account supplied an additional clue about the pressure under which the plants had been selected. The school tried two samples side by side and kept its own observations.",
+      "It would be tempting to present the exchange as proof that personal recollections can substitute for controlled trials. The organisers are more cautious. Memories are selective, growing conditions vary, and the earliest plant in one garden may owe its advantage to a sheltered position. The accounts are particularly productive when they suggest a comparison that nobody would otherwise have thought worth making.",
+      "The collection now includes a space for reports from recipients. In effect, an envelope can acquire a history after it leaves the shelf. Its number allows later observations to be associated with a particular donation, while its name gives gardeners a reason to recognise it and contribute to the record."
+    ],
+    "questions": [
+      {
+        "q": "What unexpected difficulty arose in the first season?",
+        "options": [
+          "The storage containers admitted moisture.",
+          "The exchange ran out of shelf space.",
+          "Donors used different names for the same family.",
+          "A single name covered plants with distinct characteristics."
+        ],
+        "answer": "D",
+        "explain": "首段三个同名信封种出的豆子在高度、颜色、花期上差异明显。"
+      },
+      {
+        "q": "Why did some gardeners resist the botanist’s proposal?",
+        "options": [
+          "They regarded the beans as private property.",
+          "They valued the associations conveyed by familiar names.",
+          "They doubted the accuracy of the coloured labels.",
+          "They wanted to prevent donations from being traced."
+        ],
+        "answer": "B",
+        "explain": "第 2 段列举家族记忆与传统菜肴，说明名称包含编号不能传达的地方经验。"
+      },
+      {
+        "q": "What is illustrated by the two donors’ selection habits?",
+        "options": [
+          "Routine decisions can unintentionally favour different traits.",
+          "Flooding invariably produces slow-growing beans.",
+          "Gardeners prefer to harvest their entire crop at once.",
+          "New varieties depend on formal breeding programmes."
+        ],
+        "answer": "A",
+        "explain": "第 3 段 Neither ... nevertheless 构成转折，日常选种无意间保留了不同性状。"
+      },
+      {
+        "q": "How do the organisers view personal accounts?",
+        "options": [
+          "As a way of guaranteeing an early harvest.",
+          "As an explanation for every variation in growth.",
+          "As a source of ideas for comparisons to be tested.",
+          "As a more precise alternative to experimental data."
+        ],
+        "answer": "C",
+        "explain": "第 5 段先说明回忆的局限，再肯定其提出可检验比较的价值。"
+      },
+      {
+        "q": "What is the advantage of retaining both names and numbers?",
+        "options": [
+          "It removes the need to collect further reports.",
+          "It establishes which donor has the highest yield.",
+          "It enables the exchange to standardise growing conditions.",
+          "It combines traceability with encouragement to participate."
+        ],
+        "answer": "D",
+        "explain": "末段分别说明编号关联来源、名称促进认领与记录，D 概括了两方面。"
+      }
+    ]
+  },
+  {
     "id": "cet6-energy-savings",
     "level": "CET-6",
     "format": "bank",
