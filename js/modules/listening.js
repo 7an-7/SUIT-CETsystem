@@ -6,6 +6,7 @@ import { gradeObjective, objectiveMistakes } from '../utils/objective.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { tokenizeText, computeDiff } from '../utils/word-diff.js';
 import { practiceNav, PRACTICE_NAV_STYLE } from '../utils/practice-nav.js';
+import { reviewWords } from '../utils/review-words.js';
 import { createLocalEnglishUtterance } from '../utils/local-speech.js';
 
 export const meta = { title: '听力', path: '/listening' };
@@ -674,6 +675,7 @@ function renderListening(container, exercises, exercise) {
   const nav = practiceNav(page.querySelector('.practice-nav'), items, attempt.answers, page.querySelector('.listen-score'));
   function showResult(record) {
     nav.grade(record.answers);
+    reviewWords(page.querySelector('.practice-nav'), exercise);
     for (const { question, card, explain } of items) {
       card.disabled = true;
       const picked = record.answers[question.id];

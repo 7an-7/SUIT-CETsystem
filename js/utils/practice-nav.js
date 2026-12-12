@@ -58,4 +58,8 @@ export const PRACTICE_NAV_STYLE = `
 .practice-nav [data-result="正确"] { color:var(--color-success); border-color:currentColor; }
 .practice-nav [data-result="错误"] { color:var(--color-danger); border-color:currentColor; }
 .practice-nav [data-result="未答"] { border-style:dashed; border-color:var(--color-text-soft); }
+.practice-words { padding:14px 18px; font-size:14px; }
+.practice-words summary, .practice-words a, .practice-words [aria-pressed="true"] { color:var(--color-primary-deep); cursor:pointer; }
+.practice-words div { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:10px 0; }
+.practice-words .btn { padding:8px 14px; font-size:13px; }
 `;

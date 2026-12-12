@@ -4,7 +4,7 @@ import { loadWords } from '../utils/practice-data.js';
 import { dueForReview, recordWord } from '../utils/study-progress.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { createLocalEnglishUtterance } from '../utils/local-speech.js';
-
+import { savedWordButton } from '../utils/review-words.js';
 import { dailyWords, DEFAULT_PLAN } from '../utils/daily-plan.js';
 
 export const meta = { title: '背单词', path: '/vocab' };
@@ -27,7 +27,7 @@ const STYLES = `
   .vocab-quiz .answer-option.vocab-key { border-color: var(--color-success); background: rgba(50,190,130,.12); }
   .vocab-quiz .answer-option.vocab-miss { border-color: var(--color-danger); }
   .vocab-quiz .vocab-feedback:empty { display: none; }
-  .vocab-page .vocab-saved { color: var(--color-primary-deep); }
+  .vocab-actions [aria-pressed="true"] { color: var(--color-primary-deep); }
   .vocab-modes { display: flex; flex-wrap: wrap; gap: 6px; }
   @media(max-width: 640px) {
     .vocab-modes { width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -292,7 +292,7 @@ export async function render(container) {
 
   const plan = getState().plan || DEFAULT_PLAN;
   const params = new URLSearchParams(window.location.hash.split('?')[1]);
-  level.value = plan.level;
+  level.value = ['CET-4', 'CET-6'].includes(params.get('level')) ? params.get('level') : plan.level;
   let mode = modes.find((entry) => entry.dataset.view === params.get('mode'))?.dataset.view || 'cards';
   let shown = BATCH_SIZE;
   let quiz = [];
@@ -312,23 +312,10 @@ export async function render(container) {
   }
 
   function bookmark(word) {
-    const control = button('', () => {
-      update('vocab', (data) => {
-        const ids = new Set(data.savedIds);
-        if (ids.has(word.id)) ids.delete(word.id);
-        else ids.add(word.id);
-        return { ...data, savedIds: [...ids] };
-      });
-      sync();
-      if (mode === 'saved') showCards();
+    const control = savedWordButton(word.id, () => {
+      if (mode === 'saved' && list.classList.contains('vocab-grid')) showCards();
     });
-    function sync() {
-      const saved = vocabState().savedIds?.includes(word.id) || false;
-      control.textContent = saved ? '★ 已收藏' : '☆ 加入生词本';
-      control.classList.toggle('vocab-saved', saved);
-      control.setAttribute('aria-pressed', String(saved));
-    }
-    sync();
+    control.classList.add('vocab-btn');
     return control;
   }
 

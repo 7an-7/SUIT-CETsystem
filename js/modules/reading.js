@@ -1,6 +1,7 @@
 import { ALPHABETICAL_ANSWER_LABELS, createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { CountdownTimer } from '../utils/timer.js';
 import { practiceNav, PRACTICE_NAV_STYLE } from '../utils/practice-nav.js';
+import { reviewWords } from '../utils/review-words.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 import { LEVEL_NAMES, READING_FORMATS as FORMATS, loadReadingExercises, selectedExercise } from '../utils/practice-data.js';
 import { getState, setState, update } from '../store.js';
@@ -522,6 +523,7 @@ function renderQuiz(container, exercises, data) {
 
   function showResults({ answers, result }) {
     nav.grade(answers);
+    reviewWords(page.querySelector('.practice-nav'), data);
     items.forEach(({ id, root, card, question, explain }) => {
       const answer = normalizeAnswer(question.answer);
       const picked = normalizeAnswer(answers[id]);

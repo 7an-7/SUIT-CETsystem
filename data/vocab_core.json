@@ -854,5 +854,749 @@
     "pos": "n.",
     "meaning": "脆弱性；易受影响程度",
     "example": "Heat maps alone cannot show the vulnerability of every household."
+  },
+  {
+    "id": "cet4-average",
+    "level": "CET-4",
+    "word": "average",
+    "pos": "n./adj.",
+    "meaning": "平均数；平均的",
+    "example": "An average of twelve passengers took the late bus."
+  },
+  {
+    "id": "cet4-continue",
+    "level": "CET-4",
+    "word": "continue",
+    "pos": "v.",
+    "meaning": "继续；延续",
+    "example": "The service will continue throughout the winter."
+  },
+  {
+    "id": "cet4-passenger",
+    "level": "CET-4",
+    "word": "passenger",
+    "pos": "n.",
+    "meaning": "乘客；旅客",
+    "example": "Each passenger may carry one small bag."
+  },
+  {
+    "id": "cet4-record",
+    "level": "CET-4",
+    "word": "record",
+    "pos": "v./n.",
+    "meaning": "记录；档案",
+    "example": "Please record the temperature twice a day."
+  },
+  {
+    "id": "cet4-soil",
+    "level": "CET-4",
+    "word": "soil",
+    "pos": "n.",
+    "meaning": "土壤；土地",
+    "example": "Some plants grow well in dry soil."
+  },
+  {
+    "id": "cet4-previous",
+    "level": "CET-4",
+    "word": "previous",
+    "pos": "adj.",
+    "meaning": "先前的；上一次的",
+    "example": "We compared the figures with those from the previous year."
+  },
+  {
+    "id": "cet4-weight",
+    "level": "CET-4",
+    "word": "weight",
+    "pos": "n.",
+    "meaning": "重量；分量",
+    "example": "The weight of the box surprised me."
+  },
+  {
+    "id": "cet4-closely",
+    "level": "CET-4",
+    "word": "closely",
+    "pos": "adv.",
+    "meaning": "仔细地；密切地",
+    "example": "Look closely at the leaves for signs of damage."
+  },
+  {
+    "id": "cet4-unexpected",
+    "level": "CET-4",
+    "word": "unexpected",
+    "pos": "adj.",
+    "meaning": "意想不到的",
+    "example": "Her question led to an unexpected discovery."
+  },
+  {
+    "id": "cet4-diagram",
+    "level": "CET-4",
+    "word": "diagram",
+    "pos": "n.",
+    "meaning": "图示；示意图",
+    "example": "The diagram shows how water moves through the plant."
+  },
+  {
+    "id": "cet4-immediately",
+    "level": "CET-4",
+    "word": "immediately",
+    "pos": "adv.",
+    "meaning": "立刻；紧接着",
+    "example": "The driver stopped immediately."
+  },
+  {
+    "id": "cet4-explanation",
+    "level": "CET-4",
+    "word": "explanation",
+    "pos": "n.",
+    "meaning": "解释；说明",
+    "example": "The teacher offered a simpler explanation."
+  },
+  {
+    "id": "cet4-obvious",
+    "level": "CET-4",
+    "word": "obvious",
+    "pos": "adj.",
+    "meaning": "明显的；显然的",
+    "example": "The solution was obvious once we saw the map."
+  },
+  {
+    "id": "cet4-measure",
+    "level": "CET-4",
+    "word": "measure",
+    "pos": "v./n.",
+    "meaning": "测量；措施",
+    "example": "How can we measure the success of the project?"
+  },
+  {
+    "id": "cet4-label",
+    "level": "CET-4",
+    "word": "label",
+    "pos": "v./n.",
+    "meaning": "标注；标签",
+    "example": "Label the parts of the machine before taking it apart."
+  },
+  {
+    "id": "cet4-discuss",
+    "level": "CET-4",
+    "word": "discuss",
+    "pos": "v.",
+    "meaning": "讨论",
+    "example": "We met to discuss the results."
+  },
+  {
+    "id": "cet4-prefer",
+    "level": "CET-4",
+    "word": "prefer",
+    "pos": "v.",
+    "meaning": "更喜欢；偏好",
+    "example": "I prefer a quiet seat by the window."
+  },
+  {
+    "id": "cet4-interrupt",
+    "level": "CET-4",
+    "word": "interrupt",
+    "pos": "v.",
+    "meaning": "打断；中断",
+    "example": "I waited for a pause so I would not interrupt her."
+  },
+  {
+    "id": "cet4-entrance",
+    "level": "CET-4",
+    "word": "entrance",
+    "pos": "n.",
+    "meaning": "入口；进入",
+    "example": "Please meet me at the main entrance."
+  },
+  {
+    "id": "cet4-assistant",
+    "level": "CET-4",
+    "word": "assistant",
+    "pos": "n.",
+    "meaning": "助手；助理",
+    "example": "The assistant showed us how to use the printer."
+  },
+  {
+    "id": "cet4-suggest",
+    "level": "CET-4",
+    "word": "suggest",
+    "pos": "v.",
+    "meaning": "建议；表明",
+    "example": "The figures suggest that demand is growing."
+  },
+  {
+    "id": "cet4-replaceable",
+    "level": "CET-4",
+    "word": "replaceable",
+    "pos": "adj.",
+    "meaning": "可替换的",
+    "example": "The lamp has a replaceable battery."
+  },
+  {
+    "id": "cet4-temporary",
+    "level": "CET-4",
+    "word": "temporary",
+    "pos": "adj.",
+    "meaning": "临时的；暂时的",
+    "example": "The team built a temporary bridge."
+  },
+  {
+    "id": "cet4-ordinary",
+    "level": "CET-4",
+    "word": "ordinary",
+    "pos": "adj.",
+    "meaning": "普通的；平常的",
+    "example": "An ordinary classroom became a small theatre."
+  },
+  {
+    "id": "cet4-branch",
+    "level": "CET-4",
+    "word": "branch",
+    "pos": "n.",
+    "meaning": "分部；树枝",
+    "example": "The library opened a new branch near the park."
+  },
+  {
+    "id": "cet4-resident",
+    "level": "CET-4",
+    "word": "resident",
+    "pos": "n.",
+    "meaning": "居民；住户",
+    "example": "Every resident received a copy of the guide."
+  },
+  {
+    "id": "cet4-decide",
+    "level": "CET-4",
+    "word": "decide",
+    "pos": "v.",
+    "meaning": "决定；选定",
+    "example": "We need to decide which route to take."
+  },
+  {
+    "id": "cet4-collect",
+    "level": "CET-4",
+    "word": "collect",
+    "pos": "v.",
+    "meaning": "收集；领取",
+    "example": "You can collect your ticket at the desk."
+  },
+  {
+    "id": "cet4-repair",
+    "level": "CET-4",
+    "word": "repair",
+    "pos": "v./n.",
+    "meaning": "修理；修补",
+    "example": "A student helped me repair my bike."
+  },
+  {
+    "id": "cet4-waste",
+    "level": "CET-4",
+    "word": "waste",
+    "pos": "n./v.",
+    "meaning": "废弃物；浪费",
+    "example": "The new menu reduced food waste."
+  },
+  {
+    "id": "cet4-confident",
+    "level": "CET-4",
+    "word": "confident",
+    "pos": "adj.",
+    "meaning": "有信心的；确信的",
+    "example": "I feel confident about the interview."
+  },
+  {
+    "id": "cet4-advice",
+    "level": "CET-4",
+    "word": "advice",
+    "pos": "n.",
+    "meaning": "建议；忠告",
+    "example": "She gave me useful advice on choosing a course."
+  },
+  {
+    "id": "cet4-reduce",
+    "level": "CET-4",
+    "word": "reduce",
+    "pos": "v.",
+    "meaning": "减少；降低",
+    "example": "Sharing a ride can reduce travel costs."
+  },
+  {
+    "id": "cet4-increase",
+    "level": "CET-4",
+    "word": "increase",
+    "pos": "v./n.",
+    "meaning": "增加；增长",
+    "example": "The town saw an increase in visitors."
+  },
+  {
+    "id": "cet4-route",
+    "level": "CET-4",
+    "word": "route",
+    "pos": "n.",
+    "meaning": "路线；途径",
+    "example": "This route takes us past the old market."
+  },
+  {
+    "id": "cet4-remaining",
+    "level": "CET-4",
+    "word": "remaining",
+    "pos": "adj.",
+    "meaning": "剩下的；剩余的",
+    "example": "We spent the remaining money on books."
+  },
+  {
+    "id": "cet4-conversation",
+    "level": "CET-4",
+    "word": "conversation",
+    "pos": "n.",
+    "meaning": "谈话；交谈",
+    "example": "Their conversation turned to the coming exam."
+  },
+  {
+    "id": "cet4-unwilling",
+    "level": "CET-4",
+    "word": "unwilling",
+    "pos": "adj.",
+    "meaning": "不愿意的",
+    "example": "The speaker was unwilling to answer personal questions."
+  },
+  {
+    "id": "cet4-memory",
+    "level": "CET-4",
+    "word": "memory",
+    "pos": "n.",
+    "meaning": "记忆；回忆",
+    "example": "The smell brought back a childhood memory."
+  },
+  {
+    "id": "cet4-gradually",
+    "level": "CET-4",
+    "word": "gradually",
+    "pos": "adv.",
+    "meaning": "逐渐地",
+    "example": "The room gradually grew quieter."
+  },
+  {
+    "id": "cet4-recommend",
+    "level": "CET-4",
+    "word": "recommend",
+    "pos": "v.",
+    "meaning": "推荐；建议",
+    "example": "Could you recommend a reliable dictionary?"
+  },
+  {
+    "id": "cet4-concentrate",
+    "level": "CET-4",
+    "word": "concentrate",
+    "pos": "v.",
+    "meaning": "集中注意力",
+    "example": "I find it easier to concentrate in the morning."
+  },
+  {
+    "id": "cet4-responsible",
+    "level": "CET-4",
+    "word": "responsible",
+    "pos": "adj.",
+    "meaning": "负责的；有责任的",
+    "example": "Who is responsible for opening the hall?"
+  },
+  {
+    "id": "cet6-precise",
+    "level": "CET-6",
+    "word": "precise",
+    "pos": "adj.",
+    "meaning": "精确的；明确的",
+    "example": "The editor asked for a more precise description."
+  },
+  {
+    "id": "cet6-interval",
+    "level": "CET-6",
+    "word": "interval",
+    "pos": "n.",
+    "meaning": "间隔；间歇",
+    "example": "There was a short interval between the two talks."
+  },
+  {
+    "id": "cet6-apprentice",
+    "level": "CET-6",
+    "word": "apprentice",
+    "pos": "n.",
+    "meaning": "学徒；见习人员",
+    "example": "An apprentice kept a diary of the work."
+  },
+  {
+    "id": "cet6-identical",
+    "level": "CET-6",
+    "word": "identical",
+    "pos": "adj.",
+    "meaning": "完全相同的",
+    "example": "The samples looked identical under ordinary light."
+  },
+  {
+    "id": "cet6-demonstrate",
+    "level": "CET-6",
+    "word": "demonstrate",
+    "pos": "v.",
+    "meaning": "证明；演示",
+    "example": "Can you demonstrate how the device works?"
+  },
+  {
+    "id": "cet6-substantial",
+    "level": "CET-6",
+    "word": "substantial",
+    "pos": "adj.",
+    "meaning": "大量的；可观的",
+    "example": "The change produced substantial savings."
+  },
+  {
+    "id": "cet6-proportion",
+    "level": "CET-6",
+    "word": "proportion",
+    "pos": "n.",
+    "meaning": "比例；部分",
+    "example": "A small proportion of the students chose evening classes."
+  },
+  {
+    "id": "cet6-deprive",
+    "level": "CET-6",
+    "word": "deprive",
+    "pos": "v.",
+    "meaning": "剥夺；使丧失",
+    "example": "Noise can deprive residents of sleep."
+  },
+  {
+    "id": "cet6-compromise",
+    "level": "CET-6",
+    "word": "compromise",
+    "pos": "n./v.",
+    "meaning": "妥协；折中",
+    "example": "The two sides finally reached a compromise."
+  },
+  {
+    "id": "cet6-compulsory",
+    "level": "CET-6",
+    "word": "compulsory",
+    "pos": "adj.",
+    "meaning": "强制的；必修的",
+    "example": "Attendance is compulsory for new members."
+  },
+  {
+    "id": "cet6-reluctance",
+    "level": "CET-6",
+    "word": "reluctance",
+    "pos": "n.",
+    "meaning": "不情愿；犹豫",
+    "example": "The manager understood her reluctance to speak."
+  },
+  {
+    "id": "cet6-voluntary",
+    "level": "CET-6",
+    "word": "voluntary",
+    "pos": "adj.",
+    "meaning": "自愿的；志愿的",
+    "example": "Participation in the study was voluntary."
+  },
+  {
+    "id": "cet6-unresolved",
+    "level": "CET-6",
+    "word": "unresolved",
+    "pos": "adj.",
+    "meaning": "未解决的",
+    "example": "Several questions remain unresolved."
+  },
+  {
+    "id": "cet6-retain",
+    "level": "CET-6",
+    "word": "retain",
+    "pos": "v.",
+    "meaning": "保留；保持",
+    "example": "The new design will retain the original entrance."
+  },
+  {
+    "id": "cet6-trace",
+    "level": "CET-6",
+    "word": "trace",
+    "pos": "v./n.",
+    "meaning": "追溯；痕迹",
+    "example": "We can trace the seeds back to their source."
+  },
+  {
+    "id": "cet6-distinctive",
+    "level": "CET-6",
+    "word": "distinctive",
+    "pos": "adj.",
+    "meaning": "独特的；有特色的",
+    "example": "The building has a distinctive curved roof."
+  },
+  {
+    "id": "cet6-recipient",
+    "level": "CET-6",
+    "word": "recipient",
+    "pos": "n.",
+    "meaning": "接收者；受赠人",
+    "example": "Each recipient received a personal letter."
+  },
+  {
+    "id": "cet6-selective",
+    "level": "CET-6",
+    "word": "selective",
+    "pos": "adj.",
+    "meaning": "有选择的；选择性的",
+    "example": "We must be selective about what we record."
+  },
+  {
+    "id": "cet6-comparison",
+    "level": "CET-6",
+    "word": "comparison",
+    "pos": "n.",
+    "meaning": "比较；对照",
+    "example": "The chart allows a direct comparison between years."
+  },
+  {
+    "id": "cet6-substitute",
+    "level": "CET-6",
+    "word": "substitute",
+    "pos": "v./n.",
+    "meaning": "代替；替代品",
+    "example": "They used beans as a substitute for meat."
+  },
+  {
+    "id": "cet6-observation",
+    "level": "CET-6",
+    "word": "observation",
+    "pos": "n.",
+    "meaning": "观察；观察记录",
+    "example": "One careful observation changed the direction of the study."
+  },
+  {
+    "id": "cet6-elaborate",
+    "level": "CET-6",
+    "word": "elaborate",
+    "pos": "adj.",
+    "meaning": "精心设计的；复杂的",
+    "example": "The team devised an elaborate system of labels."
+  },
+  {
+    "id": "cet6-markedly",
+    "level": "CET-6",
+    "word": "markedly",
+    "pos": "adv.",
+    "meaning": "显著地；明显地",
+    "example": "The results differed markedly from our predictions."
+  },
+  {
+    "id": "cet6-qualification",
+    "level": "CET-6",
+    "word": "qualification",
+    "pos": "n.",
+    "meaning": "限定条件；资格",
+    "example": "Her claim needs one important qualification."
+  },
+  {
+    "id": "cet6-stable",
+    "level": "CET-6",
+    "word": "stable",
+    "pos": "adj.",
+    "meaning": "稳定的",
+    "example": "Demand remained stable throughout the year."
+  },
+  {
+    "id": "cet6-conduct",
+    "level": "CET-6",
+    "word": "conduct",
+    "pos": "v.",
+    "meaning": "进行；实施",
+    "example": "The students will conduct a survey."
+  },
+  {
+    "id": "cet6-preference",
+    "level": "CET-6",
+    "word": "preference",
+    "pos": "n.",
+    "meaning": "偏好；偏爱",
+    "example": "The survey showed a preference for quiet spaces."
+  },
+  {
+    "id": "cet6-distinction",
+    "level": "CET-6",
+    "word": "distinction",
+    "pos": "n.",
+    "meaning": "区别；差异",
+    "example": "We must draw a distinction between interest and need."
+  },
+  {
+    "id": "cet6-archive",
+    "level": "CET-6",
+    "word": "archive",
+    "pos": "n./v.",
+    "meaning": "档案馆；存档",
+    "example": "The archive holds maps of the region."
+  },
+  {
+    "id": "cet6-meticulous",
+    "level": "CET-6",
+    "word": "meticulous",
+    "pos": "adj.",
+    "meaning": "一丝不苟的",
+    "example": "She kept meticulous records of each donation."
+  },
+  {
+    "id": "cet6-omit",
+    "level": "CET-6",
+    "word": "omit",
+    "pos": "v.",
+    "meaning": "省略；遗漏",
+    "example": "Do not omit the date from your report."
+  },
+  {
+    "id": "cet6-accommodate",
+    "level": "CET-6",
+    "word": "accommodate",
+    "pos": "v.",
+    "meaning": "容纳；适应",
+    "example": "The hall can accommodate two hundred people."
+  },
+  {
+    "id": "cet6-dispute",
+    "level": "CET-6",
+    "word": "dispute",
+    "pos": "n./v.",
+    "meaning": "争议；质疑",
+    "example": "The two groups resolved their dispute."
+  },
+  {
+    "id": "cet6-preserve",
+    "level": "CET-6",
+    "word": "preserve",
+    "pos": "v.",
+    "meaning": "保存；保护",
+    "example": "The project aims to preserve local knowledge."
+  },
+  {
+    "id": "cet6-pedestrian",
+    "level": "CET-6",
+    "word": "pedestrian",
+    "pos": "n./adj.",
+    "meaning": "行人；步行的",
+    "example": "The council opened a new pedestrian bridge."
+  },
+  {
+    "id": "cet6-network",
+    "level": "CET-6",
+    "word": "network",
+    "pos": "n.",
+    "meaning": "网络；关系网",
+    "example": "A network of paths connects the villages."
+  },
+  {
+    "id": "cet6-interpretive",
+    "level": "CET-6",
+    "word": "interpretive",
+    "pos": "adj.",
+    "meaning": "解释性的",
+    "example": "The museum added interpretive notes to the display."
+  },
+  {
+    "id": "cet6-fluctuate",
+    "level": "CET-6",
+    "word": "fluctuate",
+    "pos": "v.",
+    "meaning": "波动；起伏",
+    "example": "Ticket prices fluctuate with demand."
+  },
+  {
+    "id": "cet6-negligible",
+    "level": "CET-6",
+    "word": "negligible",
+    "pos": "adj.",
+    "meaning": "微不足道的",
+    "example": "The difference between the two groups was negligible."
+  },
+  {
+    "id": "cet6-anticipate",
+    "level": "CET-6",
+    "word": "anticipate",
+    "pos": "v.",
+    "meaning": "预期；预料",
+    "example": "The designers failed to anticipate the delay."
+  },
+  {
+    "id": "cet6-rigorous",
+    "level": "CET-6",
+    "word": "rigorous",
+    "pos": "adj.",
+    "meaning": "严谨的；严格的",
+    "example": "The proposal requires rigorous testing."
+  },
+  {
+    "id": "cet6-generate",
+    "level": "CET-6",
+    "word": "generate",
+    "pos": "v.",
+    "meaning": "产生；引起",
+    "example": "The exhibition helped generate public interest."
+  },
+  {
+    "id": "cet6-explicit",
+    "level": "CET-6",
+    "word": "explicit",
+    "pos": "adj.",
+    "meaning": "明确的；清楚的",
+    "example": "Volunteers asked for more explicit instructions."
+  },
+  {
+    "id": "cet6-subsequently",
+    "level": "CET-6",
+    "word": "subsequently",
+    "pos": "adv.",
+    "meaning": "随后；后来",
+    "example": "The results were subsequently confirmed by another team."
+  },
+  {
+    "id": "cet6-extension",
+    "level": "CET-6",
+    "word": "extension",
+    "pos": "n.",
+    "meaning": "延长；扩展",
+    "example": "The library announced an extension of its opening hours."
+  },
+  {
+    "id": "cet6-closure",
+    "level": "CET-6",
+    "word": "closure",
+    "pos": "n.",
+    "meaning": "关闭；停业",
+    "example": "The closure of the main road affected local shops."
+  },
+  {
+    "id": "cet6-demand",
+    "level": "CET-6",
+    "word": "demand",
+    "pos": "n./v.",
+    "meaning": "需求；要求",
+    "example": "Demand for evening classes has risen sharply."
+  },
+  {
+    "id": "cet6-reflective",
+    "level": "CET-6",
+    "word": "reflective",
+    "pos": "adj.",
+    "meaning": "反光的；深思的",
+    "example": "A reflective surface can redirect light."
+  },
+  {
+    "id": "cet6-merely",
+    "level": "CET-6",
+    "word": "merely",
+    "pos": "adv.",
+    "meaning": "仅仅；只不过",
+    "example": "Do not select a measure merely because it is available."
+  },
+  {
+    "id": "cet6-combine",
+    "level": "CET-6",
+    "word": "combine",
+    "pos": "v.",
+    "meaning": "结合；合并",
+    "example": "The researchers combine interviews with direct observation."
   }
 ]
