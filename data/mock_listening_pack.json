@@ -9,7 +9,7 @@
       "The idea came from residents who said that buying a tool for one job was expensive and took up storage space. Library staff chose simple items that people could use safely after reading a short guide.",
       "The service has twenty tool kits. Borrowers must book online and pick them up from the main branch. The library will use the first three months to decide which items to add."
     ],
-    "audio": "./audio/cet4-news-tools.wav",
+    "audio": "./audio/cet4-news-tools.mp3",
     "questions": [
       {
         "id": "cet4-news-tools-q1",
@@ -40,7 +40,8 @@
       0.0,
       13.89,
       27.48
-    ]
+    ],
+    "speechEnd": 39.97
   },
   {
     "id": "cet4-news-ferry",
@@ -51,7 +52,7 @@
       "The River Lane ferry will use a temporary landing next week while workers replace boards at its usual dock. Boats will leave at their ordinary times, but passengers will board beside the public garden, about five minutes away on foot.",
       "Signs will show the route from the bus stop. Travellers who need step-free access should use the garden gate on King Street, where there is a gentle slope. The ferry company expects to return to its normal landing on Saturday morning."
     ],
-    "audio": "./audio/cet4-news-ferry.wav",
+    "audio": "./audio/cet4-news-ferry.mp3",
     "questions": [
       {
         "id": "cet4-news-ferry-q1",
@@ -81,7 +82,8 @@
     "cues": [
       0.0,
       16.04
-    ]
+    ],
+    "speechEnd": 32.16
   },
   {
     "id": "cet4-news-market",
@@ -93,7 +95,7 @@
       "The pilot accepts only whole fruits and vegetables. Volunteers say this keeps sorting simple and avoids the need for refrigeration. Shopkeepers put the produce into marked boxes before the regular waste collection begins.",
       "In its first month the project supplied about sixty boxes a week. Its organisers plan to add a third collection point after consulting people who live too far from the two current centres."
     ],
-    "audio": "./audio/cet4-news-market.wav",
+    "audio": "./audio/cet4-news-market.mp3",
     "questions": [
       {
         "id": "cet4-news-market-q1",
@@ -136,7 +138,8 @@
       0.0,
       15.815,
       31.725
-    ]
+    ],
+    "speechEnd": 44.515
   },
   {
     "id": "cet4-dialogue-study",
@@ -152,7 +155,7 @@
       "M: I'll change the booking now. Can you also send everyone the slides? Last time one person brought an older version.",
       "W: Sure. I'll share the current file with the meeting details."
     ],
-    "audio": "./audio/cet4-dialogue-study.wav",
+    "audio": "./audio/cet4-dialogue-study.mp3",
     "questions": [
       {
         "id": "cet4-dialogue-study-q1",
@@ -211,7 +214,8 @@
       35.77,
       44.42,
       53.955
-    ]
+    ],
+    "speechEnd": 59.295
   },
   {
     "id": "cet4-dialogue-fair",
@@ -227,7 +231,7 @@
       "W: You can get a free sandwich at the volunteer tent. Bring a reusable bottle, though. The organisers provide water but no disposable cups.",
       "M: Thanks. I'll arrive a little early to ask about the afternoon shift."
     ],
-    "audio": "./audio/cet4-dialogue-fair.wav",
+    "audio": "./audio/cet4-dialogue-fair.mp3",
     "questions": [
       {
         "id": "cet4-dialogue-fair-q1",
@@ -286,7 +290,8 @@
       37.13,
       46.12,
       57.445
-    ]
+    ],
+    "speechEnd": 63.53
   },
   {
     "id": "cet4-passage-sound",
@@ -298,7 +303,7 @@
       "The point of the exercise was to practise paying attention. Back in class, students compared their notes and found that some had described the same sound in very different ways. They tried to explain why their accounts differed. A student who stood near the wall, for instance, heard a bicycle bell bounce back as an echo.",
       "The teacher now repeats the activity at different times of the day. She asks students to write down where they are standing as well as what they hear. The extra information makes the observations easier to compare."
     ],
-    "audio": "./audio/cet4-passage-sound.wav",
+    "audio": "./audio/cet4-passage-sound.mp3",
     "questions": [
       {
         "id": "cet4-passage-sound-q1",
@@ -341,7 +346,8 @@
       0.0,
       23.765,
       46.735
-    ]
+    ],
+    "speechEnd": 61.3
   },
   {
     "id": "cet4-passage-bottles",
@@ -353,7 +359,7 @@
       "The cafe put collection boxes near the lifts on each floor. If customers scanned the code on a box, the deposit was returned to the same account they had used to buy the drink. A member of staff collected the cups at lunchtime and before closing.",
       "The number returned increased. The cafe manager says that the deposit made people intend to return a cup, but placing a box along their usual route made the task easy enough to remember and do."
     ],
-    "audio": "./audio/cet4-passage-bottles.wav",
+    "audio": "./audio/cet4-passage-bottles.mp3",
     "questions": [
       {
         "id": "cet4-passage-bottles-q1",
@@ -396,7 +402,8 @@
       0.0,
       22.795,
       40.015
-    ]
+    ],
+    "speechEnd": 53.325
   },
   {
     "id": "cet4-passage-garden",
@@ -408,7 +415,7 @@
       "At first, children were surprised to see water standing in the garden. A science teacher explained that holding water for a short time was exactly what the garden was designed to do. Staff became concerned only if the water stayed for more than two days, which could mean that an entrance was blocked or the soil was not draining properly.",
       "Students help to maintain the site. After a storm they check for leaves at the entrance and mark the water level on a ruler. Later they return to see how quickly it has fallen. The records give teachers material for lessons about weather and help the caretaker notice slow changes that might otherwise go unnoticed."
     ],
-    "audio": "./audio/cet4-passage-garden.wav",
+    "audio": "./audio/cet4-passage-garden.mp3",
     "questions": [
       {
         "id": "cet4-passage-garden-q1",
@@ -463,7 +470,8 @@
       0.0,
       17.45,
       39.67
-    ]
+    ],
+    "speechEnd": 60.69
   },
   {
     "id": "cet6-dialogue-museum",
@@ -480,7 +488,7 @@
       "W: The ceramics collection would be a good trial. The labels and photographs are already online, so volunteers can see the material we're referring to.",
       "M: And you can measure how long the review takes rather than estimate it on the basis of a much larger collection."
     ],
-    "audio": "./audio/cet6-dialogue-museum.wav",
+    "audio": "./audio/cet6-dialogue-museum.mp3",
     "questions": [
       {
         "id": "cet6-dialogue-museum-q1",
@@ -540,7 +548,8 @@
       45.47,
       54.94,
       65.825
-    ]
+    ],
+    "speechEnd": 72.515
   },
   {
     "id": "cet6-dialogue-remote",
@@ -556,7 +565,7 @@
       "W: Probably. A short extension doesn't help someone who works until nine. We should look at when people can actually arrive, not just the total number of extra hours.",
       "M: I'll ask the union for help, and we can compare bookings with the same weeks before the study room closed."
     ],
-    "audio": "./audio/cet6-dialogue-remote.wav",
+    "audio": "./audio/cet6-dialogue-remote.mp3",
     "questions": [
       {
         "id": "cet6-dialogue-remote-q1",
@@ -615,7 +624,8 @@
       40.42,
       49.66,
       62.5
-    ]
+    ],
+    "speechEnd": 69.69
   },
   {
     "id": "cet6-passage-observers",
@@ -627,7 +637,7 @@
       "To separate the two possibilities, its next reporting form included a space for the amount of time spent at a site. It also allowed people to report a visit during which they saw none of the species under study. This did not turn every report into a controlled survey, but it helped researchers distinguish a place searched without success from one that no one had searched.",
       "The revised project found that repeated visits with no sightings were informative. It also recognised that an absence could not be inferred from an empty part of the map alone."
     ],
-    "audio": "./audio/cet6-passage-observers.wav",
+    "audio": "./audio/cet6-passage-observers.mp3",
     "questions": [
       {
         "id": "cet6-passage-observers-q1",
@@ -670,7 +680,8 @@
       0.0,
       24.485,
       49.14
-    ]
+    ],
+    "speechEnd": 60.775
   },
   {
     "id": "cet6-passage-schedule",
@@ -682,7 +693,7 @@
       "The company added a record of revisions and sent a message to people whose assignments had changed. A new rule required the supervisor to state the effective date in that message. Employees could acknowledge it, allowing supervisors to contact anyone who had not seen an important change.",
       "The number of missed changes fell. The study does not show that paper notices are generally better. It shows that an apparently simple tool can contain a communication practice that disappears when the tool is replaced."
     ],
-    "audio": "./audio/cet6-passage-schedule.wav",
+    "audio": "./audio/cet6-passage-schedule.mp3",
     "questions": [
       {
         "id": "cet6-passage-schedule-q1",
@@ -737,7 +748,8 @@
       0.0,
       31.6,
       51.16
-    ]
+    ],
+    "speechEnd": 66.02
   },
   {
     "id": "cet6-talk-feedback",
@@ -749,7 +761,7 @@
       "One organiser tried collecting a short response at two points in a lecture. She also made it possible to send comments afterwards without giving a name. These changes did not remove every source of bias. They did reveal several practical issues that a final survey had missed, such as the difficulty of reading the first few slides from the back of the room.",
       "When reporting feedback, say who had the opportunity to respond and how many people actually did. A number without those details encourages readers to make a broader claim than the evidence can support."
     ],
-    "audio": "./audio/cet6-talk-feedback.wav",
+    "audio": "./audio/cet6-talk-feedback.mp3",
     "questions": [
       {
         "id": "cet6-talk-feedback-q1",
@@ -792,7 +804,8 @@
       0.0,
       20.105,
       44.66
-    ]
+    ],
+    "speechEnd": 58.4
   },
   {
     "id": "cet6-talk-heat",
@@ -804,7 +817,7 @@
       "For a project intended to protect walkers, researchers can combine local measurements with information about where people stop and how long they wait. This is not always the same information needed by an engineer selecting roofs for reflective paint. A roof map shows important patterns for that purpose, but it leaves out much of the experience on the ground.",
       "The question to ask is what decision a measurement is meant to guide. Starting with the decision helps a team avoid using a number merely because it is readily available."
     ],
-    "audio": "./audio/cet6-talk-heat.wav",
+    "audio": "./audio/cet6-talk-heat.mp3",
     "questions": [
       {
         "id": "cet6-talk-heat-q1",
@@ -847,7 +860,8 @@
       0.0,
       22.82,
       46.595
-    ]
+    ],
+    "speechEnd": 57.465
   },
   {
     "id": "cet6-talk-coast",
@@ -860,7 +874,7 @@
       "The town also included a street beyond the barrier in its comparison. The two locations were not identical, so that comparison could not prove the effect on its own. Together with the tide and wind records, it gave residents a better basis for discussing what the barrier had achieved and which questions remained open.",
       "The lesson is not to wait for a dramatic event before collecting evidence. Regular records give individual observations a context and make the next major event easier to interpret."
     ],
-    "audio": "./audio/cet6-talk-coast.wav",
+    "audio": "./audio/cet6-talk-coast.mp3",
     "questions": [
       {
         "id": "cet6-talk-coast-q1",
@@ -916,6 +930,7 @@
       24.14,
       46.775,
       67.89
-    ]
+    ],
+    "speechEnd": 80.13
   }
 ]

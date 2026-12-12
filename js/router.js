@@ -36,6 +36,9 @@ export function createRouter({ container, nav }) {
       link.classList.toggle('is-active', isActive);
       if (isActive) {
         link.setAttribute('aria-current', 'page');
+        if (nav.scrollWidth > nav.clientWidth) {
+          nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+        }
       } else {
         link.removeAttribute('aria-current');
       }
@@ -102,11 +105,15 @@ export function createRouter({ container, nav }) {
   }
 
   function start() {
-    window.addEventListener('hashchange', renderRoute);
     if (!window.location.hash) {
       window.location.replace(`#${DEFAULT_ROUTE}`);
-      return;
     }
+    let renderedHash = window.location.hash;
+    window.addEventListener('hashchange', () => {
+      if (renderedHash === window.location.hash) return;
+      renderedHash = window.location.hash;
+      renderRoute();
+    });
     renderRoute();
   }
 

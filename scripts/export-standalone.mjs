@@ -46,8 +46,10 @@ export function mediaUrl(url) {
   const file = key(url);
   if (!Object.hasOwn(audio, file)) return url;
   if (!urls.has(file)) {
-    const bytes = Uint8Array.from(atob(audio[file]), (character) => character.charCodeAt(0));
-    urls.set(file, URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' })));
+    const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(audio[file])
+      : Uint8Array.from(atob(audio[file]), (character) => character.charCodeAt(0));
+    const type = file.endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav';
+    urls.set(file, URL.createObjectURL(new Blob([bytes], { type })));
   }
   return urls.get(file);
 }
@@ -55,7 +57,7 @@ export function mediaUrl(url) {
 
 const assets = { data: {}, audio: {} };
 for (const file of await files('data', '.json')) assets.data[file] = await read(file);
-for (const file of await files('audio', '.wav')) {
+for (const file of [...await files('audio', '.mp3'), ...await files('audio', '.wav')]) {
   assets.audio[file] = (await readFile(path.join(root, file))).toString('base64');
 }
 
