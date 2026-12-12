@@ -31,6 +31,16 @@ const STYLES = `
 .mock-review { padding-left: 20px; line-height: 1.6; }
 .mock-review details { margin-bottom: 10px; }
 .mock-text-review { white-space: pre-wrap; }
+.mock-breakdown { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.mock-breakdown a { display:flex; align-items:center; justify-content:space-between; padding:12px 15px; font-size:14px; }
+.mock-breakdown b, .mock-section summary, .mock-review-link { color:var(--color-primary-deep); cursor:pointer; }
+.mock-review li { border-bottom:1px solid var(--color-line); padding:8px 0; }
+.mock-review li:last-child { border:none; }
+.mock-review .mock-incorrect { color:var(--color-danger); }
+@media(min-width:481px) and (max-width:720px) {
+  .mock-sticky { top:142px; }
+  .mock-question { scroll-margin-top:235px; }
+}
 @media (max-width: 520px) {
   .mock-section, .mock-sticky { padding: 13px 14px; }
   .mock-sticky { top: 82px; }
@@ -139,6 +149,7 @@ function renderPaper(container, paper) {
       '开始后按阶段计时。切页或刷新后可续做，计时继续。听力为合成音频，题干随录音播出。'));
     summary.append(button(attempt ? '重新模考' : '开始模考', () => {
       const current = getState().mock?.[level];
+      if (current?.completedAt && !window.confirm('重新模考会替换本页上一次的答卷和解析，历史统计与错题仍保留。确定开始吗？')) return;
       if (!current || current.completedAt) commitTrial(paper, startMock(level, current));
       renderPaper(container, paper);
     }, true));
@@ -160,6 +171,17 @@ function renderPaper(container, paper) {
   }
 
   function advance() {
+    const current = getState().mock?.[level];
+    if (!current || current.id !== attempt.id || current.phase !== attempt.phase) return renderPaper(container, paper);
+    const groups = [[], paper.listening, paper.reading][attempt.phase];
+    const blank = groups.flatMap((group) => group.questions).filter((q) => !current.answers[q.id]).length;
+    const missing = [
+      attempt.phase === 0 && !current.writing.trim() && '作文未写',
+      blank && blank + ' 道选择题未答',
+      attempt.phase === 2 && !current.translation.trim() && '翻译未写',
+    ].filter(Boolean);
+    const notice = missing.length ? missing.join('，') + '。' : '';
+    if (!window.confirm(notice + '结束本阶段后无法返回修改。确定' + action + '吗？')) return;
     const next = change((record) => advanceMock(record, level));
     if (next && next.phase !== attempt.phase) {
       renderPaper(container, paper);
@@ -392,6 +414,30 @@ function buildResult(paper, attempt) {
     element('p', 'mock-note', '听力 ' + result.listening.correct + ' / 25 · 阅读 ' + result.reading.correct + ' / 30 · 用时 ' + CountdownTimer.format(result.duration)),
     element('p', 'mock-note', '客观题按答对题数统计。写作和翻译使用参考答案自评。'),
   );
+  const skills = new Map();
+  for (const group of [...paper.listening, ...paper.reading]) {
+    const name = group.part || READING_FORMATS[group.format].name;
+    const row = skills.get(name) || { correct: 0, total: 0 };
+    const misses = group.questions.filter((q) => attempt.answers[q.id] !== q.answer).length;
+    row.total += group.questions.length;
+    row.correct += group.questions.length - misses;
+    if (!row.href || misses > row.misses) {
+      row.href = '#/' + (group.part ? 'listening' : 'reading') + '?set=' + encodeURIComponent(group.id);
+      row.misses = misses;
+    }
+    skills.set(name, row);
+  }
+  const breakdown = element('div', 'mock-breakdown');
+  const ranked = [...skills].sort(([, a], [, b]) => a.correct / a.total - b.correct / b.total);
+  for (const [name, row] of ranked) {
+    const link = element('a', 'glass-soft', name);
+    link.href = row.href;
+    link.append(element('b', '', row.correct + ' / ' + row.total + ' →'));
+    breakdown.append(link);
+  }
+  summary.append(element('h3', '', '分题型复盘'),
+    element('p', 'mock-note', result.correct < result.total ?
+      '建议先练「' + ranked[0][0] + '」。点击题型回到对应材料，未答题也计入总题数。' : '客观题全部答对，可以继续核对作文和翻译。'), breakdown);
   const range = getEssayRequirements({ title: paper.writing.prompt, level: paper.level });
   const words = countEssayWords(attempt.writing);
   const subject = (kind, text, question) => [
@@ -401,17 +447,25 @@ function buildResult(paper, attempt) {
     element('h3', '', '参考' + (kind === '作文' ? '范文' : '译文')),
     element('p', '', question.reference),
   ];
+  let number = 1;
   const questionReview = (groups) => groups.map((group) => {
     const section = element('section', 'mock-question');
     const list = element('ol', 'mock-review');
+    list.start = number;
     for (const q of group.questions) {
       const item = element('li');
       item.append(element('p', '', q.q));
-      const response = attempt.answers[q.id] || '—';
-      item.append(element('p', 'mock-note', '我的答案 ' + response + ' · 正确答案 ' + q.answer + ' · ' + q.explain));
+      const describe = (key) => key ? key + ' · ' + q.options[ALPHABETICAL_ANSWER_LABELS.indexOf(key)] : '未作答';
+      const response = attempt.answers[q.id];
+      if (response !== q.answer) item.append(element('p', 'mock-incorrect', '我的答案  ' + describe(response)));
+      item.append(element('p', 'mock-note', (response === q.answer ? '答对  ' : '正确答案  ') + describe(q.answer)),
+        element('p', 'mock-note', q.explain));
+      number++;
       list.append(item);
     }
-    section.append(element('h3', '', group.title), list);
+    const link = element('a', 'mock-review-link', group.part ? '重听与听写 →' : '回看原文 →');
+    link.href = '#/' + (group.part ? 'listening' : 'reading') + '?set=' + encodeURIComponent(group.id);
+    section.append(element('h3', '', group.title), link, list);
     return section;
   });
   area.append(

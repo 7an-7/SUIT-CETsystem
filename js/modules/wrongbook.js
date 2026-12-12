@@ -1,6 +1,8 @@
 export const meta = { title: '错题本', path: '/wrongbook' };
 
-import { getState, update } from '../store.js';
+import { getState, setState, update } from '../store.js';
+import { loadReadingExercises, loadListeningExercises } from '../utils/practice-data.js';
+import { recordWord } from '../utils/study-progress.js';
 import { createAnswerCard, readAnswerCard } from '../utils/ui.js';
 import { mergeWrongQuestions } from '../utils/wrong-questions.js';
 
@@ -17,7 +19,14 @@ const FILTERS = ['all', 'vocab', 'reading', 'listening', 'writing'];
 const LEGACY_SOURCES = { reading: './data/mock_reading.json', listening: './data/mock_listening.json' };
 
 const STYLE_TEXT = `
-  .wrong-view { max-width: 820px; }
+  .wrong-view { max-width: 820px; margin-inline:auto; }
+  .wrong-context { margin:12px 0; font-size:14px; line-height:1.8; }
+  .wrong-context summary { color:var(--color-primary-deep); cursor:pointer; }
+  .wrong-context article { max-height:38vh; overflow:auto; padding:0 14px; }
+  .wrong-context audio { width:100%; }
+  .wrong-view .wrong-answer { margin-bottom:8px; }
+  .wrong-view .wrong-item--redo .answer-card { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:14px; }
+  .wrong-view .wrong-empty a { color:var(--color-primary-deep); }
   .wrong-header h2 { margin: 0 0 4px; font-size: 22px; }
   .wrong-header__summary { margin: 0; color: var(--color-muted); font-size: 13px; }
   .wrong-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
@@ -149,6 +158,7 @@ let boundRoot = null;
 let boundHandler = null;
 let renderToken = 0;
 let legacySources = new Map();
+let materials = new Map();
 
 /* ============================ 工具函数 ============================ */
 
@@ -267,13 +277,12 @@ function itemInner(item, mode, detailOpen) {
     </div>
     <p class="wrong-item__q">${escapeHtml(item.question)}</p>
     <p class="wrong-answer">
-      <span>我的答案：<b class="wrong-answer__mine">${escapeHtml(item.userAnswer || '未作答')}</b></span>
-      <span>正确答案：<b class="wrong-answer__key">${escapeHtml(item.answer || '—')}</b></span>
       <span>答错 ${Number.isInteger(item.wrongCount) ? item.wrongCount : 1} 次</span>
+      <span>${source}</span>
     </p>
     ${detail}
     <div class="wrong-actions">
-      <button type="button" class="wrong-btn" data-action="detail">${detailOpen ? '收起详情' : '查看详情'}</button>
+      <button type="button" class="wrong-btn" data-action="detail">${detailOpen ? '收起解析' : '查看答案与解析'}</button>
       <button type="button" class="wrong-btn wrong-btn--primary" data-action="retry"${hasOptions ? '' : ' disabled'}>${hasOptions ? '重新作答' : '缺少选项'}</button>
       <button type="button" class="wrong-btn wrong-btn--danger" data-action="remove">移除</button>
     </div>
@@ -290,9 +299,10 @@ function renderList(container) {
     : `${TYPE_LABELS[currentFilter]}题型：${shown.length} 道错题`;
 
   const listBox = container.querySelector('[data-role="list"]');
+  listBox.querySelectorAll('audio').forEach((audio) => audio.pause());
 
   if (all.length === 0) {
-    listBox.innerHTML = '<div class="wrong-empty">错题本是空的，完成练习后错题会自动收进来～</div>';
+    listBox.innerHTML = '<div class="wrong-empty">还没有待复习的错题。<br><a href="#/home">回到今日计划 →</a></div>';
     return;
   }
   if (shown.length === 0) {
@@ -300,8 +310,8 @@ function renderList(container) {
     return;
   }
 
-  listBox.innerHTML = shown.map((item) => `
-    <article class="wrong-item" data-id="${escapeHtml(item.id)}" data-type="${escapeHtml(item.type)}">
+  listBox.innerHTML = shown.slice().sort((a, b) => (b.wrongCount || 1) - (a.wrongCount || 1)).map((item) => `
+    <article class="wrong-item glass-card" data-id="${escapeHtml(item.id)}" data-type="${escapeHtml(item.type)}">
       ${itemInner(withLegacySource(item), 'view', false)}
     </article>
   `).join('');
@@ -352,9 +362,41 @@ function enterRedo(itemEl, item) {
     presentation: item.presentation,
   });
   itemEl.querySelector('[data-role="retry-card"]').append(card);
+  const source = materials.get(item.sourceId);
+  if (source && source.questions.some((question) => question.id === item.id)) {
+    const context = document.createElement('div');
+    context.className = 'wrong-context';
+    if (item.type === 'listening' && source.audio) {
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.preload = 'metadata';
+      audio.src = source.audio;
+      audio.setAttribute('aria-label', '重听原题');
+      audio.onplay = () => {
+        boundRoot?.querySelectorAll('audio').forEach((track) => { if (audio !== track) track.pause(); });
+      };
+      context.append(audio);
+    }
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = item.type === 'reading' ? '阅读原文' : '查看听力原文';
+    const article = document.createElement('article');
+    article.lang = 'en';
+    for (const line of source.paragraphs || source.lines) {
+      const p = document.createElement('p');
+      p.textContent = line;
+      article.append(p);
+    }
+    details.append(summary, article);
+    details.open = item.type === 'reading';
+    context.append(details);
+    card.before(context);
+  }
+  itemEl.scrollIntoView({ block: 'center' });
 }
 
 function exitRedo(itemEl, item) {
+  itemEl.querySelector('audio')?.pause();
   itemEl.classList.remove('wrong-item--redo');
   itemEl.innerHTML = itemInner(item, 'view', false);
 }
@@ -370,16 +412,22 @@ function submitRetry(itemEl, item, container) {
   }
   hint.hidden = true;
 
-  if (picked === item.answer) {
-    update('wrongQuestions', (list) => list.filter((question) => !isSameQuestion(question, item.id, item.type)));
+  const correct = picked === item.answer;
+  const state = getState();
+  const wrongQuestions = correct
+    ? state.wrongQuestions.filter((question) => !isSameQuestion(question, item.id, item.type))
+    : mergeWrongQuestions(state.wrongQuestions, [{ ...item, userAnswer: picked, wrongCount: 1, createdAt: Date.now() }]);
+  if (item.type === 'vocab') {
+    setState({ wrongQuestions, vocab: recordWord(state.vocab, item.id, correct ? 'correct' : 'wrong') });
+  } else setState({ wrongQuestions });
+  if (correct) {
     showToast(container, '回答正确，已从错题本移除', 'ok');
+    renderList(container);
   } else {
-    update('wrongQuestions', (list) => mergeWrongQuestions(list, [{
-      ...item, userAnswer: picked, wrongCount: 1, createdAt: Date.now(),
-    }]));
-    showToast(container, `回答错误，正确答案是 ${item.answer}，已更新记录`, 'err');
+    exitRedo(itemEl, findItem(item.id, item.type));
+    toggleDetail(itemEl, findItem(item.id, item.type));
+    showToast(container, '本次未答对，已展开解析', 'err');
   }
-  renderList(container);
 }
 
 function removeItem(item, container) {
@@ -439,10 +487,16 @@ export async function render(container) {
   const missingTypes = Object.keys(LEGACY_SOURCES).filter((type) => getAllQuestions().some((item) =>
     item.type === type && (!item.options?.length || !item.analysis || !item.sourceTitle ||
       (type === 'reading' && !item.sourceId))));
-  const sources = await Promise.all(missingTypes.map(loadLegacySource));
+  const types = new Set(getAllQuestions().map((item) => item.type));
+  const [sources, reading, listening] = await Promise.all([
+    Promise.all(missingTypes.map(loadLegacySource)),
+    types.has('reading') ? loadReadingExercises().catch(() => []) : [],
+    types.has('listening') ? loadListeningExercises().catch(() => []) : [],
+  ]);
   if (token !== renderToken) return;
 
   legacySources = new Map(sources);
+  materials = new Map([...reading, ...listening].map((entry) => [entry.id, entry]));
   currentFilter = 'all';
 
   container.innerHTML = `
@@ -468,6 +522,8 @@ export async function render(container) {
 
 export function destroy() {
   renderToken += 1;
+  boundRoot?.querySelectorAll('audio').forEach((audio) => audio.pause());
+  materials.clear();
   legacySources.clear();
   if (boundRoot && boundHandler) boundRoot.removeEventListener('click', boundHandler);
   boundRoot = null;
