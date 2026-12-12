@@ -4,6 +4,7 @@ import { getState, setState, update } from '../store.js';
 import { LEVEL_NAMES, loadListeningExercises, selectedExercise } from '../utils/practice-data.js';
 import { gradeObjective, objectiveMistakes } from '../utils/objective.js';
 import { CountdownTimer } from '../utils/timer.js';
+import { tokenizeText, computeDiff } from '../utils/word-diff.js';
 import { createLocalEnglishUtterance } from '../utils/local-speech.js';
 
 export const meta = { title: '听力', path: '/listening' };
@@ -22,7 +23,21 @@ const STYLES = `
 .listen-track-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .listen-track-controls select { width: auto; }
 .listen-cue { flex-shrink: 0; }
-.listen-cue-row { display: flex; align-items: flex-start; gap: 10px; margin: 9px 0; }
+.listen-cue-row { display: flex; align-items: flex-start; gap: 10px; margin: 9px 0; padding:8px; border-radius:var(--radius-md); }
+.listen-cue-row[aria-current] { background:rgba(117,130,247,.15); }
+.listen-study { display:grid; gap:12px; padding-top:16px; }
+.listen-study[hidden] { display:none; }
+.listen-study textarea { resize:vertical; }
+.listen-study .btn, .listen-track-controls .btn { padding:9px 15px; }
+.listen-study .listen-diff { margin:0; line-height:1.9; font-size:14px; overflow-wrap:anywhere; }
+.listen-diff mark { color:var(--color-danger); background:rgba(235,100,120,.12); border-radius:3px; }
+.listen-study .listen-diff:empty { display:none; }
+.listen-track-controls .listen-player-tip { color:var(--color-text-soft); margin:0; }
+.listen-track-controls select { max-width:100%; }
+.listen-page .listen-picker select { width:100%; }
+.listen-page .listen-player { min-width:0; }
+.listen-page .answer-card { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:660px) { .listen-page .answer-card { grid-template-columns:1fr; } }
 .listen-actions [hidden] { display: none; }
 .listen-page {
   display: flex;
@@ -322,6 +337,139 @@ function stopPlayback() {
   utteranceRef = null;
 }
 
+function attachDictation(player, audio, exercise) {
+  const toggle = document.createElement('button');
+  toggle.className = 'btn btn-ghost';
+  toggle.textContent = '分段精听与听写';
+  toggle.setAttribute('aria-expanded', 'false');
+  player.querySelector('.listen-track-controls').append(toggle);
+  const panel = document.createElement('section');
+  panel.className = 'listen-study';
+  panel.hidden = true;
+  panel.innerHTML = `
+    <div class="listen-track-controls">
+      <select class="glass-input" aria-label="精听段落"></select>
+      <select class="glass-input" aria-label="播放次数">
+        <option value="1">听 1 遍</option><option value="2">听 2 遍</option><option value="3">听 3 遍</option>
+      </select>
+      <button type="button" class="btn btn-primary listen-repeat">播放本段</button>
+      <span class="listen-meta" role="status"></span>
+    </div>
+    <textarea class="glass-input" aria-label="本段听写" rows="3" maxlength="1600" spellcheck="false" placeholder="先听再写，切换段落会保留本页输入。"></textarea>
+    <div class="listen-track-controls">
+      <button type="button" class="btn btn-primary listen-check">核对听写</button>
+      <button type="button" class="btn btn-ghost listen-show">查看本段原文</button>
+      <button type="button" class="btn btn-ghost listen-next">下一段</button>
+    </div>
+    <p class="listen-diff" role="status"></p>`;
+  player.append(panel);
+  const [part, times] = panel.querySelectorAll('select');
+  const input = panel.querySelector('textarea');
+  const repeat = panel.querySelector('.listen-repeat');
+  const next = panel.querySelector('.listen-next');
+  const status = panel.querySelector('.listen-meta');
+  const output = panel.querySelector('.listen-diff');
+  const { lines, cues, speechEnd } = exercise;
+  const drafts = [];
+  const rows = player.parentElement.querySelectorAll('.listen-cue-row');
+  let remaining = 0;
+  let frame = 0;
+  let index = 0;
+  lines.forEach((_, i) => part.add(new Option('第 ' + (i + 1) + ' 段', i)));
+  const transcript = () => lines[index].replace(/^[WM]:\s*/, '');
+  function stop() {
+    cancelAnimationFrame(frame);
+    if (remaining) audio.pause();
+    remaining = 0;
+    repeat.textContent = '播放本段';
+    status.textContent = '';
+  }
+  function monitor() {
+    if (!remaining || !player.isConnected) return;
+    const end = cues[index + 1] ?? speechEnd;
+    if (!audio.seeking && audio.currentTime >= end) {
+      if (remaining === 1) {
+        stop();
+        status.textContent = '本段已播完';
+        return;
+      }
+      remaining--;
+      audio.currentTime = cues[index];
+      status.textContent = '还剩 ' + remaining + ' 遍';
+    }
+    frame = requestAnimationFrame(monitor);
+  }
+  function choose(i) {
+    stop();
+    audio.pause();
+    drafts[index] = input.value;
+    index = i;
+    part.value = String(i);
+    input.value = drafts[i] || '';
+    output.replaceChildren();
+    next.disabled = index === lines.length - 1;
+  }
+  toggle.onclick = () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    toggle.textContent = panel.hidden ? '分段精听与听写' : '收起精听';
+    if (panel.hidden) stop();
+    else choose(index);
+  };
+  part.onchange = () => choose(Number(part.value));
+  times.onchange = stop;
+  next.onclick = () => choose(index + 1);
+  repeat.onclick = () => {
+    if (remaining) return stop();
+    remaining = Number(times.value);
+    repeat.textContent = '停止精听';
+    status.textContent = '共 ' + remaining + ' 遍';
+    audio.currentTime = cues[index];
+    audio.play().catch(() => {
+      if (!remaining) return;
+      stop();
+      status.textContent = '播放未开始，请重试';
+    });
+    monitor();
+  };
+  audio.addEventListener('pause', () => { if (remaining && audio.paused) stop(); });
+  audio.addEventListener('timeupdate', () => {
+    if (remaining && document.hidden) {
+      cancelAnimationFrame(frame);
+      monitor();
+    }
+    const active = audio.currentTime >= speechEnd ? -1 : cues.findLastIndex((time) => time <= audio.currentTime);
+    rows.forEach((row, i) => {
+      if (i === active) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    });
+  });
+  rows.forEach((row, i) => row.querySelector('button').addEventListener('click', () => {
+    if (!panel.hidden) choose(i);
+  }, true));
+  input.oninput = () => output.replaceChildren();
+  panel.querySelector('.listen-show').onclick = () => { output.textContent = transcript(); };
+  panel.querySelector('.listen-check').onclick = () => {
+    const user = tokenizeText(input.value);
+    if (!user.length) {
+      output.textContent = '请先写下听到的内容。';
+      input.focus();
+      return;
+    }
+    const reference = tokenizeText(transcript());
+    const { userMark, refMark } = computeDiff(user, reference);
+    const hits = refMark.filter((mark) => mark === 'match').length;
+    output.textContent = '按顺序听对 ' + hits + ' / ' + reference.length + ' 词 · 多写或写错 ' +
+      userMark.filter((mark) => mark === 'extra').length + ' 词。高亮处为需要再听的原词。';
+    output.append(document.createElement('br'));
+    reference.forEach(({ raw }, i) => {
+      const span = document.createElement(refMark[i] === 'match' ? 'span' : 'mark');
+      span.textContent = raw;
+      output.append(span, ' ');
+    });
+  };
+}
+
 export function destroy() {
   renderToken += 1;
   stopPlayback();
@@ -353,7 +501,7 @@ function buildPlayer(page, exercise) {
     const status = document.createElement('span');
     status.className = 'listen-player-tip';
     status.setAttribute('role', 'status');
-    status.textContent = '合成音频 · 可从原文分段回听';
+    status.textContent = '合成音频 · 含题干朗读';
     audio.addEventListener('error', () => { status.textContent = '音频暂时无法播放，可先查看原文。'; });
     controls.append(rate, status);
     player.append(audio, controls);
@@ -411,6 +559,7 @@ function buildPlayer(page, exercise) {
     row.append(paragraph);
     script.append(row);
   });
+  if (audio && exercise.speechEnd) attachDictation(player, audio, exercise);
 }
 
 function startAttempt(id, number = 1) {
@@ -454,7 +603,7 @@ function renderListening(container, exercises, exercise) {
     <section class="view listen-page">
       <label class="listen-picker">选择听力练习<select class="glass-input"></select></label>
       <header class="listen-head"><h2 class="listen-title"></h2><p class="listen-meta"></p></header>
-      <div class="listen-player"></div>
+      <div class="listen-player glass-card"></div>
       <details class="listen-script"><summary class="listen-script-summary">查看听力原文</summary><div class="listen-script-body"></div></details>
       <div class="listen-questions"></div>
       <div class="listen-actions">
@@ -487,7 +636,7 @@ function renderListening(container, exercises, exercise) {
   const list = page.querySelector('.listen-questions');
   const items = questions.map((question, index) => {
     const root = document.createElement('div');
-    root.className = 'listen-question';
+    root.className = 'listen-question glass-card';
     const qTitle = document.createElement('p');
     qTitle.className = 'listen-q-title';
     const badge = document.createElement('span');
